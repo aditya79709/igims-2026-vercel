@@ -1,0 +1,518 @@
+.festival-pass {
+  --pass-ink: #0d0d0f;
+  --pass-red: #dc2430;
+  --pass-gold: #d9bc83;
+  color: #f5f2ed;
+  background: var(--pass-ink);
+  border: 1px solid #7b3b43;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 18px 50px -36px #dc243055;
+}
+.festival-pass :is(p, h3, h4) {
+  margin: 0;
+}
+.festival-pass-kicker {
+  display: block;
+  font:
+    600 10px/1.6 Arial,
+    sans-serif;
+  letter-spacing: 0.16em;
+  color: #b8b3ae;
+}
+.festival-pass-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 26px;
+  border-bottom: 1px solid #ffffff15;
+}
+.festival-pass-brand p {
+  font:
+    500 clamp(18px, 2vw, 24px)/1.35 Georgia,
+    serif;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+.festival-pass-brand p span {
+  color: var(--pass-gold);
+  font-size: 0.7em;
+}
+.festival-pass-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f0c992;
+  background: #f1b6550b;
+  border: 1px solid #ddab5638;
+  border-radius: 30px;
+  padding: 7px 10px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.festival-pass-status[data-active="true"] {
+  color: #91dfb3;
+  border-color: #60c59540;
+  background: #60c59509;
+}
+.festival-pass-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  align-items: center;
+  padding: 26px 28px 8px;
+  background:
+    radial-gradient(ellipse at 88% 50%, #78172242, transparent 64%),
+    linear-gradient(120deg, #181316, #0d0d0f);
+  min-height: 220px;
+}
+.festival-pass-art h3 {
+  font:
+    400 clamp(34px, 4vw, 54px)/1.04 Georgia,
+    serif;
+  color: #f5f2ed;
+  text-transform: none;
+  letter-spacing: -0.035em;
+  margin: 12px 0;
+}
+.festival-pass-art p {
+  font:
+    400 12px/1.6 Arial,
+    sans-serif;
+  color: var(--pass-gold);
+  max-width: 240px;
+}
+.festival-pass-crest {
+  position: relative;
+  min-width: 0;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+.festival-pass-crest::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px solid #bba47838;
+  pointer-events: none;
+}
+.festival-pass-crest img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.festival-pass-date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 16px 26px;
+  background: #141316;
+  border-bottom: 1px dashed #d9bc8335;
+  color: #ddcba9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.festival-pass-date span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.festival-pass-main {
+  display: grid;
+  grid-template-areas: "owner scan" "access scan";
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(184px, 0.8fr);
+  gap: 24px;
+  padding: 26px;
+}
+.festival-pass-owner {
+  grid-area: owner;
+  min-width: 0;
+}
+.festival-pass-owner h4 {
+  font:
+    500 24px/1.25 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  margin: 7px 0;
+}
+.festival-pass-owner > p {
+  color: #bab6b3;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.festival-pass-id {
+  margin-top: 22px;
+}
+.festival-pass-id strong {
+  display: block;
+  font: 500 15px/1.5 monospace;
+  letter-spacing: 0.025em;
+  color: var(--pass-gold);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.festival-pass-access {
+  grid-area: access;
+  border-top: 1px solid #ffffff14;
+  margin-top: 0;
+  padding-top: 18px;
+}
+.festival-pass-access > p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.festival-pass-access > p svg {
+  flex: none;
+  color: var(--pass-gold);
+  margin-top: 2px;
+}
+.festival-pass-access > span:not(.festival-pass-kicker) {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #b8b3ae;
+  margin: 6px 0 0 24px;
+}
+.festival-pass-access details {
+  margin-top: 16px;
+}
+.festival-pass-access summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  cursor: pointer;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #ffffff14;
+}
+.festival-pass-access summary:hover {
+  color: var(--pass-gold);
+}
+.festival-pass-access ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.festival-pass-access li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff0a;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.festival-pass-access li small {
+  font-size: 10px;
+  color: #b8b3ae;
+}
+.festival-pass-access details > p {
+  color: #b8b3ae;
+  font-size: 12px;
+  padding-top: 10px;
+}
+.festival-pass-scan {
+  grid-area: scan;
+  min-width: 0;
+  text-align: center;
+  padding-left: 18px;
+  border-left: 1px dashed #d9bc8333;
+}
+.festival-pass-qr-button {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 1;
+  margin: 12px auto 0;
+  background: white;
+  border: 1px solid white;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.festival-pass-qr-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.festival-pass-enlarge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 4px;
+  font:
+    500 11px/1.4 Arial,
+    sans-serif;
+  color: var(--pass-gold);
+  cursor: pointer;
+}
+.festival-pass-scan > p {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #b8b3ae;
+}
+.festival-pass-qr-pending {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #ffffff25;
+  border-radius: 12px;
+  margin-top: 12px;
+  color: #b8b3ae;
+  font-size: 12px;
+  padding: 12px;
+}
+.festival-pass-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px dashed #d9bc8333;
+  padding: 20px 26px;
+  background: #141316;
+}
+.festival-pass-footer strong {
+  display: block;
+  font:
+    400 25px/1.4 Georgia,
+    serif;
+  color: var(--pass-gold);
+}
+.festival-pass-footer small {
+  display: block;
+  font-size: 10px;
+  color: #b8b3ae;
+}
+.festival-pass-footer > p {
+  max-width: 185px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #b8b3ae;
+}
+.festival-pass-footer svg {
+  flex: none;
+}
+.festival-qr-dialog {
+  width: calc(100vw - 24px) !important;
+  max-width: 460px !important;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background: #0d0d0f !important;
+  border-color: #d9bc8355 !important;
+  padding: 28px !important;
+  gap: 16px !important;
+}
+.festival-qr-dialog h2 {
+  font:
+    400 28px/1.2 Georgia,
+    serif !important;
+  color: #f5f2ed !important;
+}
+.festival-qr-dialog [id$="description"] {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+.festival-qr-full {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  background: white;
+  border-radius: 14px;
+}
+.festival-qr-name {
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.festival-qr-name strong {
+  display: block;
+  margin-top: 6px;
+  color: #d9bc83;
+  font: 500 16px/1.5 monospace;
+}
+.festival-qr-private {
+  color: #aaa5a5;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.festival-pass :is(button, summary, a):focus-visible {
+  outline: 2px solid #e3c78f;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .festival-pass-brand {
+    padding: 18px;
+    gap: 12px;
+  }
+  .festival-pass-art {
+    padding: 20px 18px 12px;
+    min-height: 180px;
+    grid-template-columns: minmax(0, 1fr) 42%;
+  }
+  .festival-pass-art h3 {
+    font-size: 36px;
+  }
+  .festival-pass-date {
+    padding: 14px 18px;
+    font-size: 11px;
+    gap: 8px 14px;
+  }
+  .festival-pass-main {
+    grid-template-columns: 1fr;
+    grid-template-areas: "owner" "scan" "access";
+    grid-template-rows: auto;
+    padding: 22px 18px;
+    gap: 24px;
+  }
+  .festival-pass-scan {
+    border-left: 0;
+    border-top: 1px dashed #d9bc8333;
+    padding: 22px 0 0;
+  }
+  .festival-pass-qr-button {
+    max-width: 240px;
+  }
+  .festival-pass-footer {
+    padding: 18px;
+  }
+  .festival-pass-footer > p {
+    max-width: 145px;
+  }
+  .festival-pass-crest img {
+    min-width: 0;
+  }
+  .festival-pass-kicker {
+    letter-spacing: 0.1em;
+  }
+  .festival-pass-art p {
+    font-size: 11px;
+  }
+  .festival-pass-owner h4 {
+    font-size: 25px;
+  }
+}
+
+/* Pass atelier: readable details and restrained depth; keep the QR undecorated. */
+.festival-pass {
+  border-color: #a271594f;
+  box-shadow:
+    0 24px 60px -42px #000,
+    inset 0 1px #ffffff12;
+}
+.festival-pass-kicker {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+}
+.festival-pass-brand {
+  padding: 20px 26px;
+  background: linear-gradient(115deg, #19141c, #0e0e12);
+}
+.festival-pass-brand p {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 0.035em;
+}
+.festival-pass-status {
+  font-size: 12px;
+}
+.festival-pass-art {
+  padding: 22px 26px;
+  min-height: 200px;
+  background:
+    radial-gradient(ellipse at 95% 70%, #641c3145, transparent 60%),
+    linear-gradient(120deg, #1c131c, #101016);
+}
+.festival-pass-art h3 {
+  font-size: clamp(34px, 3.7vw, 52px);
+  line-height: 1.02;
+  max-width: 12ch;
+}
+.festival-pass-art p {
+  font-size: 13px;
+}
+.festival-pass-crest::before {
+  display: none;
+}
+.festival-pass-crest {
+  max-width: 188px;
+}
+.festival-pass-date {
+  font-size: 13px;
+  background: #18161d;
+}
+.festival-pass-owner h4 {
+  overflow-wrap: anywhere;
+  font-size: clamp(24px, 2.3vw, 32px);
+  letter-spacing: -0.03em;
+}
+.festival-pass-owner > p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.festival-pass-enlarge,
+.festival-pass-scan > p,
+.festival-pass-footer > p,
+.festival-pass-footer small,
+.festival-qr-private {
+  font-size: 12px;
+}
+.festival-pass-footer {
+  background: #18161d;
+}
+@media (max-width: 600px) {
+  .festival-pass-brand,
+  .festival-pass-art {
+    padding: 18px;
+  }
+  .festival-pass-brand p {
+    font-size: 22px;
+  }
+  .festival-pass-art {
+    min-height: 164px;
+    grid-template-columns: minmax(0, 1fr) 38%;
+    gap: 8px;
+  }
+  .festival-pass-art h3 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+  .festival-pass-art p,
+  .festival-pass-date {
+    font-size: 12px;
+  }
+  .festival-pass-kicker {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+}

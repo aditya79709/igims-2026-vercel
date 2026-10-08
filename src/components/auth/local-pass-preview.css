@@ -1,0 +1,356 @@
+/* My Pass atelier. Development profile only; QR pixels and access rules stay unchanged. */
+.pass-wallet-page.local-pass-preview {
+  --wallet-surface: #101216;
+  --wallet-border: #ffffff1c;
+  --wallet-muted: #bcbfc5;
+  --wallet-gold: #dfc7a2;
+  background: #090a0d;
+  color-scheme: dark;
+}
+.pass-wallet-page.local-pass-preview .festival-page-masthead {
+  padding-bottom: 24px;
+  background: none;
+}
+.pass-wallet-page.local-pass-preview .festival-page-title {
+  font: 400 clamp(48px, 5vw, 72px)/1.05 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.pass-wallet-page.local-pass-preview .festival-page-description {
+  max-width: 650px;
+  color: #bcbfc5;
+}
+.pass-wallet-page.local-pass-preview .profile-identity-card {
+  background: #0f1114;
+  box-shadow: none;
+  border-radius: 16px;
+  padding: 16px 20px 0;
+  margin-bottom: 20px;
+}
+.pass-wallet-page.local-pass-preview .profile-identity-card::before {
+  display: none;
+}
+.pass-wallet-page.local-pass-preview .profile-identity-avatar {
+  width: 48px;
+  height: 48px;
+  border-color: #ffffff1a;
+  background: #0a0b0d;
+}
+.pass-wallet-page.local-pass-preview .wallet-identity-person h2 {
+  font-size: 22px;
+}
+.pass-wallet-page.local-pass-preview .wallet-account-details {
+  margin-top: 12px;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-index {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-list {
+  gap: 10px;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-item {
+  min-height: 0;
+  padding: 14px;
+  background: #111318;
+  border-color: #ffffff18;
+  box-shadow: none;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-item[aria-pressed="true"] {
+  background: linear-gradient(125deg, #dfc7a210, transparent), #16171c;
+  border-color: #dfc7a278;
+  box-shadow: inset 3px 0 var(--wallet-gold);
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-item::before {
+  display: none;
+}
+.pass-wallet-page.local-pass-preview .profile-selected-ticket-bar {
+  padding: 0 2px 14px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.pass-wallet-page.local-pass-preview .profile-selected-ticket-bar p:first-child {
+  font-size: 12px;
+  color: var(--wallet-gold);
+}
+.pass-wallet-page.local-pass-preview .festival-pass {
+  --pass-gold: var(--wallet-gold);
+  border-color: #dfc7a242;
+  border-radius: 22px;
+  background: #111318;
+  box-shadow: 0 18px 48px -30px #00000080;
+  font-family: var(--font-body);
+}
+.pass-wallet-page.local-pass-preview .festival-pass-brand {
+  padding: 20px 26px;
+  background: #15161a;
+  gap: 12px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-brand p {
+  font:
+    500 clamp(22px, 2.1vw, 28px)/1.25 "Chakra Petch",
+    var(--font-body);
+  letter-spacing: 0.04em;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-kicker {
+  font: 500 12px/1.5 var(--font-body);
+  letter-spacing: 0.065em;
+  color: var(--wallet-muted);
+}
+.pass-wallet-page.local-pass-preview .festival-pass-status {
+  font-size: 12px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-art {
+  min-height: 152px;
+  padding: 24px 26px;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  background:
+    radial-gradient(ellipse at 90% 40%, #dfc7a20b, transparent 60%),
+    linear-gradient(130deg, #1b1b21, #111216);
+}
+.pass-wallet-page.local-pass-preview .festival-pass-art h3 {
+  font: 400 clamp(38px, 3.7vw, 52px)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 10px 0 8px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-art p {
+  font: 400 14px/1.5 var(--font-body);
+  color: var(--wallet-gold);
+  max-width: none;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-crest {
+  width: 100px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-crest::before {
+  display: none;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-owner {
+  padding: 24px 26px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-owner h4 {
+  font: 600 25px/1.25 var(--font-body);
+  letter-spacing: -0.025em;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-main {
+  padding: 0;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-owner > p {
+  font-size: 14px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-access {
+  padding: 20px 26px 24px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-access :is(summary, li, li small) {
+  font-size: 14px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-access .local-pass-days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.pass-wallet-page.local-pass-preview .local-pass-days li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #dfc7a22e;
+  border-radius: 10px;
+  background: #dfc7a206;
+}
+.pass-wallet-page.local-pass-preview .local-pass-days li span {
+  font-size: 12px;
+  color: #aeb3bd;
+}
+.pass-wallet-page.local-pass-preview .local-pass-days li strong {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-scan {
+  padding: 24px 22px;
+  border-left: 1px dashed #11121640;
+  background: #f3f1eb;
+  color: #101216;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-scan .festival-pass-kicker {
+  color: #494b54;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-qr-button {
+  max-width: 256px;
+  border-radius: 14px;
+  border: 8px solid white;
+  box-shadow: 0 3px 12px #1012160c;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-enlarge {
+  min-height: 44px;
+  margin-top: 10px;
+  font: 500 13px/1.4 var(--font-body);
+  color: #3d404a;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-scan > p {
+  font-size: 12px;
+  color: #565964;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-entry-note strong {
+  color: #242630;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-qr-pending {
+  border-color: #10121636;
+  color: #565964;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-date {
+  background: #111318;
+  border-color: #ffffff18;
+  border-bottom-style: solid;
+  padding: 14px 26px;
+  font-size: 13px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-footer {
+  background: #15161a;
+  border-top: 1px solid #ffffff18;
+  padding: 18px 26px;
+}
+.pass-wallet-page.local-pass-preview .festival-pass-footer :is(small, p) {
+  font-size: 12px;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-actions {
+  background: none;
+  border: 0;
+  padding: 20px 0 0;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-actions > div {
+  display: grid;
+  gap: 16px;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-action-buttons :is(a, button) {
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #17191f;
+  border: 1px solid #ffffff24;
+  color: #f5f2ed;
+}
+.pass-wallet-page.local-pass-preview .profile-ticket-action-buttons button:last-child {
+  background: var(--wallet-gold);
+  border-color: var(--wallet-gold);
+  color: #16171b;
+}
+.local-pass-qr-dialog {
+  background: #111216 !important;
+  border-color: #dfc7a242 !important;
+  border-radius: 22px;
+}
+.local-pass-qr-dialog h2 {
+  font: 600 25px/1.2 var(--font-body) !important;
+  letter-spacing: -0.03em;
+}
+.local-pass-qr-dialog .festival-qr-full {
+  border: 8px solid white;
+  border-radius: 16px;
+}
+.local-pass-qr-dialog .festival-qr-private {
+  font-size: 12px;
+  color: #bcbfc5;
+}
+@media (min-width: 700px) {
+  .pass-wallet-page.local-pass-preview .festival-pass {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas:
+      "brand brand"
+      "art art"
+      "date date"
+      "owner scan"
+      "access scan"
+      "footer footer";
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-art {
+    min-height: 128px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pass-wallet-page.local-pass-preview .profile-ticket-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    max-height: none;
+  }
+  .pass-wallet-page.local-pass-preview .profile-ticket-item {
+    width: auto;
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) {
+  .pass-wallet-page.local-pass-preview .festival-pass-main {
+    grid-template-columns: 1fr;
+    grid-template-areas: "owner" "scan" "access";
+    grid-template-rows: auto;
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-scan {
+    border-left: 0;
+    border-top: 1px dashed #11121640;
+  }
+}
+@media (max-width: 600px) {
+  .pass-wallet-page.local-pass-preview .profile-identity-card {
+    padding: 14px 16px 0;
+  }
+  .pass-wallet-page.local-pass-preview .wallet-identity-top {
+    gap: 12px;
+  }
+  .pass-wallet-page.local-pass-preview .profile-ticket-item {
+    padding: 12px;
+  }
+  .pass-wallet-page.local-pass-preview .profile-ticket-item p:nth-of-type(1) {
+    font-size: 14px;
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-brand {
+    padding: 16px;
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-art {
+    min-height: 128px;
+    padding: 20px 16px;
+    grid-template-columns: minmax(0, 1fr) 76px;
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-art h3 {
+    font-size: 36px;
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-crest {
+    width: 76px;
+  }
+  .pass-wallet-page.local-pass-preview :is(.festival-pass-owner, .festival-pass-access) {
+    padding: 20px 16px;
+  }
+  .pass-wallet-page.local-pass-preview .festival-pass-scan {
+    border-top: 1px dashed #11121640;
+    padding: 20px 16px;
+  }
+  .pass-wallet-page.local-pass-preview :is(.festival-pass-date, .festival-pass-footer) {
+    padding: 14px 16px;
+  }
+  .pass-wallet-page.local-pass-preview .profile-ticket-action-buttons {
+    gap: 8px;
+  }
+  .pass-wallet-page.local-pass-preview .profile-ticket-action-buttons :is(a, button) {
+    white-space: normal;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 72px;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  .local-pass-qr-dialog {
+    padding: 24px 20px !important;
+  }
+}

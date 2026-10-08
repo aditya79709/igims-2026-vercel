@@ -1,0 +1,495 @@
+/* Local cinematic treatment: original artwork and 1080p source stay intact.
+   Motion is limited to transform/opacity; no full-screen blur or new video. */
+.hero-gothic.hero-cinematic {
+  isolation: isolate;
+  background: #0d0d0f;
+}
+.hero-gothic-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 40% at 50% 28%, #60102133, transparent 80%),
+    radial-gradient(ellipse 35% 22% at 50% 24%, #23647822, transparent 90%),
+    linear-gradient(180deg, #08090c, #101014 65%, #0d0d0f);
+}
+.hero-gothic .hero-emblem-stage {
+  width: min(32rem, 84vw);
+  aspect-ratio: 1;
+  max-width: 100%;
+  contain: layout paint style;
+}
+
+/* Keep the call to action visible on laptop without shrinking the mobile emblem. */
+@media (min-width: 1024px) and (max-height: 960px) {
+  .hero-gothic.hero-cinematic {
+    gap: 0.8rem;
+    padding-top: 5.8rem;
+    padding-bottom: 4.6rem;
+  }
+
+  .hero-gothic.hero-cinematic.hero-guardian .hero-emblem-stage {
+    width: min(24rem, 32vw);
+  }
+
+  .hero-gothic.hero-cinematic .guardian-content > .mt-6 {
+    margin-top: 1.1rem;
+  }
+}
+.hero-gothic .hero-emblem-stage::before,
+.hero-gothic .hero-emblem-stage::after {
+  display: none;
+}
+.hero-gothic-halo {
+  position: absolute;
+  inset: 2%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 28%, #8b253828, transparent 58%),
+    radial-gradient(ellipse at 50% 58%, #35788d33, transparent 65%);
+  border-radius: 50%;
+  animation: gothic-halo-breathe 6s ease-in-out infinite;
+}
+.hero-gothic-frame {
+  position: absolute;
+  inset: 8%;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid #b8996047;
+  border-radius: 50%;
+  background: linear-gradient(135deg, transparent 50%, #b2273512);
+  box-shadow:
+    0 0 0 12px #c2a16005,
+    inset 0 0 40px #7d172318;
+}
+.hero-gothic-frame::before,
+.hero-gothic-frame::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #c1a470;
+  border: 2px solid #141116;
+  transform: rotate(45deg);
+  left: calc(50% - 3px);
+}
+.hero-gothic-frame::before {
+  top: -4px;
+}
+.hero-gothic-frame::after {
+  bottom: -4px;
+}
+.hero-gothic .hero-emblem-poster,
+.hero-gothic .hero-emblem-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+  -webkit-mask-image: radial-gradient(circle at center, #000 48%, transparent 74%);
+  mask-image: radial-gradient(circle at center, #000 48%, transparent 74%);
+}
+.hero-gothic[data-motion="paused"] .hero-gothic-halo {
+  animation-play-state: paused;
+}
+.hero-cinema-flight {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+}
+.cinema-flock {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cinema-bat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--flight-size);
+  margin: -10px 0 0 -20px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cinema-bat-flight 2.2s var(--flight-delay) cubic-bezier(0.36, 0.04, 0.32, 1) both;
+}
+.cinema-bat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(1px 0 0 #d33748) drop-shadow(-1px 0 0 #771620)
+    drop-shadow(0 1px 1px #b7283659);
+  animation: cinema-bat-wings 0.38s ease-in-out infinite alternate;
+}
+.cinema-flock--home .cinema-bat {
+  animation-name: cinema-home-bat-flight;
+  animation-duration: 6s;
+  animation-iteration-count: infinite;
+}
+.bat-welcome-skip:focus-visible {
+  outline: 2px solid #dc4552;
+  outline-offset: 4px;
+}
+.bat-welcome {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: #f5f2ed;
+  background: #070709;
+  overscroll-behavior: contain;
+  isolation: isolate;
+}
+.bat-welcome[open] {
+  display: grid;
+  place-items: center;
+  animation: cinema-welcome-veil 4.8s ease both;
+}
+body:has(.bat-welcome[open]) {
+  overflow: hidden;
+}
+.bat-welcome::backdrop {
+  background: #070709;
+  animation: cinema-welcome-veil 4.8s ease both;
+}
+.bat-welcome-atmosphere {
+  position: absolute;
+  inset: -5%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 22% at 50% 41%, #9b271735, transparent 85%),
+    radial-gradient(ellipse 68% 44% at 50% 48%, #4c141c38, transparent 78%),
+    linear-gradient(140deg, #050507 10%, #110b10 48%, #070709 80%);
+  animation: cinema-atmosphere 4.8s ease both;
+}
+.bat-welcome-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 14% 12%;
+  background:
+    radial-gradient(circle at 26% 76%, #ffb16b 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 84%, #e36440 0 1px, transparent 2px),
+    radial-gradient(circle at 38% 66%, #cf4739 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 57%, #ffcd8d 0 1px, transparent 2px),
+    radial-gradient(circle at 17% 48%, #cd5440 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 72%, #b83330 0 1px, transparent 2px);
+  animation: cinema-welcome-embers 4.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bat-welcome-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: min(700px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.bat-welcome-emblem {
+  width: min(420px, 72vw);
+  animation: cinema-welcome-emblem 4.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bat-welcome-emblem img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0.8px 0 0 #e64e41) drop-shadow(-0.8px 0 0 #8f202c)
+    drop-shadow(0 1px 3px #c6383438);
+}
+.bat-welcome-eyebrow,
+.bat-welcome-center h2,
+#bat-welcome-description,
+.bat-welcome-rule {
+  animation: cinema-welcome-copy 4.8s ease both;
+}
+.bat-welcome-eyebrow {
+  color: #d6bba3;
+  font-size: clamp(12px, 2.6vw, 14px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin: 22px 0 12px;
+}
+.bat-welcome-center h2 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(38px, 10vw, 78px);
+  line-height: 1.1;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+  margin: 0;
+  color: #fff0df;
+}
+#bat-welcome-description {
+  font-size: clamp(14px, 3.6vw, 18px);
+  line-height: 1.5;
+  color: #bbb6bf;
+  margin: 16px 0 0;
+}
+.bat-welcome-rule {
+  display: block;
+  width: 88px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ce593b 30%,
+    #efd2a9 50%,
+    #ce593b 70%,
+    transparent
+  );
+  margin-top: 28px;
+}
+.bat-welcome-skip {
+  position: absolute;
+  z-index: 5;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: #ede5e4;
+  background: #17151be6;
+  border: 1px solid #ffffff29;
+  border-radius: 24px;
+  cursor: pointer;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms ease;
+}
+.bat-welcome-skip:active {
+  transform: scale(0.97);
+}
+@keyframes gothic-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+@keyframes cinema-bat-flight {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--flight-start-x), var(--flight-start-y), 0) scale(0.12);
+  }
+  12% {
+    opacity: 0.92;
+  }
+  28% {
+    transform: translate3d(var(--flight-arc-x), var(--flight-arc-y), 0) rotate(var(--flight-tilt))
+      scale(0.85);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(var(--flight-out-x), var(--flight-out-y), 0)
+      rotate(calc(var(--flight-tilt) * -0.4)) scale(1.12);
+  }
+  77% {
+    opacity: 0.8;
+    transform: translate3d(var(--flight-back-x), var(--flight-back-y), 0)
+      rotate(calc(var(--flight-tilt) * -0.7)) scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--flight-end-x), var(--flight-end-y), 0) scale(0.06);
+  }
+}
+@keyframes cinema-bat-wings {
+  from {
+    transform: scaleY(0.78);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes cinema-crown-return {
+  0%,
+  76% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  86% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+@keyframes cinema-welcome-veil {
+  0% {
+    opacity: 0;
+  }
+  7%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes cinema-atmosphere {
+  from {
+    transform: scale(1.06);
+    opacity: 0.5;
+  }
+  45%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+@keyframes cinema-welcome-embers {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  36%,
+  66% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -70px, 0);
+  }
+}
+@keyframes cinema-welcome-emblem {
+  0%,
+  29% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  50%,
+  88% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+@keyframes cinema-welcome-copy {
+  0%,
+  39% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  54%,
+  89% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 767px) {
+  .hero-gothic .hero-emblem-stage {
+    width: min(25rem, 88vw);
+  }
+  .bat-welcome-center {
+    margin-top: -6vh;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .bat-welcome-center {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: "emblem eyebrow" "emblem title" "emblem description" "emblem rule";
+    gap: 10px 24px;
+    justify-items: center;
+    width: min(820px, 90vw);
+    margin-top: -30px;
+  }
+  .bat-welcome-emblem {
+    grid-area: emblem;
+    width: min(100%, 50svh);
+  }
+  .bat-welcome-eyebrow {
+    grid-area: eyebrow;
+    margin: 0;
+  }
+  .bat-welcome-center h2 {
+    grid-area: title;
+    font-size: clamp(28px, 5vw, 40px);
+  }
+  #bat-welcome-description {
+    grid-area: description;
+    margin: 0;
+    font-size: 14px;
+  }
+  .bat-welcome-rule {
+    grid-area: rule;
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-gothic-halo {
+    animation: none;
+  }
+  .hero-cinema-flight {
+    display: none;
+  }
+  .bat-welcome,
+  .bat-welcome::backdrop,
+  .bat-welcome *,
+  .bat-welcome-atmosphere::after {
+    animation: none !important;
+  }
+}
+
+/* Flight, return to the crown, then a short breathing space before repeating. */
+@keyframes cinema-home-bat-flight {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--flight-start-x), var(--flight-start-y), 0) scale(0.12);
+  }
+  8% {
+    opacity: 0.92;
+  }
+  20% {
+    transform: translate3d(var(--flight-arc-x), var(--flight-arc-y), 0) rotate(var(--flight-tilt))
+      scale(0.85);
+  }
+  37% {
+    opacity: 1;
+    transform: translate3d(var(--flight-out-x), var(--flight-out-y), 0)
+      rotate(calc(var(--flight-tilt) * -0.4)) scale(1.12);
+  }
+  55% {
+    opacity: 0.8;
+    transform: translate3d(var(--flight-back-x), var(--flight-back-y), 0)
+      rotate(calc(var(--flight-tilt) * -0.7)) scale(0.72);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--flight-end-x), var(--flight-end-y), 0) scale(0.06);
+  }
+}

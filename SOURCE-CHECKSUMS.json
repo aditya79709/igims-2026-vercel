@@ -1,0 +1,4047 @@
+{
+  "version": 1,
+  "referenceDeployment": "dpl_4gMdYkdtGGTrpVaWChxcRZwFuaHo",
+  "publishedFiles": 797,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 1847,
+      "sha256": "a59c4ffb0f8dea5c53b531a61b62e7361f49b0aff70b2f768e2c06747aa5c6ba"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 548,
+      "sha256": "90aa7a15cf1d6f87f019b7bb5140f6f318c4bc86e67b3e8ed73924e64ec1be70"
+    },
+    {
+      "path": ".lovable/project.json",
+      "bytes": 124,
+      "sha256": "ae0572d324744f09ec7837d9c4631ff1905def221d3d228c55eaac23bc86bdb4"
+    },
+    {
+      "path": ".prettierignore",
+      "bytes": 92,
+      "sha256": "52c7c767ff0615eec4eb64cc71265877f7f423eb597d665b5e439f337c661a5a"
+    },
+    {
+      "path": ".prettierrc",
+      "bytes": 90,
+      "sha256": "1ed88d3b99eced8dc3b6f58f26645466dd1ceaca6c5a9b818531c941ac28e55b"
+    },
+    {
+      "path": ".vercelignore",
+      "bytes": 783,
+      "sha256": "fedd22b5999e062c9522d27c3e9ff42d928e3fe641c50c6e3ee387001403a154"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 480,
+      "sha256": "4e96b38f10a0bbf0f105f51e6d2c39a889baec12b3386ae3facec4f076714d60"
+    },
+    {
+      "path": "bun.lock",
+      "bytes": 157508,
+      "sha256": "a7efdc1afeba84fb484fd76ed096b39aab7196a8f5728724a8bf4976e97a86b6"
+    },
+    {
+      "path": "bunfig.toml",
+      "bytes": 463,
+      "sha256": "593326a0c24a3dc22eb311cd004215841034b534a349417ea2579a968cec5609"
+    },
+    {
+      "path": "components.json",
+      "bytes": 443,
+      "sha256": "37c484818824d2521eee3367e7aa2c2abbd19635d8103d19734b6e24603d0292"
+    },
+    {
+      "path": "docs/account-visibility-release-2026-09-06.md",
+      "bytes": 5609,
+      "sha256": "55bd45929f1aa8ec6fc7ab7be7dc4efc4c05fcf1194f65a77075ddd6f94c25e1"
+    },
+    {
+      "path": "docs/admin-dashboard-coupon-preview.png",
+      "bytes": 62734,
+      "sha256": "cb7c886b6bd0b53411773b00281dc95915d1150718060bf2bb47d23a9a5fc5b8"
+    },
+    {
+      "path": "docs/admin-dashboard-system-health-preview.png",
+      "bytes": 60806,
+      "sha256": "a5981f3362e425d8786120c81f781e086e21228d320664a847c84b163af74dd9"
+    },
+    {
+      "path": "docs/admin-operations-upgrade-2026-08-09.md",
+      "bytes": 2992,
+      "sha256": "97186779b177913ef99f8ae9999b045f0e72b813bc2b38c19c84ad21a7b949ca"
+    },
+    {
+      "path": "docs/backend-readiness-2026-09-06.md",
+      "bytes": 9266,
+      "sha256": "cd06125c43f5d4022c87ecad194b75455981c4009b6c47f57e25fd54aa3879b1"
+    },
+    {
+      "path": "docs/checkin-controlled-test-2026-09-10.md",
+      "bytes": 4375,
+      "sha256": "f80d9872d0e676c529aa6a87486d62f8b5289026122a0e76901c2c99f25d1fc7"
+    },
+    {
+      "path": "docs/checkin-production-release-2026-09-10.md",
+      "bytes": 4230,
+      "sha256": "10880ab807c7595d6842941c7bc7855a872ec455a1c7bb16faef43cdc8ff434b"
+    },
+    {
+      "path": "docs/checkin-team-release-2026-09-09.md",
+      "bytes": 4480,
+      "sha256": "f7f47a37f7e4455021218950d95b1c1d00e35309264ecec730cb623f1dd5d4f4"
+    },
+    {
+      "path": "docs/dark-cloud-preview-2026-09-08.md",
+      "bytes": 2938,
+      "sha256": "64b9ffed5510dff7d58f6b76ea8e75820f62cfda54df2676f30c3b471525faee"
+    },
+    {
+      "path": "docs/dark-navigation-release-2026-09-08.md",
+      "bytes": 2082,
+      "sha256": "d020151b93739337214d80f05ede2a585b8765ec20fdea517c4bb58d352bf4f0"
+    },
+    {
+      "path": "docs/database-recovery-2026-09-09.md",
+      "bytes": 14476,
+      "sha256": "330dd85c2d9aba002e4cb10204209bd4d828420ccbbf6377011c5ad53b4ce62d"
+    },
+    {
+      "path": "docs/guardian-homepage-local-2026-09-07.md",
+      "bytes": 6125,
+      "sha256": "71381254aef4c21c99c9625390a0f644c07c0592aff15ef4e3fab730a731e55e"
+    },
+    {
+      "path": "docs/imagery-release-2026-10-01.md",
+      "bytes": 9552,
+      "sha256": "bb467ee9a4b075707da7e0240b5f23e0c4d0e74be083ec6c1f7d2fabc57419a8"
+    },
+    {
+      "path": "docs/liquid-navigation-local-2026-09-07.md",
+      "bytes": 4522,
+      "sha256": "aa285203c4fca8367c439a435dbb35aea53737df79cab09e06c4fffedb2bc149"
+    },
+    {
+      "path": "docs/live-entry-activation-2026-09-11.md",
+      "bytes": 3738,
+      "sha256": "b49554776cab110123c8d26c6a54636c3f86b94d6afe1b7be4b13c8b760c0905"
+    },
+    {
+      "path": "docs/menu-panel-preview-2026-09-08.md",
+      "bytes": 1449,
+      "sha256": "068436da51a3d63586336db3c95d3e95c2a488d1f68c8703172ad0b376798acc"
+    },
+    {
+      "path": "docs/operations-data-release-2026-10-02.md",
+      "bytes": 8036,
+      "sha256": "6f583f68954852954a44a4e3f4cf294ba1cecef9f73f8a85959be04b6f7c42e3"
+    },
+    {
+      "path": "docs/partner-with-us-evidence-ledger.md",
+      "bytes": 8807,
+      "sha256": "5dd014ec769c766b622a0a1d469a7f3ecbde3e53c4d184ba124688b01e137093"
+    },
+    {
+      "path": "docs/pass-checkin-local-review-2026-09-08.md",
+      "bytes": 16197,
+      "sha256": "a39176b59f5997469a41415bd9815e3023cf6940fe40c6fb0a9fc78f8fbf5375"
+    },
+    {
+      "path": "docs/pass-checkin-release-2026-09-09.md",
+      "bytes": 4856,
+      "sha256": "e714214440a95a64b4485e7f1b7f365bbe6c0fbf84972823b2fdb506412b0641"
+    },
+    {
+      "path": "docs/pass-redesign-local-2026-09-07.md",
+      "bytes": 5189,
+      "sha256": "831324a51d7acda01099cf7415157f97c3cc83b3f164b0b4991a992809d83956"
+    },
+    {
+      "path": "docs/pass-redesign-release-2026-09-07.md",
+      "bytes": 3884,
+      "sha256": "69319c51e7441c19bf4a8acd54347827c9da36b247912c8ea375bc02dd59e941"
+    },
+    {
+      "path": "docs/production-readiness.md",
+      "bytes": 13526,
+      "sha256": "3c2ba829d14a199a681fbad95e9dd9ffa3046aaa32534c817d8a783da1f05eff"
+    },
+    {
+      "path": "docs/security-backend-audit-2026-08-09.md",
+      "bytes": 8783,
+      "sha256": "49b73566bacbe0158c0b861f2b2d350ddfbcb8308a56a21106859ab441515107"
+    },
+    {
+      "path": "docs/staff-checkin-setup-2026-09-09.md",
+      "bytes": 10755,
+      "sha256": "b04f8753f4b99df74041670a0ab4a02aedab17b637cc08802c844ce1c532b339"
+    },
+    {
+      "path": "docs/team-all-access-local-2026-09-10.md",
+      "bytes": 3134,
+      "sha256": "1fab604d45e8b67e7e5d30cbef61301a0f71259de9b2dde785ff5dc4838e961d"
+    },
+    {
+      "path": "docs/team-all-access-production-2026-09-10.md",
+      "bytes": 6617,
+      "sha256": "c7c26cd8b76c57dddcc0bfa99f5dd6c093027f512bf7fa3eb4bb42b2b77eae92"
+    },
+    {
+      "path": "docs/team-entry-guide-release-2026-09-12.md",
+      "bytes": 5091,
+      "sha256": "b3d7d7b402a635b2869365821fb5b9a2a5b43920191f69fa23645b6a605b023c"
+    },
+    {
+      "path": "docs/team-scanner-route-release-2026-09-11.md",
+      "bytes": 4583,
+      "sha256": "f2a529ad4f19cf0e9c04d48730493f2ca62ac8a234ce9c735d688bc2443fc2fd"
+    },
+    {
+      "path": "docs/team-workspace-local-design-2026-09-11.md",
+      "bytes": 3713,
+      "sha256": "11c42c3eb33d5789a8e3263c98633d536f200a98023abd53c40872cd93ffc1ca"
+    },
+    {
+      "path": "eslint.config.js",
+      "bytes": 1306,
+      "sha256": "44bdc5c6b7afe927f0f1723ee564351a099c9c397d74009a78b702103df53a35"
+    },
+    {
+      "path": "HANDOFF-README.md",
+      "bytes": 10551,
+      "sha256": "a48407ff1b072fdd01d67a3b66ac0580c4a90d7dc9d2c02792c5eb0adcee99d0"
+    },
+    {
+      "path": "HANDOFF-VERIFY.mjs",
+      "bytes": 1312,
+      "sha256": "d5fb94f2e49bbde4afcb96e3495ad9a0be11f331a145e5e461fb6ee2abe4aace"
+    },
+    {
+      "path": "LOVABLE-PROMPT.md",
+      "bytes": 7165,
+      "sha256": "03613f7ab2e077a38f1146af0e25865b33143d15482f7728ece16bcefdc9218b"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 307205,
+      "sha256": "fd8656c59d707bf55f197e72cc8ae118483c7512cacf44a713d1736adb6e9e1b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3417,
+      "sha256": "040c833ee8e237a74c070d5f39ba4e2224f012c8d9c26e6feb5fd4d81f19d563"
+    },
+    {
+      "path": "public/favicon-royal.png",
+      "bytes": 34655,
+      "sha256": "8c2ec900eae92faabc4e7ed17ae545ac097456f450847cb9837b841f0e4ef60f"
+    },
+    {
+      "path": "public/favicon.png",
+      "bytes": 8514,
+      "sha256": "045a9255b2ac51a71752c7b821d08305635b57dbebda4f4f412404be5ef2e565"
+    },
+    {
+      "path": "public/guides/cerebrexia-team-entry-guide.pdf",
+      "bytes": 11030,
+      "sha256": "32f45909c8c0745cb006ed15a7f8c7b71d6ad0acd0b898cc329c6ea9591761d9"
+    },
+    {
+      "path": "public/media/avatar-loop-1080.mp4",
+      "bytes": 6418510,
+      "sha256": "319318ed9beb19d69ecb0ea19409dcdd60525a929d1fe51e3664d49e20a1d169"
+    },
+    {
+      "path": "public/media/avatar-loop-mobile-1080.m4v",
+      "bytes": 10571650,
+      "sha256": "2722d0656b6072803316ad5d7da0b688914f1212ae60039846d716faff2bc3e5"
+    },
+    {
+      "path": "public/media/avatar-loop-mobile.mp4",
+      "bytes": 927297,
+      "sha256": "7f624078488600b42ced124ac58eae630d1d08be273e5dc4d5fe47eb2c6c8cd0"
+    },
+    {
+      "path": "public/media/avatar-loop-tablet.m4v",
+      "bytes": 5583595,
+      "sha256": "af3284a47a871ba69dae8d2a9c46b94e2301096a123074d57bea9e6123eb4598"
+    },
+    {
+      "path": "public/media/avatar-loop.mp4",
+      "bytes": 27921437,
+      "sha256": "39ce2d575fdbf414552e61f2c6c19cffd495995be5e04e17ddcd92c4b4b7851d"
+    },
+    {
+      "path": "public/media/cerebrexia-avatar-awakening-trimmed-1080p.mp4",
+      "bytes": 1325896,
+      "sha256": "cd0a643d7f8891780d860ca6cf02a3ca9bfba59447bbf0ddc591cbbeb5ac4c1c"
+    },
+    {
+      "path": "public/media/hero-bg.mp4",
+      "bytes": 17708459,
+      "sha256": "cc1251c343959a003a434207bafb8324b2571af9b6a50a38872283f98299c7fe"
+    },
+    {
+      "path": "public/og-royal.jpg",
+      "bytes": 670614,
+      "sha256": "c8614630bc1f1abbc41b24bbcfe3d58e662d9cb4eac55703f82977da9d17d0a4"
+    },
+    {
+      "path": "public/robots.txt",
+      "bytes": 160,
+      "sha256": "a3d27b3ca5ce32341fa9f96f01169b521b1657c05d1860c45d1e53a6258e9e8b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12875,
+      "sha256": "e4d5c2f20e8cdfdd09aafd7ab7ad12f3bbff81565d496538743d2873ad8f9ac5"
+    },
+    {
+      "path": "scripts/admin-presentation-browser.mjs",
+      "bytes": 8008,
+      "sha256": "752ec33689b5a96a3756ab2759684645309b05de2321ca1403d8e3775d7ce6f3"
+    },
+    {
+      "path": "scripts/admin-presentation-fixture.jsx",
+      "bytes": 1975,
+      "sha256": "0c82de7234903c5e73baa58d87524a52c6b871d6f41a0103116255d5f49155cb"
+    },
+    {
+      "path": "scripts/admission-concurrency.mjs",
+      "bytes": 11786,
+      "sha256": "98424787345e7c421708d4d1d5b03a158d2da9ca0942e92d24bb006dfd10a1ed"
+    },
+    {
+      "path": "scripts/avatar-awakening-browser.mjs",
+      "bytes": 17049,
+      "sha256": "ac8ea5309282ee665f5dc0482f252fe5681f2a5e690e94008b4277f6150fb9e5"
+    },
+    {
+      "path": "scripts/build-team-guide.py",
+      "bytes": 5826,
+      "sha256": "76fe35f256aa6f734ef36497215fca5b7ebd699c2a75c305c6d6a35cae9fd8c9"
+    },
+    {
+      "path": "scripts/check-client-secrets.mjs",
+      "bytes": 2540,
+      "sha256": "63f50a5024d2ca13b2f28270073e9d9f52120630eca2d3dcf8b851bc57751c21"
+    },
+    {
+      "path": "scripts/check-pass-client-boundary.mjs",
+      "bytes": 1858,
+      "sha256": "ce7774e6b62e84656c225b7bdf65816f2905bda1c3b1c406787abb3a04bb6b45"
+    },
+    {
+      "path": "scripts/checkin-hosted-test.mjs",
+      "bytes": 8759,
+      "sha256": "83843328b35fd07616614dc88f2ff70e3fdce90f8444bb55ccb07e86eb4ca433"
+    },
+    {
+      "path": "scripts/countdown-preview-check.mjs",
+      "bytes": 9446,
+      "sha256": "c42a0600adc49389ad6ea09e21ca1ea2554da5fb3b6c3a6c58607c9bd8e4e187"
+    },
+    {
+      "path": "scripts/database-backup.mjs",
+      "bytes": 17524,
+      "sha256": "3a9c256b191c92342b665b554eb4c27124557c3cd3748fdef14ad27a476dc935"
+    },
+    {
+      "path": "scripts/database-recovery-drill.mjs",
+      "bytes": 9920,
+      "sha256": "60a3f892d094859013e3cab5c1f79a78d28f50c106ac40ecd78994a08d2446ab"
+    },
+    {
+      "path": "scripts/export-avatar-awakening.mjs",
+      "bytes": 14664,
+      "sha256": "3cebfca26b06d6139ed42937df90374fb3650c191652d877642c57fd220ac2f1"
+    },
+    {
+      "path": "scripts/guardian-preview-browser.mjs",
+      "bytes": 7810,
+      "sha256": "9ccc610f97371676706b5e7b501227da6efdbdb947a9f479f5f8f5b9345fb42d"
+    },
+    {
+      "path": "scripts/interface-refinement-browser.mjs",
+      "bytes": 16772,
+      "sha256": "f3e10568134f2b2fa8c2cdd72c0eb42221ddcd2c080a76525063608600e7f579"
+    },
+    {
+      "path": "scripts/interface-refinement-preservation.mjs",
+      "bytes": 1475,
+      "sha256": "d8e9faeaf10afa9fcc99a69e41e220046e2cb52de063cb6a72a1da781b052db8"
+    },
+    {
+      "path": "scripts/liquid-navigation-browser.mjs",
+      "bytes": 10422,
+      "sha256": "ffc0966d6a25e62c90b4eda17050e838fee1b4db7efcc252e0047e98aee7e965"
+    },
+    {
+      "path": "scripts/loading-orbs-browser.mjs",
+      "bytes": 9292,
+      "sha256": "9ed295f728d1fcb74cfbcf00e9806a5ba4d237947b4f0bb3e296560bcc8f1fb3"
+    },
+    {
+      "path": "scripts/loading-orbs-fixture.jsx",
+      "bytes": 3470,
+      "sha256": "405c7758863721cf0952129a564437f2a75adf003ebd379d75a8c6b8ac53c53c"
+    },
+    {
+      "path": "scripts/loading-orbs-preservation.mjs",
+      "bytes": 1892,
+      "sha256": "e0cfed7208533c8f8e1a81c2e24b884781bd1d4fbf41faab04de63481b839784"
+    },
+    {
+      "path": "scripts/menu-panel-preview-browser.mjs",
+      "bytes": 3745,
+      "sha256": "18d2137be83246d110498ae56e14be7c605331de405f06a2ae8f20e239f43cb9"
+    },
+    {
+      "path": "scripts/navigation-scroll-browser.mjs",
+      "bytes": 4514,
+      "sha256": "9c0b95b1dd4817823845c7730500abe5811cfbceb9654dc580b1e7a84c1d6311"
+    },
+    {
+      "path": "scripts/opening-browser.mjs",
+      "bytes": 15776,
+      "sha256": "a17e5c5b46a8ce582c011aa2d246bbc8e31924c9c4c21cc3465ff183671a4d8a"
+    },
+    {
+      "path": "scripts/opening-polish-preservation.mjs",
+      "bytes": 1289,
+      "sha256": "29dd7c6a5a0c6d6dc3a206f908c96d677f9c5b85ce2b007772a9d65c006f842d"
+    },
+    {
+      "path": "scripts/opening-preservation-check.mjs",
+      "bytes": 944,
+      "sha256": "667f9c76a3140a1d5e43d6f780945a9451475468c702cbbf51fe21b8b41b72a6"
+    },
+    {
+      "path": "scripts/operations-release-smoke.mjs",
+      "bytes": 4994,
+      "sha256": "473fe7ce4a8767a7273123f86b979731864ed3c569c7abcb7fb059902250e393"
+    },
+    {
+      "path": "scripts/optimise-festival-imagery.py",
+      "bytes": 2102,
+      "sha256": "051d9fd9ba4b1350e9e005f34816f377ffc63269c8524c4b3931b06149646c54"
+    },
+    {
+      "path": "scripts/pass-avatar-layout.mjs",
+      "bytes": 3732,
+      "sha256": "ff79068824a193add43fe2847c4ebed8b9e10c5bc93e7072f996ed5a28bdc014"
+    },
+    {
+      "path": "scripts/pass-design-browser.mjs",
+      "bytes": 5483,
+      "sha256": "797dd74d84f0bdaf21e9123a0ab06797d6592437255bfb3766b116727b45f9a5"
+    },
+    {
+      "path": "scripts/pass-local-verification.mjs",
+      "bytes": 4871,
+      "sha256": "097fa186a6856f40e79381aa5e46a5d5f21d1b49d2fd9876d73b652024b5692b"
+    },
+    {
+      "path": "scripts/pass-pdf-samples.mjs",
+      "bytes": 1410,
+      "sha256": "cc0b7f3b1f734ff3a2b288724f8b947697965d4da830bcb827117e9d04a8232a"
+    },
+    {
+      "path": "scripts/pass-release-smoke.mjs",
+      "bytes": 3107,
+      "sha256": "50056372a2c717a1d9433b252b8553587f6c7d70d38654eead5742cbeb700e52"
+    },
+    {
+      "path": "scripts/prepare-checkin-test.mjs",
+      "bytes": 9809,
+      "sha256": "57a20a8c606c1d18e85643a094d5b395df7b90429b6bb92bde6c7b5fc476c949"
+    },
+    {
+      "path": "scripts/readiness-browser.mjs",
+      "bytes": 11819,
+      "sha256": "05f7330c6c8bbdc34dd7941d5b34aeb0725c22e98d1b01970d6787dd3307dc26"
+    },
+    {
+      "path": "scripts/staff-flow-browser.mjs",
+      "bytes": 16288,
+      "sha256": "e4fe53c49db9effa46653107cbc5d2683b51cff669ad0564c218397ab3274cd6"
+    },
+    {
+      "path": "scripts/team-guide-browser.mjs",
+      "bytes": 5135,
+      "sha256": "696b952a9a8f75a5774529ce6c48b61c6fef2146fe5290d610dd2a6c274df73f"
+    },
+    {
+      "path": "scripts/verify-pass-qr.swift",
+      "bytes": 895,
+      "sha256": "eeb3c2b5a813dd7a3c6a64d1fd34a1e9995df4fb793f67488b4607b85cca7c98"
+    },
+    {
+      "path": "src/assets/accommodation-campus-room.jpg",
+      "bytes": 323896,
+      "sha256": "f2f1b3e28b14f0500a1a9b5bc8555b4ed2bb85c40cac70d3b670a0b0dce944c8"
+    },
+    {
+      "path": "src/assets/artists/artist-ablaze-band.jpg",
+      "bytes": 48173,
+      "sha256": "e4a934c2a0801faa5284dd34483ff5321ef1fa9f55be1e772f675b8299c7569e"
+    },
+    {
+      "path": "src/assets/artists/artist-aryan-gala.jpg",
+      "bytes": 46989,
+      "sha256": "91fdf10598b8e94f92bebfca789bd7278db54613046ca8c71dd7fd24f3e55e45"
+    },
+    {
+      "path": "src/assets/artists/artist-gaurav-kapoor.jpg",
+      "bytes": 55131,
+      "sha256": "515ae12e6e63626c04373dd9ffd23b250b86faf9386d8533fba9a2a5bef8e3cb"
+    },
+    {
+      "path": "src/assets/artists/artist-mohammad-irfan.jpg",
+      "bytes": 96763,
+      "sha256": "1bf1280d830d557bd9176f78f3042f028b072db7c5dc88e65160fd4b59221ccf"
+    },
+    {
+      "path": "src/assets/artists/artist-sonu-nigam.jpg",
+      "bytes": 373617,
+      "sha256": "13de4cb963c22c96e181f0244e9e682d142f83d8b576dd79d0756cc2070f8cc8"
+    },
+    {
+      "path": "src/assets/avatar-loop.mp4.asset.json",
+      "bytes": 312,
+      "sha256": "f3a10afbeda503709a143c82f6d178ea2e8415de9ccabb5f5599c8d713cc072b"
+    },
+    {
+      "path": "src/assets/cat-academic.jpg",
+      "bytes": 113823,
+      "sha256": "40c8afbe16543c539db7fc57e8ccdf13d273cf63aa7d937d037d89960bacd90b"
+    },
+    {
+      "path": "src/assets/cat-art.jpg",
+      "bytes": 161636,
+      "sha256": "d071aac5b952f9376454e2b506a4d4a12c74bc98cce113b665fcd256ab20ae4e"
+    },
+    {
+      "path": "src/assets/cat-cultural.jpg",
+      "bytes": 112410,
+      "sha256": "8fa9054acca1a8b414657b2f425e493143930967636ea6aff4b057f24342e168"
+    },
+    {
+      "path": "src/assets/cat-informal.jpg",
+      "bytes": 122352,
+      "sha256": "86474de5cd2df96a618ebfb66742ed44c1b06355165d81e58e155740eb03b503"
+    },
+    {
+      "path": "src/assets/cat-literary.jpg",
+      "bytes": 122748,
+      "sha256": "33e03c16402050f6c68fef1015002d5be17bed626be389a2f7756525caf01a5e"
+    },
+    {
+      "path": "src/assets/cat-pronites.jpg",
+      "bytes": 52142,
+      "sha256": "c1df2cbfd77cddfcc14133fee11a8bd40c4c4eb8057f44c83e386ffc24405c04"
+    },
+    {
+      "path": "src/assets/cat-sports.jpg",
+      "bytes": 110464,
+      "sha256": "43eff49e823c9f775ae80838ff76c7b5e5b3735ebec8c1e304b909e61e3fab26"
+    },
+    {
+      "path": "src/assets/cat-workshops.jpg",
+      "bytes": 53824,
+      "sha256": "1886f81c84fb4361dc65c97cd2930c1be0d70f59bc77a341cbb53bffcd1fbd9a"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-128.png",
+      "bytes": 22507,
+      "sha256": "e5cef1aac88094f310d569df8b0b6a7a053b9592a2ff6673fa80f5118efcf4fd"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-128.webp",
+      "bytes": 6470,
+      "sha256": "d94d80ef449479e1e4006cf950834a1770e55e04c035d6d311801bab73d423ab"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-384.png",
+      "bytes": 170558,
+      "sha256": "3f7a42c5501f4c0c781e4a3bf55f9b74f96f0fc463dea634288cf78eed4aa5b4"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-384.webp",
+      "bytes": 38810,
+      "sha256": "c8f31bd345de32328283dfb31f4065ab79fcb194c70c6f6a8981195abb5a669c"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-crownless-cleanplate-v2.png",
+      "bytes": 1807607,
+      "sha256": "9c3b72a79d14bdebd5c544e2cb24d2f50cdf282ce3b61deef152bc23ab97ee01"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-crownless-cleanplate-v2.webp",
+      "bytes": 1216672,
+      "sha256": "9ea1e57044f01a6dd88b6bec3458ff20279701162bcc0ad040340a8380cb7aa0"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-eyes-closed-384.png",
+      "bytes": 260561,
+      "sha256": "e4a8b3ed024bce778d2432e58a69469f4291c6ce9e235ed5b3e5e4193f087f25"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-eyes-closed-768.png",
+      "bytes": 933539,
+      "sha256": "4b4fa0d6dd0a533283f4bead98b6460722d4b5145be8deca9df427aa56ef9c1f"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-eyes-closed.png",
+      "bytes": 2048524,
+      "sha256": "11fcefed2af2a8c97d3de867e2656ce6bdee857fdff37f5f101a405fa9d8874f"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-royal-1024.png",
+      "bytes": 1597827,
+      "sha256": "235708fcb864cf7ee0b5119b113f005c537dcf0ca3a72383193e4906f11b36ea"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-royal-128.png",
+      "bytes": 34655,
+      "sha256": "8c2ec900eae92faabc4e7ed17ae545ac097456f450847cb9837b841f0e4ef60f"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-royal-384.png",
+      "bytes": 260254,
+      "sha256": "8b3b185ea0c9b8642fe308a6c4d2b47433e62563e086502fa8d41383a014f70e"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-royal-768.png",
+      "bytes": 942219,
+      "sha256": "0bc0c43d6e14813fa51362db2e3c8be1999f490fa66281fdfc58ba2bfd6c1bd6"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-royal-artwork.png",
+      "bytes": 2873439,
+      "sha256": "b480d88afce161647cfbad1a937c0799105270b4d03ef355285a75ca8f0c4272"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar-royal.png",
+      "bytes": 2091935,
+      "sha256": "e1534cab037bfa672dcf47ce519de8e63872f30b2f912f710b862f895f1a3802"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar.png",
+      "bytes": 263779,
+      "sha256": "f13dff7f9997eab235ab0dec4af17adfe6f8e7e5354da71210337d145f6f5f0f"
+    },
+    {
+      "path": "src/assets/cerebrexia-avatar.png.asset.json",
+      "bytes": 470,
+      "sha256": "4b7cec9a2a9546f487d96c7dbcdef1102083afede5081c187036de724ef1383a"
+    },
+    {
+      "path": "src/assets/cerebrexia-batman-ref.png",
+      "bytes": 411460,
+      "sha256": "8b9785f0e632fdfe333115a2146d08f93c2cf96851d3ba98e4ea110ebe320b87"
+    },
+    {
+      "path": "src/assets/cerebrexia-guardian-halo-v3.jpg",
+      "bytes": 213719,
+      "sha256": "b9c70fb7edc30b793630be533caecd36e48eb11ecaf85adc4031c0ff9b3c4e06"
+    },
+    {
+      "path": "src/assets/cerebrexia-mark.png",
+      "bytes": 955506,
+      "sha256": "d42a5baaa48981540f5f256a5edd85bf4f320ebb37a7d6b3ed0318d545bff929"
+    },
+    {
+      "path": "src/assets/cerebrexia-obsidian-background.webp",
+      "bytes": 157064,
+      "sha256": "2a397c694ddc519e033d5b7143e7d5755d966f29c6f86b47a0e55eb35d47319e"
+    },
+    {
+      "path": "src/assets/cerebrexia-royal-atmosphere-v2.jpg",
+      "bytes": 291941,
+      "sha256": "1ede7c3dc8afb5c5d2c442eb1f2e07e1b5bc915678bd5d62886c5224eda529ba"
+    },
+    {
+      "path": "src/assets/cerebrexia-royal-atmosphere.jpg",
+      "bytes": 290488,
+      "sha256": "897b07eae8af24728b47fe61d0f54e97e3c9c7d96df8cf56812cd3cca2bb7079"
+    },
+    {
+      "path": "src/assets/cerebrexia-royal-veil-source.png",
+      "bytes": 1811834,
+      "sha256": "782b99291e5c90c66cc8613c5b6c7eeaee637c7ccdc4328d63c1af787e14f2cb"
+    },
+    {
+      "path": "src/assets/director-bindey-kumar-igims.jpg",
+      "bytes": 83663,
+      "sha256": "47ecbe851796ddae0de1a500112bb16b4e8abc73b83eb8737b766c562da39ffd"
+    },
+    {
+      "path": "src/assets/director-bindey-kumar.jpg.asset.json",
+      "bytes": 482,
+      "sha256": "bb17a6ceca843980b89d21ed35c778b1ae33c8b20430804e0be74bb5834dddb0"
+    },
+    {
+      "path": "src/assets/event-worlds/art-rangoli-v2.jpg",
+      "bytes": 260131,
+      "sha256": "8884f1c1af2a5293b8fe3c8d34453792537ce2cb30626b710baada9256b8f7dc"
+    },
+    {
+      "path": "src/assets/event-worlds/literary-spoken-word-v2.jpg",
+      "bytes": 111158,
+      "sha256": "c4dd47b2c16e99d6eb747e32e9d2c7e22e0a975010853fb8c080001bc4e2d4be"
+    },
+    {
+      "path": "src/assets/events-editorial/abhinay-film-reenactment.jpg",
+      "bytes": 250851,
+      "sha256": "01b8bd5ca4e08bf4cdef64c8ffc85bff343b5c9f473682a5b3f3be9a657d9683"
+    },
+    {
+      "path": "src/assets/events-editorial/agora-debate.jpg",
+      "bytes": 150520,
+      "sha256": "3172dd265700cfcee0ffded4f8cb366a24b3e2ff8f5921040d6dbce6aa2f09eb"
+    },
+    {
+      "path": "src/assets/events-editorial/antakshari.jpg",
+      "bytes": 231925,
+      "sha256": "d7629cf952b3dea96473286a2334c8553b6aff810def01cd9bb5d295ff5a6765"
+    },
+    {
+      "path": "src/assets/events-editorial/aripan-rangoli.jpg",
+      "bytes": 323472,
+      "sha256": "b3c99da1be76890d31c054aa5f62a7f0a967749cad5c2dee8d3b8c088da274ee"
+    },
+    {
+      "path": "src/assets/events-editorial/arm-wrestling.jpg",
+      "bytes": 224963,
+      "sha256": "7afd5f4d472e5b9d93b837b25d8fb67c844fbaf58b25f0ce369df6e2616d20bf"
+    },
+    {
+      "path": "src/assets/events-editorial/artistic-anatomy.jpg",
+      "bytes": 225707,
+      "sha256": "245a83a40cc315b198abdf5a3753b69dc9b0cd2f3f0383782f0cd194dcdb77e9"
+    },
+    {
+      "path": "src/assets/events-editorial/athletics.jpg",
+      "bytes": 288846,
+      "sha256": "26640a2d42e71a7cbbb50ad1140930e7e4bc99060ae7cc0e4570d8c686d3aaf4"
+    },
+    {
+      "path": "src/assets/events-editorial/badminton.jpg",
+      "bytes": 197211,
+      "sha256": "ab40455d1b988a34fb367fa8e69fe88780382a86ac8db39a5cdface19f039442"
+    },
+    {
+      "path": "src/assets/events-editorial/bgmi.jpg",
+      "bytes": 214792,
+      "sha256": "1f580811b6def0e5ebdadf526d43e25859256a6e72fd0af4d86097b64b881d45"
+    },
+    {
+      "path": "src/assets/events-editorial/carrom.jpg",
+      "bytes": 217240,
+      "sha256": "c581300eb1d577297264ff4c8466dd5db9f5e98240d04019d7c4995253763b0e"
+    },
+    {
+      "path": "src/assets/events-editorial/chess.jpg",
+      "bytes": 211191,
+      "sha256": "03974d3b1cce2a3fcdb3e2e47f579d193aed41a2ab6a7139b7f0a8465166ea29"
+    },
+    {
+      "path": "src/assets/events-editorial/chitraganga-painting.jpg",
+      "bytes": 243634,
+      "sha256": "276b19b475673613396d075f118164c0b41a40d2165083f361e93273ce5e1536"
+    },
+    {
+      "path": "src/assets/events-editorial/cine-seminar-psychiatry.jpg",
+      "bytes": 200587,
+      "sha256": "877f82be1b789c9e9264b2a53cfc678eaed969c4c68e538961ec6c8347a19c30"
+    },
+    {
+      "path": "src/assets/events-editorial/cinematica-film-making.jpg",
+      "bytes": 259814,
+      "sha256": "58494ccfc62cd29c76369218f681873c6c29c7081252c99e26e53401f6e5caf8"
+    },
+    {
+      "path": "src/assets/events-editorial/clinical-quiz.jpg",
+      "bytes": 193739,
+      "sha256": "cd5ec9421d6054bfdbc7bded7681c955a6c0e49bbe2ff4bc1658818bdc57da82"
+    },
+    {
+      "path": "src/assets/events-editorial/cooking.jpg",
+      "bytes": 237057,
+      "sha256": "623b57c569635b37682a4ba3f38b30e1ea89e4e02f459643b15e29410ca3e3ad"
+    },
+    {
+      "path": "src/assets/events-editorial/cyber-creation-digital-art.jpg",
+      "bytes": 232175,
+      "sha256": "d4ec81a428cd28c08225ed58f34732c9795a8837b0a461e919d0e7aae3c4591a"
+    },
+    {
+      "path": "src/assets/events-editorial/dare-to-dart.jpg",
+      "bytes": 209240,
+      "sha256": "e23e6ea833316d25d3fb8c06ac362052d7e6256b63f2906707cb0a7e561bd0d4"
+    },
+    {
+      "path": "src/assets/events-editorial/dharohar-group-folklore.jpg",
+      "bytes": 319634,
+      "sha256": "f6b9e3ee5a7c9974078e9b81d14e684fb575ec179c88680d59d07132fc07f624"
+    },
+    {
+      "path": "src/assets/events-editorial/dharohar-solo-folklore.jpg",
+      "bytes": 238728,
+      "sha256": "6564fa72b5e9676ccb610a8874f7d110f9294e99d058f76373c7bafaefd63927"
+    },
+    {
+      "path": "src/assets/events-editorial/doodle-dreams.jpg",
+      "bytes": 271288,
+      "sha256": "f07f4faee2c9b5285e91ab181e76c7dd3d67cfc06bdf34d7ddf10400b6b01142"
+    },
+    {
+      "path": "src/assets/events-editorial/dumb-charades.jpg",
+      "bytes": 188694,
+      "sha256": "6e3851c2a01f153020ac7f6256eb9a682b73a2eb43c3e716895ebbc279890d73"
+    },
+    {
+      "path": "src/assets/events-editorial/family-feud.jpg",
+      "bytes": 205526,
+      "sha256": "cb3fa76f7e856ec7eb0d473db282b14dd6791923e9c1d762750d13247fb74327"
+    },
+    {
+      "path": "src/assets/events-editorial/film-reenactment.jpg",
+      "bytes": 193958,
+      "sha256": "cb772c62b3e43ca1c82f89e65596bdda316edc6a6351398c78dd95671a3376e1"
+    },
+    {
+      "path": "src/assets/events-editorial/flamenco-group-dancing.jpg",
+      "bytes": 238012,
+      "sha256": "b384511195f52f1c804e9c7307b078c67243a20de9a5b462e1d761b042df8889"
+    },
+    {
+      "path": "src/assets/events-editorial/flamenco-solo.jpg",
+      "bytes": 248179,
+      "sha256": "ec15e51f7595a5a2af6679c91fa73303e0bbe550bc775aeaa303e0494e4efd9b"
+    },
+    {
+      "path": "src/assets/events-editorial/football.jpg",
+      "bytes": 307328,
+      "sha256": "5c346f3fe04b1a5c956a0f1bfd42a5f37a8a76bfaf7cd06e96888c17f546f3ec"
+    },
+    {
+      "path": "src/assets/events-editorial/general-quiz.jpg",
+      "bytes": 211490,
+      "sha256": "7780639bc7145575401b67062dff99aa5712f95fb7e14e7d2b605e937c097e7c"
+    },
+    {
+      "path": "src/assets/events-editorial/got-talent.jpg",
+      "bytes": 232729,
+      "sha256": "8afe3812c0d5f7ece9c91a898eaee3c3a8c0fc4c70f7534239c367da8cf5cc10"
+    },
+    {
+      "path": "src/assets/events-editorial/groove-gala-on-the-spot-dance.jpg",
+      "bytes": 240617,
+      "sha256": "5e64d33b8993b5d9b6d6862a07d4acc2567d81f3f59aa5a159b45032dd993c2c"
+    },
+    {
+      "path": "src/assets/events-editorial/histopath-art.jpg",
+      "bytes": 284591,
+      "sha256": "2cd4ad88b3858aff1a86a7af200800daad406fb0810769a3b9bc5edb37b3abd7"
+    },
+    {
+      "path": "src/assets/events-editorial/hridaya-poetry-shayari-speech-monologue-narration.jpg",
+      "bytes": 173446,
+      "sha256": "3bcffce5e02125145651cfc9d444e2957cc5f56400e3fe5c2290a00b39648256"
+    },
+    {
+      "path": "src/assets/events-editorial/hridaya-poetry-shayari-written.jpg",
+      "bytes": 237606,
+      "sha256": "d96c4bec97b81fc46f2a5cb5a81ebb4c7763b83170e1dc7ed7d039230930ab0e"
+    },
+    {
+      "path": "src/assets/events-editorial/kabaddi.jpg",
+      "bytes": 331358,
+      "sha256": "6038907f93a9bc49b2299ca61f43b8662a2369ce29e9c2cc5a5570dc91ef95bf"
+    },
+    {
+      "path": "src/assets/events-editorial/kho-kho.jpg",
+      "bytes": 339439,
+      "sha256": "94841dc9382224fd55b81629c446dc7e9f5fb0fb120eef53ec3208e83cc0cff1"
+    },
+    {
+      "path": "src/assets/events-editorial/lensanity-photography.jpg",
+      "bytes": 214876,
+      "sha256": "73e0f745a5dff0497a284062c35e5e5b896d2e54db85ae499b2f296c56bd27d4"
+    },
+    {
+      "path": "src/assets/events-editorial/magic-mask-face-painting.jpg",
+      "bytes": 222590,
+      "sha256": "ab90fe509c60dfcfe7c9f4763d55f7b168ff2153223407d75e4ab9b5b47f5225"
+    },
+    {
+      "path": "src/assets/events-editorial/medimelody-song-se-syndrome.jpg",
+      "bytes": 221601,
+      "sha256": "37b693341e892fb19725c138c6aca543900ba9578103eca894fd108a72d815ac"
+    },
+    {
+      "path": "src/assets/events-editorial/mehendi-delights.jpg",
+      "bytes": 302743,
+      "sha256": "9d059254fb801fc2da0654fda492203b5f0a1626d436ad46afdef29a3195f64f"
+    },
+    {
+      "path": "src/assets/events-editorial/meme-central.jpg",
+      "bytes": 211483,
+      "sha256": "ab0fc2b91c426ed43758dc9771052452d3ebc003c2620f1bc1666a7da10d208f"
+    },
+    {
+      "path": "src/assets/events-editorial/men-s-cricket.jpg",
+      "bytes": 307981,
+      "sha256": "714618cb20a7fe7422ed01088b5705e470ca1700b1a5fb5ba66af67a7abdba43"
+    },
+    {
+      "path": "src/assets/events-editorial/movie-night.jpg",
+      "bytes": 259947,
+      "sha256": "19f767524911b94a243b523e1e00ee994e8419d0677cfd315be0413881861239"
+    },
+    {
+      "path": "src/assets/events-editorial/musical-chairs.jpg",
+      "bytes": 236457,
+      "sha256": "36d94fa48a66cf9ab75a427f72235273b4dd87ca690973d7814d35c9684db18c"
+    },
+    {
+      "path": "src/assets/events-editorial/paraclinical-quiz.jpg",
+      "bytes": 173829,
+      "sha256": "a45ff0558dc87ca873220d85c3171ff142132d7102817c35291ad553fd4add80"
+    },
+    {
+      "path": "src/assets/events-editorial/pop-culture-quiz.jpg",
+      "bytes": 192257,
+      "sha256": "0804b8f45b2312a30cc4b8e6f6b518c778f1e8976ba66f9d281f5f07e09a849d"
+    },
+    {
+      "path": "src/assets/events-editorial/preclinical-quiz.jpg",
+      "bytes": 177040,
+      "sha256": "8f72d9c8d5d48e4e9b88aae9376a099dbd0e5588444aedf544835b4d1eeb8a7d"
+    },
+    {
+      "path": "src/assets/events-editorial/prom-night.jpg",
+      "bytes": 194756,
+      "sha256": "35d23366f413ccb0527066cc5d67532a48856406828c11fc8a1850ede58a94ed"
+    },
+    {
+      "path": "src/assets/events-editorial/push-up-challenge.jpg",
+      "bytes": 222852,
+      "sha256": "c90ffe3ff14b0b8efb77eeac54dea4081a0d4c38009a851f1be48773df6a6ab2"
+    },
+    {
+      "path": "src/assets/events-editorial/recycled-wonders-waste-art.jpg",
+      "bytes": 257014,
+      "sha256": "b541ea224a822faa7b8ccce72bde20b87b0005ce5c0fc027e50c0695c6150f2b"
+    },
+    {
+      "path": "src/assets/events-editorial/rubik-s-mania.jpg",
+      "bytes": 169495,
+      "sha256": "2752c0df15f6e5d850d26835ecbb1f81f62301b37be54a8b3f017f14f22c26f0"
+    },
+    {
+      "path": "src/assets/events-editorial/sculpture-spectacle-clay-art.jpg",
+      "bytes": 268023,
+      "sha256": "7376c48e3e5c1a115a78a6f5fcb1f7387c729daf7e541a8f7cd99178a35b3e41"
+    },
+    {
+      "path": "src/assets/events-editorial/spell-bee.jpg",
+      "bytes": 151440,
+      "sha256": "fa218193254cbc8439b7032f2db9795419b06f5490073f97b096f36ff5b455b6"
+    },
+    {
+      "path": "src/assets/events-editorial/stardust-bollywood-recreation.jpg",
+      "bytes": 210972,
+      "sha256": "00fa3769ca22a0f95145383060df6b06271ff9a9c9a65875bd57bf94c8f8ca46"
+    },
+    {
+      "path": "src/assets/events-editorial/suture-knot-so-easy.jpg",
+      "bytes": 219030,
+      "sha256": "4e988c07614f0ca2190d7e0a92d99feff909cff85f0dd17a1ef4510ddd1a0352"
+    },
+    {
+      "path": "src/assets/events-editorial/swarmay-singing.jpg",
+      "bytes": 283876,
+      "sha256": "9e4853b7de3a0dfea4919bd855698a907df4d5ead96c0d7f06e132627d58a5a6"
+    },
+    {
+      "path": "src/assets/events-editorial/table-tennis.jpg",
+      "bytes": 205301,
+      "sha256": "01b5706e249c38fcd671d23a4aae674f9cdd9cd9416388afa246f68d9822bf02"
+    },
+    {
+      "path": "src/assets/events-editorial/tattoo-titans.jpg",
+      "bytes": 212358,
+      "sha256": "37291238c2ec62bf9172c3cb0ff68fc4f08644e2f7cb84f23bf59c330a376402"
+    },
+    {
+      "path": "src/assets/events-editorial/tee-splash-t-shirt-painting.jpg",
+      "bytes": 263652,
+      "sha256": "a3565b8358fed0b15b220b53c891525384af2166e3be7de02ecaccda8c748919"
+    },
+    {
+      "path": "src/assets/events-editorial/tmkoc-quiz.jpg",
+      "bytes": 208287,
+      "sha256": "597e108e13ba0626d6e2ffa5c8350fa3ca8072d10db7d25391c20ba5d4797555"
+    },
+    {
+      "path": "src/assets/events-editorial/trauma-code-basic-life-support-workshop.jpg",
+      "bytes": 204268,
+      "sha256": "9139dac19f4ed82a4ed825f4c7284f368b16e500fea6032b8ce18f5e6c947067"
+    },
+    {
+      "path": "src/assets/events-editorial/treasure-hunt.jpg",
+      "bytes": 312171,
+      "sha256": "3798e7f9b9e37b17088e32113fb8c0fae233e4e829b1646197970d1f794dad59"
+    },
+    {
+      "path": "src/assets/events-editorial/tug-of-war.jpg",
+      "bytes": 314972,
+      "sha256": "5670d1339d5048483e9cdc9e6510ac3472b08bf07b359b49440a753d54183cdc"
+    },
+    {
+      "path": "src/assets/events-editorial/venust-fashion-show.jpg",
+      "bytes": 258449,
+      "sha256": "db32f560cbf1ce01ad1e97be56ae0b929a02e7fe3ac3fc734eb7a1b7a52e8782"
+    },
+    {
+      "path": "src/assets/events-editorial/volleyball.jpg",
+      "bytes": 314007,
+      "sha256": "b505bf86aacad4c2bfb88fd329184310d2a0085c2f8affefd4304027afcfae69"
+    },
+    {
+      "path": "src/assets/events-editorial/women-s-cricket.jpg",
+      "bytes": 268323,
+      "sha256": "3a30ef72428894dfbb11a8733f8d0ed5763fe9d6e5017245209cccba3f14a93a"
+    },
+    {
+      "path": "src/assets/events/abhinay-film-reenactment.jpg",
+      "bytes": 53768,
+      "sha256": "bb9568b27030eabd27597c057e3cccce2f3d8cfae2066b56d2fcf2d0c9dfd4c4"
+    },
+    {
+      "path": "src/assets/events/agora-debate.jpg",
+      "bytes": 90984,
+      "sha256": "5ac71fd956407211813f004538e49530707f0b16abc59a6d33ffdc727e25a2f4"
+    },
+    {
+      "path": "src/assets/events/antakshari.jpg",
+      "bytes": 110368,
+      "sha256": "5d76b2597c5013268171d38ed06a7e2814a3a6dbf777f75de0dbfacfa4988495"
+    },
+    {
+      "path": "src/assets/events/aripan-rangoli.jpg",
+      "bytes": 122858,
+      "sha256": "f8480f9879a2339300da0dba4ddba411c7194652b9747df9ba9839975e9fd65d"
+    },
+    {
+      "path": "src/assets/events/arm-wrestling.jpg",
+      "bytes": 86611,
+      "sha256": "9ef8b73b6dbfe107c0be923f84f782a2dd7c9904834d8486dbb7deaf836a4fca"
+    },
+    {
+      "path": "src/assets/events/artistic-anatomy.jpg",
+      "bytes": 94765,
+      "sha256": "f24bb503af7f04a0d1c75549de337bff4027e96f815315d17c3a47ffbca544a8"
+    },
+    {
+      "path": "src/assets/events/athletics.jpg",
+      "bytes": 88343,
+      "sha256": "9722a76ff180a56426e7e82f4fe225d9b8d1efb3f67f90f8e3a6683b75f43024"
+    },
+    {
+      "path": "src/assets/events/badminton.jpg",
+      "bytes": 61442,
+      "sha256": "3c2800f6f219528ce5b4da69d948db63637c937c27b36de54e9a5dcf0bc997c2"
+    },
+    {
+      "path": "src/assets/events/bgmi.jpg",
+      "bytes": 68470,
+      "sha256": "00ae23c29c0bdb667492c8faa47f14cef0c611fe568da3bb3bb28fb4f80f5c34"
+    },
+    {
+      "path": "src/assets/events/carrom.jpg",
+      "bytes": 54626,
+      "sha256": "3f2e35f470e999f88a9038a82ee1efabcb879ee2240f54639eefa9ccbebf567a"
+    },
+    {
+      "path": "src/assets/events/chess.jpg",
+      "bytes": 76027,
+      "sha256": "843f8ca96f2abe2d2513ef3ea2e1ad6dc71b68d216d3d49758bbc32084467556"
+    },
+    {
+      "path": "src/assets/events/chitraganga-painting.jpg",
+      "bytes": 96399,
+      "sha256": "3ab54f9a1d52c97ed56523ef6883cf8be484aa91f0e6f0d558b7aeaa59a8a003"
+    },
+    {
+      "path": "src/assets/events/cine-seminar-psychiatry.jpg",
+      "bytes": 45886,
+      "sha256": "748484344e6ec89c75e7b9c7841b6f47d1cd9d8ebe441563d80bf6621d3f6c0f"
+    },
+    {
+      "path": "src/assets/events/cinematica-film-making.jpg",
+      "bytes": 52061,
+      "sha256": "e32e6d1309c1880c48d391ac79994b32686b345938779209b8d485b75ec0ccb7"
+    },
+    {
+      "path": "src/assets/events/clinical-quiz.jpg",
+      "bytes": 93343,
+      "sha256": "7af04f36a7ea85798bb3221219de360f6aee47ee49d04aaede25a069e13d4f18"
+    },
+    {
+      "path": "src/assets/events/cooking.jpg",
+      "bytes": 103054,
+      "sha256": "27b3338eb66e96138a0a1eda6e3f3fdf7203f4cdbecde8b2a985e294c502bef3"
+    },
+    {
+      "path": "src/assets/events/cyber-creation-digital-art.jpg",
+      "bytes": 60375,
+      "sha256": "4299698ed14f8c8f7108c67788cb75edab57f20487e4a47c77aa720cf2791d3e"
+    },
+    {
+      "path": "src/assets/events/dare-to-dart.jpg",
+      "bytes": 84772,
+      "sha256": "76e2bc932fe429d6dfe4aa72d8249339f543405ec28455d6d282c60efbd29f93"
+    },
+    {
+      "path": "src/assets/events/dharohar-group-folklore.jpg",
+      "bytes": 116293,
+      "sha256": "2804d9b91d653dfd53ca0797c536e0ed9fb6b34dad182b5c290f12f170161215"
+    },
+    {
+      "path": "src/assets/events/dharohar-solo-folklore.jpg",
+      "bytes": 86538,
+      "sha256": "57a4ecc2a2ef10b2fafcbeebb2f158da39281dd74ba31f8fd8f6bfdaa271d82e"
+    },
+    {
+      "path": "src/assets/events/doodle-dreams.jpg",
+      "bytes": 163602,
+      "sha256": "f27b1b209040a05050612254f08cbf723e40568c7be2a80fcd0b371f7f27c697"
+    },
+    {
+      "path": "src/assets/events/dumb-charades.jpg",
+      "bytes": 91882,
+      "sha256": "312e2ce9ef245cd80e5061e2c8d8c62288b60ae725fb4bfe95c777e84f7cd1a1"
+    },
+    {
+      "path": "src/assets/events/family-feud.jpg",
+      "bytes": 103828,
+      "sha256": "43309b3bc2573663e054b4d0684f6421892e800f3266e51a5b58a8ff1d85b2b6"
+    },
+    {
+      "path": "src/assets/events/film-reenactment.jpg",
+      "bytes": 88500,
+      "sha256": "5a0dc811db7a2594f56671cc4187696446aa9510b1bcbd6e1a3a35696128d502"
+    },
+    {
+      "path": "src/assets/events/flamenco-group-dancing.jpg",
+      "bytes": 84007,
+      "sha256": "52eabb45a08930a8d12ac095b426777085ab76f8b2b5c005ceb3e95604608f3e"
+    },
+    {
+      "path": "src/assets/events/flamenco-solo.jpg",
+      "bytes": 60542,
+      "sha256": "d89fdf7c7ee8cf2cd99340c7cf2cee2cb6b53ff9258bb4502cc7b08e346f7b65"
+    },
+    {
+      "path": "src/assets/events/football.jpg",
+      "bytes": 88363,
+      "sha256": "4a869cd669491fcef3e7ac248ea05718a48228cc0b0681de6d88e2c1cbbd67ea"
+    },
+    {
+      "path": "src/assets/events/general-quiz.jpg",
+      "bytes": 108639,
+      "sha256": "9895c11be2e7a215c8ec1a0145be7a9634dccb693e47662b7f19d6da6c64b836"
+    },
+    {
+      "path": "src/assets/events/got-talent.jpg",
+      "bytes": 85443,
+      "sha256": "7edf35f2218517edba3305c3666905487d42c18fd63b2542320ae780f54394fd"
+    },
+    {
+      "path": "src/assets/events/groove-gala-on-the-spot-dance.jpg",
+      "bytes": 85572,
+      "sha256": "db21ea70041e76507488a88b5c18120ddd9f3fb1e346e5f660f51843d71ccf60"
+    },
+    {
+      "path": "src/assets/events/histopath-art.jpg",
+      "bytes": 156138,
+      "sha256": "8f90ee8c4528d75218547179af51cc243ee093985339f7f39906327dc9521947"
+    },
+    {
+      "path": "src/assets/events/hridaya-poetry-shayari-speech-monologue-narration.jpg",
+      "bytes": 56546,
+      "sha256": "3c59b620434c9b561a4d0a7fda1441ab73a783ecd57bfb41ff30f063b5fd42bd"
+    },
+    {
+      "path": "src/assets/events/hridaya-poetry-shayari-written.jpg",
+      "bytes": 79772,
+      "sha256": "90c737f10f16e7001bde03c8729002c6b4775aca63918199023123834ae1fab8"
+    },
+    {
+      "path": "src/assets/events/kabaddi.jpg",
+      "bytes": 119659,
+      "sha256": "a5aa3e4a7622b367a960073304e42962ace63b6a1e67f0502b84bd89e833d828"
+    },
+    {
+      "path": "src/assets/events/kho-kho.jpg",
+      "bytes": 103206,
+      "sha256": "a20ee7ee02a36042a0c6149aa7e221379a444e7b1b51363163f14bf744d874cb"
+    },
+    {
+      "path": "src/assets/events/lensanity-photography.jpg",
+      "bytes": 53329,
+      "sha256": "5f2b04060c251ff59e7d78ac5af61e461390f3a6eeacf8953acb88798ddbd3e8"
+    },
+    {
+      "path": "src/assets/events/magic-mask-face-painting.jpg",
+      "bytes": 73639,
+      "sha256": "fe61ffb6cadb0e1476596947b10d4db480f881f333ede20bc7aec22f58594e21"
+    },
+    {
+      "path": "src/assets/events/medimelody-song-se-syndrome.jpg",
+      "bytes": 56728,
+      "sha256": "1e33b0849761ead5a50f9017b86e66b548e0620deacea72087f64244c58b365c"
+    },
+    {
+      "path": "src/assets/events/mehendi-delights.jpg",
+      "bytes": 93018,
+      "sha256": "1a2534385305f0b1300ddbdac5bd79da2608c6e9b708f3def36690c4f6a6e1b8"
+    },
+    {
+      "path": "src/assets/events/meme-central.jpg",
+      "bytes": 96779,
+      "sha256": "ea3a9258f94646684a497e1a3ea5ee24b05ae46e5ec429903530267402f33ea9"
+    },
+    {
+      "path": "src/assets/events/men-s-cricket.jpg",
+      "bytes": 82532,
+      "sha256": "479bfe6cbc2e743d9a5090fa606412cc5a6fb234a8e989643489451e8bbe8a68"
+    },
+    {
+      "path": "src/assets/events/movie-night.jpg",
+      "bytes": 105761,
+      "sha256": "c95405e4babae58ca300bdfea43fe23baded8b2f39f8a8042be013e200eaca64"
+    },
+    {
+      "path": "src/assets/events/musical-chairs.jpg",
+      "bytes": 91817,
+      "sha256": "9e417dbc3f8220a08a4b8bab96f6ad6a36d4071b9c6b3d579a5c29ab1b99820b"
+    },
+    {
+      "path": "src/assets/events/paraclinical-quiz.jpg",
+      "bytes": 66616,
+      "sha256": "fa39574abc05e538b5b9c9b925a857ee6ede2a837b97badc74019d526b4be0a6"
+    },
+    {
+      "path": "src/assets/events/pop-culture-quiz.jpg",
+      "bytes": 181757,
+      "sha256": "3ef67ac0de1bbd67639f4766c146ed5ef8d0ba828712212d3dbd7a2dc05b7bc7"
+    },
+    {
+      "path": "src/assets/events/preclinical-quiz.jpg",
+      "bytes": 69431,
+      "sha256": "056871e113750e4c553524e1abc0a9880986c1b7492889663647a999e1a5f684"
+    },
+    {
+      "path": "src/assets/events/prom-night.jpg",
+      "bytes": 108771,
+      "sha256": "ea3ed553f6b1ec942d0d959d26df3566449ddaab5d2208fb0a26688373385b08"
+    },
+    {
+      "path": "src/assets/events/push-up-challenge.jpg",
+      "bytes": 64402,
+      "sha256": "80dd7ff6e4516e8ad798c77c3058696e7bfc4befce3fbc3f2114af34f261e2b9"
+    },
+    {
+      "path": "src/assets/events/recycled-wonders-waste-art.jpg",
+      "bytes": 148919,
+      "sha256": "07f4370743b0c5196a09b60ae7a6b42210fbff15b3df4599d0b8561a849d58c6"
+    },
+    {
+      "path": "src/assets/events/rubik-s-mania.jpg",
+      "bytes": 50359,
+      "sha256": "327d2f5fa77a72f3d41de7c107b4be8fc57f8631168355b49c2a0b9b6e1626cf"
+    },
+    {
+      "path": "src/assets/events/sculpture-spectacle-clay-art.jpg",
+      "bytes": 92047,
+      "sha256": "d6fa0433df47e76a973a87203a2d979e28ba0a76cb226381b1e5365f05931b72"
+    },
+    {
+      "path": "src/assets/events/spell-bee.jpg",
+      "bytes": 94826,
+      "sha256": "27a717f7b3c8fb4ed17d9e539e043e9f5cc4342df0591f1963cd91d28168ae95"
+    },
+    {
+      "path": "src/assets/events/stardust-bollywood-recreation.jpg",
+      "bytes": 101782,
+      "sha256": "aa1ff1ee9915f121b4951ffc3a42776adf14e1c54bdfcc3046fd66ee9982a7c4"
+    },
+    {
+      "path": "src/assets/events/suture-knot-so-easy.jpg",
+      "bytes": 56140,
+      "sha256": "0e88f772388e0a1ab45cc426e972b6439affc634278f00610c7464deaac6c496"
+    },
+    {
+      "path": "src/assets/events/swarmay-singing.jpg",
+      "bytes": 55980,
+      "sha256": "45dcaad24a049cc45752e96173cee27e8b1b45f620f66b5d69373a76eb9e7622"
+    },
+    {
+      "path": "src/assets/events/table-tennis.jpg",
+      "bytes": 65922,
+      "sha256": "c6ec30ff6b3c87c8d210cb4db67c1f89847c26ae549dc0c3fa4446413de7265b"
+    },
+    {
+      "path": "src/assets/events/tattoo-titans.jpg",
+      "bytes": 80171,
+      "sha256": "ef568442e52f562d7620ce5698b16480d10fbf28e2a3411c874d93357feaf75f"
+    },
+    {
+      "path": "src/assets/events/tee-splash-t-shirt-painting.jpg",
+      "bytes": 119984,
+      "sha256": "f2b64f7b66fb7dabdd9d57bc8907a2bb8fea85f79c54092f60657053c9235c2c"
+    },
+    {
+      "path": "src/assets/events/tmkoc-quiz.jpg",
+      "bytes": 119318,
+      "sha256": "27af0585a6b8516e3e4b707ee1208468214de9bab46264add941ae759dfff8f5"
+    },
+    {
+      "path": "src/assets/events/trauma-code-basic-life-support-workshop.jpg",
+      "bytes": 54901,
+      "sha256": "2b2f6098b627ad408f87fca4242535430c49f7a14e3e399458b496a6a76ff180"
+    },
+    {
+      "path": "src/assets/events/treasure-hunt.jpg",
+      "bytes": 142813,
+      "sha256": "ccf4ed46b211d2b4dc54b48b56d35d11165a3635d88892afd33d849ee5441ffc"
+    },
+    {
+      "path": "src/assets/events/tug-of-war.jpg",
+      "bytes": 136076,
+      "sha256": "a9b020998cd7eeaa16272fdadcabd0f7dfa88646724e4de73e5a44f950aa9e32"
+    },
+    {
+      "path": "src/assets/events/venust-fashion-show.jpg",
+      "bytes": 77102,
+      "sha256": "270d4e15baef91e134bb1022413433f52e6da421a4fd190c77c0f8462284e4ac"
+    },
+    {
+      "path": "src/assets/events/volleyball.jpg",
+      "bytes": 114556,
+      "sha256": "45bbd0ddc87de788481072bf6710612350454ea3cc12c0a7547e7682a8ae31e7"
+    },
+    {
+      "path": "src/assets/events/women-s-cricket.jpg",
+      "bytes": 95551,
+      "sha256": "eb6a6891be0ae0067fcf00eaf5d0d5ca3daa6c00c7f47f318bb4f78d5bf74bab"
+    },
+    {
+      "path": "src/assets/festival-imagery/abhinay-film-reenactment-480.webp",
+      "bytes": 44656,
+      "sha256": "c4fca42c27c3b7623b8312588761dfb002a71194eabe8018afc9ae1296b305b0"
+    },
+    {
+      "path": "src/assets/festival-imagery/abhinay-film-reenactment-960.webp",
+      "bytes": 114204,
+      "sha256": "1d4dc250afa9af5ff847e4996c9a78c7fad72e8453a876e407efd2fcc28a92a6"
+    },
+    {
+      "path": "src/assets/festival-imagery/agora-debate-480.webp",
+      "bytes": 20918,
+      "sha256": "7de7e89160181fec1e97a34c1c2fef91391c37e386c21d382bed92c2ec0a7801"
+    },
+    {
+      "path": "src/assets/festival-imagery/agora-debate-960.webp",
+      "bytes": 52494,
+      "sha256": "1ce3ba48a23100844637e34e9d7155638ceecc73ba34d73c4499b1bf8eb4f892"
+    },
+    {
+      "path": "src/assets/festival-imagery/antakshari-480.webp",
+      "bytes": 41074,
+      "sha256": "9ca50d41739bab8711c1049d43278add6209ea4f1b2f2a694f826d06feeddcce"
+    },
+    {
+      "path": "src/assets/festival-imagery/antakshari-960.webp",
+      "bytes": 101028,
+      "sha256": "f5ecee495144de4207c1269fc15053bfae2e414f42068c08ac64bd88b6791353"
+    },
+    {
+      "path": "src/assets/festival-imagery/archive-crowd-480.webp",
+      "bytes": 57136,
+      "sha256": "0c1c2414941ab44735dc662b81c75a8e0fe8f6432b00b998fad8cdd71238875f"
+    },
+    {
+      "path": "src/assets/festival-imagery/archive-crowd-960.webp",
+      "bytes": 157256,
+      "sha256": "c63bbb6218ac773d601d14fecbc38be4c0ad940a71097b5a71751c33af8c55e9"
+    },
+    {
+      "path": "src/assets/festival-imagery/archive-sports-480.webp",
+      "bytes": 72902,
+      "sha256": "cbf6b30d29ae698a912128d027a1422cd15e40646b87f3b2457ee787e24b5024"
+    },
+    {
+      "path": "src/assets/festival-imagery/archive-sports-960.webp",
+      "bytes": 193692,
+      "sha256": "7c9042cde8e7c40d66fd5e875921aa1dd4836b6454fbd69b56c5c231177005c7"
+    },
+    {
+      "path": "src/assets/festival-imagery/archive-stage-480.webp",
+      "bytes": 49768,
+      "sha256": "b761d9d873f39635384f030d89bc9c002ccfdcc9ecf098da9597ebea46e97c05"
+    },
+    {
+      "path": "src/assets/festival-imagery/archive-stage-960.webp",
+      "bytes": 149244,
+      "sha256": "dd5d2b4cff2b6f9bfd4941dda19233ee643ab458b0b201d52f29cd057e3ae5b6"
+    },
+    {
+      "path": "src/assets/festival-imagery/aripan-rangoli-480.webp",
+      "bytes": 57256,
+      "sha256": "31886bffdc080fd616d41c1377b5ddc9089cc96169726a6017984d74f1bc962d"
+    },
+    {
+      "path": "src/assets/festival-imagery/aripan-rangoli-960.webp",
+      "bytes": 156978,
+      "sha256": "e117899aa3d7ccd8724a28ebddfd85d02993d5c8185255863800900c4bbf7c9e"
+    },
+    {
+      "path": "src/assets/festival-imagery/arm-wrestling-480.webp",
+      "bytes": 38210,
+      "sha256": "2ca32149222b52d90c6a8e3fc5c9bb2339738fc35df17d7adff2278e32c7bf23"
+    },
+    {
+      "path": "src/assets/festival-imagery/arm-wrestling-960.webp",
+      "bytes": 93744,
+      "sha256": "44218d74ed5ed26e266bb1ca518373ba2783cb0c1bf567784918951a83d1435c"
+    },
+    {
+      "path": "src/assets/festival-imagery/artistic-anatomy-480.webp",
+      "bytes": 39794,
+      "sha256": "02c2895be70a84fbb6d593fa5a955efa10cc5de1eac8450b1389ed9c90ad94f7"
+    },
+    {
+      "path": "src/assets/festival-imagery/artistic-anatomy-960.webp",
+      "bytes": 97694,
+      "sha256": "4a32bbd96f4fa6640ff3ba406c333493960045ec1e571a3a60cef90f77149984"
+    },
+    {
+      "path": "src/assets/festival-imagery/athletics-480.webp",
+      "bytes": 52312,
+      "sha256": "1d9a02c97f58ce1a6951caf524f330f6dd3b12880fa614fe64597ce4e8daea0f"
+    },
+    {
+      "path": "src/assets/festival-imagery/athletics-960.webp",
+      "bytes": 135880,
+      "sha256": "c5a81c525d7d6ba1fba362ee7efd73b5ed3d8e4581da83ad07578d046ef162d7"
+    },
+    {
+      "path": "src/assets/festival-imagery/badminton-480.webp",
+      "bytes": 28996,
+      "sha256": "12dcd6c1149d5d652b8761598d5c0a5ffaa106f955b94c54986316f05c3f5977"
+    },
+    {
+      "path": "src/assets/festival-imagery/badminton-960.webp",
+      "bytes": 79062,
+      "sha256": "616f179d977242645a768365523a466058564b03f94d06e473c9019ebbd2050b"
+    },
+    {
+      "path": "src/assets/festival-imagery/bgmi-480.webp",
+      "bytes": 38446,
+      "sha256": "2685bed2e8ce9b0f17d17765dc9b9ec8460b763ca5aa740b7444a0d0c68ec357"
+    },
+    {
+      "path": "src/assets/festival-imagery/bgmi-960.webp",
+      "bytes": 94842,
+      "sha256": "32baa7f7f40a5a54e11f88dec2a06a2acb4ebe72983ceb70b2b21ca16d3c96a7"
+    },
+    {
+      "path": "src/assets/festival-imagery/campus-480.webp",
+      "bytes": 22448,
+      "sha256": "cf4fbc8d134895682827ceaf4ac00aeec3d59b5d95780552b905294dce640653"
+    },
+    {
+      "path": "src/assets/festival-imagery/campus-960.webp",
+      "bytes": 74034,
+      "sha256": "f6e6d24049c1d2da4248fbaf7c6f5c180d351faac8812277b3acd4879d4ac611"
+    },
+    {
+      "path": "src/assets/festival-imagery/carrom-480.webp",
+      "bytes": 36910,
+      "sha256": "41fb6db3f153817cbda5e62e9b2818b41fb70bb1f69da0b86129adb51644c330"
+    },
+    {
+      "path": "src/assets/festival-imagery/carrom-960.webp",
+      "bytes": 88964,
+      "sha256": "8d54590425f7be199417cc95a5269f80f209e489f614946457751c8cc2fa87ab"
+    },
+    {
+      "path": "src/assets/festival-imagery/chess-480.webp",
+      "bytes": 35018,
+      "sha256": "951aa58b67f9ed1f6a967ff0ec5237f76352568eab895c1b138245724f8a0448"
+    },
+    {
+      "path": "src/assets/festival-imagery/chess-960.webp",
+      "bytes": 89246,
+      "sha256": "08647572bb5c64e751fabb0f0df5f86f2ff6a956cd4583013a316189a90fb3b7"
+    },
+    {
+      "path": "src/assets/festival-imagery/chitraganga-painting-480.webp",
+      "bytes": 42246,
+      "sha256": "2c64a1906f4d376e5c3efbbc766dc79f748fa558d6c916e8e4533cef2991d924"
+    },
+    {
+      "path": "src/assets/festival-imagery/chitraganga-painting-960.webp",
+      "bytes": 104398,
+      "sha256": "d1ed2a7709bff3c5481f146b614df5fa557873e9ab1aebe43404d429151bf2f7"
+    },
+    {
+      "path": "src/assets/festival-imagery/cine-seminar-psychiatry-480.webp",
+      "bytes": 30382,
+      "sha256": "e91b38b0ee0ac6e6f29ddf5ff4367c8d2d246857015e3fc22a0be8758bc94be7"
+    },
+    {
+      "path": "src/assets/festival-imagery/cine-seminar-psychiatry-960.webp",
+      "bytes": 78112,
+      "sha256": "6c3d685606854f7802fddec198fe00a061c54753da0f4b20c98a20513ac83a84"
+    },
+    {
+      "path": "src/assets/festival-imagery/cinematica-film-making-480.webp",
+      "bytes": 45884,
+      "sha256": "e9b11140a0089f2db690ef55e9193a6d3e65cdf2c07a848f48b0c5ad1047574b"
+    },
+    {
+      "path": "src/assets/festival-imagery/cinematica-film-making-960.webp",
+      "bytes": 116044,
+      "sha256": "126466b560b2987fb5419ae51967e4d77a9162c551f649b4030f4be5cd29b063"
+    },
+    {
+      "path": "src/assets/festival-imagery/clinical-quiz-480.webp",
+      "bytes": 30776,
+      "sha256": "edf40ae3834143eff4f247e4c823ec0a39cbb60228519b3d1806b491f1a31f2d"
+    },
+    {
+      "path": "src/assets/festival-imagery/clinical-quiz-960.webp",
+      "bytes": 76600,
+      "sha256": "c55a9d5726cc81fbf0a4f025e64886fdb0ab9c515ffa2d659f9745e3b15aae01"
+    },
+    {
+      "path": "src/assets/festival-imagery/cooking-480.webp",
+      "bytes": 43004,
+      "sha256": "a3eed3edc0bda79f09c5be471acb2bb5be2ee5eac56756f6b92471072fe934f5"
+    },
+    {
+      "path": "src/assets/festival-imagery/cooking-960.webp",
+      "bytes": 103750,
+      "sha256": "215924ce1e740140fca7328844147c29fc8ab1a3e6c78267d36eb5c9d858a18b"
+    },
+    {
+      "path": "src/assets/festival-imagery/cyber-creation-digital-art-480.webp",
+      "bytes": 38886,
+      "sha256": "d1a8a4c9947e94f161a509fcb1c882fc519ef1ad73c400564fcee3c2cc8138a0"
+    },
+    {
+      "path": "src/assets/festival-imagery/cyber-creation-digital-art-960.webp",
+      "bytes": 100362,
+      "sha256": "8e6265366cc68396be3fcd7171551ab9ed2d27f4ced17eeded0d6911f009298b"
+    },
+    {
+      "path": "src/assets/festival-imagery/dare-to-dart-480.webp",
+      "bytes": 34076,
+      "sha256": "5dd8502775399662226a72d97376e018f89049b11f07795d4a8cd9c5f352fb96"
+    },
+    {
+      "path": "src/assets/festival-imagery/dare-to-dart-960.webp",
+      "bytes": 85800,
+      "sha256": "51a5df3e464bebcdbaf7fa4171d951aaaff6e5e9aed2805753c0fc55c8d4abb0"
+    },
+    {
+      "path": "src/assets/festival-imagery/dharohar-group-folklore-480.webp",
+      "bytes": 58332,
+      "sha256": "b4e1082123a3ea6b4b57e9f347df0c6b667502e6e9216546bc7d664cea0bfb26"
+    },
+    {
+      "path": "src/assets/festival-imagery/dharohar-group-folklore-960.webp",
+      "bytes": 158560,
+      "sha256": "397d2c97d4f618c30fbfa0702c9fc2b5ab55ab5ce14cf10e1c37d6a34bdb7d45"
+    },
+    {
+      "path": "src/assets/festival-imagery/dharohar-solo-folklore-480.webp",
+      "bytes": 39858,
+      "sha256": "9460363f18fcc3ae588c67860c51e583bf142784f26edf1b3c7b4a87b12c6248"
+    },
+    {
+      "path": "src/assets/festival-imagery/dharohar-solo-folklore-960.webp",
+      "bytes": 106022,
+      "sha256": "84156dbdaa87e44dee9d004add32bbd26042456d050800f51fcaa342a0d60e16"
+    },
+    {
+      "path": "src/assets/festival-imagery/doodle-dreams-480.webp",
+      "bytes": 49184,
+      "sha256": "46703434eee3375a95144f08a0ff404f427e0f4adaf1ce23399c404bb4fdc71c"
+    },
+    {
+      "path": "src/assets/festival-imagery/doodle-dreams-960.webp",
+      "bytes": 124292,
+      "sha256": "8708799bcd70e9c65fb66617aa494c5ebe5b8659cdf613f7e31228689c378731"
+    },
+    {
+      "path": "src/assets/festival-imagery/dumb-charades-480.webp",
+      "bytes": 29722,
+      "sha256": "18100511f90579195c65097bd485efdd89fb779e13ddd0bb11c35274baf42604"
+    },
+    {
+      "path": "src/assets/festival-imagery/dumb-charades-960.webp",
+      "bytes": 77136,
+      "sha256": "db72d7566ace7bb6f97aa95c55b7ca515dc127b82af2713fc0aaf52198040613"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-abhinay-480.webp",
+      "bytes": 27658,
+      "sha256": "6d3f60f360dde52d926a6b0d6ab02b90c3f6bd356829c5d4522df3ea6d112870"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-abhinay-960.webp",
+      "bytes": 73554,
+      "sha256": "cfb5b65a9beb669e365907627f5d35508f5e865ca8a42aa52a78bdc0d1188824"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-agora-480.webp",
+      "bytes": 30102,
+      "sha256": "a9e7f0a5a6e3537d0177250b8bd937f38b6a9bc96ef9a14cabcf0d6e2fb7666f"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-agora-960.webp",
+      "bytes": 75582,
+      "sha256": "21b8043a81666ec52b6e6b1e544f4f9e5d39d1e8a67700e7ef30eb8b3f3d7909"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-antakshari-480.webp",
+      "bytes": 36752,
+      "sha256": "6b335161696eb1eb5299f44674b29d4ca348ded5e2a5aedce7d23a99d27979e0"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-antakshari-960.webp",
+      "bytes": 101314,
+      "sha256": "eee0fe81f871e35d132f4ca6ff86f7f165980f1867fd588b0a3aa117b460a74b"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-aripan-480.webp",
+      "bytes": 53960,
+      "sha256": "b1acc2c2bc442c9b4b3738d0295b77c32063fabe1d3d0daefeb890cdb3124652"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-aripan-960.webp",
+      "bytes": 166948,
+      "sha256": "313229b5ce9c6512b4d5e811639ee13e8a83bc59ac4344229ffddfda9480be48"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-athletics-480.webp",
+      "bytes": 36068,
+      "sha256": "12b1e501b632bad3f12b6ca8a72badfb0bf39b2e3abbcd1455a81580d91e7a7b"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-athletics-960.webp",
+      "bytes": 88790,
+      "sha256": "360712f08686b218db5d7912934596206a11c9f3528777fc2e1b449f4261a301"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-cine-seminar-480.webp",
+      "bytes": 18992,
+      "sha256": "9d2a0c98493c0fe645f6682667f6446dea43a8ce026fdbf222cfa3a224bbc9af"
+    },
+    {
+      "path": "src/assets/festival-imagery/event-cine-seminar-960.webp",
+      "bytes": 51258,
+      "sha256": "52a2a3b8973c9c49ce51291dfbc631a7a11872b3a2b7702adf8d6e5a662ab9f6"
+    },
+    {
+      "path": "src/assets/festival-imagery/family-feud-480.webp",
+      "bytes": 32916,
+      "sha256": "16a3bc93d548aa8f5268e98396cfee33daabd01c1f802555f08e8e8fd4a6d24d"
+    },
+    {
+      "path": "src/assets/festival-imagery/family-feud-960.webp",
+      "bytes": 84908,
+      "sha256": "12a0da59eba33e54785838c5df356b37809ac728b140bd46e7eec7dbaac24399"
+    },
+    {
+      "path": "src/assets/festival-imagery/film-reenactment-480.webp",
+      "bytes": 32184,
+      "sha256": "5b2c74860885b0e479a7063f3c7ad949c5ab8f0052f911025d9b6cbb822228e7"
+    },
+    {
+      "path": "src/assets/festival-imagery/film-reenactment-960.webp",
+      "bytes": 80478,
+      "sha256": "c90885d998634b3c170c6a194b8434a3a391308097ead662e1c8a1edc6aa131a"
+    },
+    {
+      "path": "src/assets/festival-imagery/flamenco-group-dancing-480.webp",
+      "bytes": 43132,
+      "sha256": "7cab1a2e2a59b657b993571f2d24218b7b027864c4b7413ac769b2edc7d40a28"
+    },
+    {
+      "path": "src/assets/festival-imagery/flamenco-group-dancing-960.webp",
+      "bytes": 104708,
+      "sha256": "93c24d0fdec556298121168d90ed3572050a3348ee670db7754582f1fd29da3a"
+    },
+    {
+      "path": "src/assets/festival-imagery/flamenco-solo-480.webp",
+      "bytes": 43622,
+      "sha256": "0704499bdf032281814d0a0ea66a583fd3eaea63b3dccb22f7f330b94fd0408e"
+    },
+    {
+      "path": "src/assets/festival-imagery/flamenco-solo-960.webp",
+      "bytes": 111958,
+      "sha256": "78d71b8d7d506da1a05e7e963f4ef93f09393ea70a81248039d1779071a2067f"
+    },
+    {
+      "path": "src/assets/festival-imagery/football-480.webp",
+      "bytes": 53742,
+      "sha256": "a9e81358a2835a970c4dda09dacb41536ce50449216c7234e9863b9654c440f7"
+    },
+    {
+      "path": "src/assets/festival-imagery/football-960.webp",
+      "bytes": 148646,
+      "sha256": "f411775b559aeed44aca7317a2f7f3271bd3702a5423949f5f0fb693118a8c76"
+    },
+    {
+      "path": "src/assets/festival-imagery/general-quiz-480.webp",
+      "bytes": 32398,
+      "sha256": "666db0b8b40b10f99b09e8cb36b7fe7712c8c9a7eb6ca1cbcfd3a6a3a5293fc4"
+    },
+    {
+      "path": "src/assets/festival-imagery/general-quiz-960.webp",
+      "bytes": 87912,
+      "sha256": "c126f75e5701d381a122d44216f5446f3ed90db8c526d2c6e5e7014b06232be7"
+    },
+    {
+      "path": "src/assets/festival-imagery/got-talent-480.webp",
+      "bytes": 41592,
+      "sha256": "f3d46e15420a28508eb239dba12e48c1b4d7dfbc80bc02193cd07c9760bb33fd"
+    },
+    {
+      "path": "src/assets/festival-imagery/got-talent-960.webp",
+      "bytes": 102202,
+      "sha256": "5e68836fda0cfaec012178222dcf34fbf1590118cbe3a698d833291ef3e8acaa"
+    },
+    {
+      "path": "src/assets/festival-imagery/groove-gala-on-the-spot-dance-480.webp",
+      "bytes": 43748,
+      "sha256": "fe881268a38e615c80fe492df724e5aa94b0418bb338a1e0785920396fa9d372"
+    },
+    {
+      "path": "src/assets/festival-imagery/groove-gala-on-the-spot-dance-960.webp",
+      "bytes": 104606,
+      "sha256": "be8dbca8ed31f15810037cab8ca3204c2c3ebc2c6619a3fa1f546a7686df6d1c"
+    },
+    {
+      "path": "src/assets/festival-imagery/histopath-art-480.webp",
+      "bytes": 50944,
+      "sha256": "dd23830ae3dd3010b2f67455ace157607dc506b704847eeb336e21572dbb01cf"
+    },
+    {
+      "path": "src/assets/festival-imagery/histopath-art-960.webp",
+      "bytes": 136382,
+      "sha256": "b9bd67fb822d648cd662f414ce0a4a4a1516dc42e235306026f77c3d480565be"
+    },
+    {
+      "path": "src/assets/festival-imagery/hridaya-poetry-shayari-speech-monologue-narration-480.webp",
+      "bytes": 27052,
+      "sha256": "079e178861aacaf800780d38865fba64c839f04721b36c0c9554ae354bb3b5b9"
+    },
+    {
+      "path": "src/assets/festival-imagery/hridaya-poetry-shayari-speech-monologue-narration-960.webp",
+      "bytes": 67322,
+      "sha256": "bbf4064ad2e9949c9ddeaaad05eff1009f3e76e40f3f299e389df9cf53d2b562"
+    },
+    {
+      "path": "src/assets/festival-imagery/hridaya-poetry-shayari-written-480.webp",
+      "bytes": 40288,
+      "sha256": "e56bf634a70a259e172c94b96ab1f973df180dfbc1b03de01d52919ba859cb43"
+    },
+    {
+      "path": "src/assets/festival-imagery/hridaya-poetry-shayari-written-960.webp",
+      "bytes": 105258,
+      "sha256": "e9886b7ff79e44b6498680e920e2b868e7d75f69d108cdea89a5caf237e92a1d"
+    },
+    {
+      "path": "src/assets/festival-imagery/kabaddi-480.webp",
+      "bytes": 60242,
+      "sha256": "1985eceb049833a8e0c70c1ad92dff44a409abbba48c137114054003e827d124"
+    },
+    {
+      "path": "src/assets/festival-imagery/kabaddi-960.webp",
+      "bytes": 162804,
+      "sha256": "860252f55b99b67895d11611584ab17fbf2c64b24fc8d71a430effce24cef7f9"
+    },
+    {
+      "path": "src/assets/festival-imagery/kho-kho-480.webp",
+      "bytes": 59306,
+      "sha256": "b5036fb368d4fe2e6b3eb9e6896267e16f2d101a782a6238b5860b5914635519"
+    },
+    {
+      "path": "src/assets/festival-imagery/kho-kho-960.webp",
+      "bytes": 171402,
+      "sha256": "34fc11a0ed3cf4eef9ac66c7dae939f6945bca2be774cf5b919c6982a26b6e20"
+    },
+    {
+      "path": "src/assets/festival-imagery/lensanity-photography-480.webp",
+      "bytes": 37024,
+      "sha256": "60f280fd400a54168e5d843f1daf786dfabf09fe295da5426538140a0c3f6199"
+    },
+    {
+      "path": "src/assets/festival-imagery/lensanity-photography-960.webp",
+      "bytes": 92780,
+      "sha256": "8277827269a8bde0e8b3a7d9c758e9cbeadaf1e85de4d2f0e8b4e15b943005d8"
+    },
+    {
+      "path": "src/assets/festival-imagery/magic-mask-face-painting-480.webp",
+      "bytes": 33914,
+      "sha256": "592c4f00c8fd4edd7de42a7d77b8a5cd2205cc1ef0ad8fd00cfb2ecde98ab4b0"
+    },
+    {
+      "path": "src/assets/festival-imagery/magic-mask-face-painting-960.webp",
+      "bytes": 92582,
+      "sha256": "c278d7c6825623c8af1914fd2a548152a4a11eebfcd6a764ad33d89d1a21c992"
+    },
+    {
+      "path": "src/assets/festival-imagery/medimelody-song-se-syndrome-480.webp",
+      "bytes": 36910,
+      "sha256": "61627f68ff5ac54936179e3b55b0cd3e505fcdc7f526d0c70ae10eb2380b40b7"
+    },
+    {
+      "path": "src/assets/festival-imagery/medimelody-song-se-syndrome-960.webp",
+      "bytes": 95476,
+      "sha256": "0d2cd0fa951c9631b686ea2c765617c6d1a3104db5134f46cd65d189dc966857"
+    },
+    {
+      "path": "src/assets/festival-imagery/mehendi-delights-480.webp",
+      "bytes": 54448,
+      "sha256": "ce5b6ed8cdc1765d1524e40e1893512d431994c88e11b1924372000ab4da0fd1"
+    },
+    {
+      "path": "src/assets/festival-imagery/mehendi-delights-960.webp",
+      "bytes": 148044,
+      "sha256": "601b49bda15a949273e8eadc0eee8ab88db68b54447efdd7596e0f27e5dd475f"
+    },
+    {
+      "path": "src/assets/festival-imagery/meme-central-480.webp",
+      "bytes": 37668,
+      "sha256": "5da28b333b50bfcd9d1d67b5e2c9575ee085f01c9f9111ae6aa5f7db3e373512"
+    },
+    {
+      "path": "src/assets/festival-imagery/meme-central-960.webp",
+      "bytes": 85866,
+      "sha256": "1dd77d7f9cb488a921ec89a10552ed8192935962888f6ee5a7d5c31dc486ca26"
+    },
+    {
+      "path": "src/assets/festival-imagery/men-s-cricket-480.webp",
+      "bytes": 56482,
+      "sha256": "95d9b7bd5b9e29fe95773b0ef43145e529818003af33fa87c916e12b9bd811a8"
+    },
+    {
+      "path": "src/assets/festival-imagery/men-s-cricket-960.webp",
+      "bytes": 150620,
+      "sha256": "9c4b579151f9d696a3d5e291cb307ef2c276ba8392cb2b8caba76f7308e18f1b"
+    },
+    {
+      "path": "src/assets/festival-imagery/movie-night-480.webp",
+      "bytes": 48616,
+      "sha256": "82bbd08d86764600b5cf9dcc76e218154a8710f1cb75ec3f41576b4d0981d270"
+    },
+    {
+      "path": "src/assets/festival-imagery/movie-night-960.webp",
+      "bytes": 120284,
+      "sha256": "41e4ee11f1a9ed6fb83e001964f585c712ead6fb78f9ffa934ab7f4488d69f4e"
+    },
+    {
+      "path": "src/assets/festival-imagery/musical-chairs-480.webp",
+      "bytes": 39524,
+      "sha256": "a64f8f9dc4167d3ff8b412d6e7c86be23ffaafd587d9e82cc3d311d64cf7ae7c"
+    },
+    {
+      "path": "src/assets/festival-imagery/musical-chairs-960.webp",
+      "bytes": 101516,
+      "sha256": "5533bb68c49c2d51e35d00247dd7ba147ae47bbf8895cdfcd58351ad6c1db44e"
+    },
+    {
+      "path": "src/assets/festival-imagery/paraclinical-quiz-480.webp",
+      "bytes": 27714,
+      "sha256": "afe0d0ed35528b65ff405c6a6775ca9bbf13888cdfad88f165426512ee94f734"
+    },
+    {
+      "path": "src/assets/festival-imagery/paraclinical-quiz-960.webp",
+      "bytes": 67408,
+      "sha256": "32b503bf04ad258db43a516f21c6ca0ed237291132944d905c4a89eeb91a352d"
+    },
+    {
+      "path": "src/assets/festival-imagery/pop-culture-quiz-480.webp",
+      "bytes": 32790,
+      "sha256": "94ae9e666f84da1ca45101b924cc4ce0497875c0dce24747f2930e1f0466e07c"
+    },
+    {
+      "path": "src/assets/festival-imagery/pop-culture-quiz-960.webp",
+      "bytes": 78500,
+      "sha256": "279d235eb82adba892fbcfd8ad3e3e280bf7125bfac4a0b7f9907457b165b336"
+    },
+    {
+      "path": "src/assets/festival-imagery/preclinical-quiz-480.webp",
+      "bytes": 28744,
+      "sha256": "ca81b9653765245226fe497c3d1d0a708a12ccefd02e8fafd1d8c48085b81d97"
+    },
+    {
+      "path": "src/assets/festival-imagery/preclinical-quiz-960.webp",
+      "bytes": 69052,
+      "sha256": "c37278bad74ae3683995b94ae023969de5eeb1039217117f2415fb216eaa42cc"
+    },
+    {
+      "path": "src/assets/festival-imagery/prom-night-480.webp",
+      "bytes": 32288,
+      "sha256": "2f7744bd3297f62597d4e06f69788bc5e0e980d9f3e65ca42e30482a8e1b500d"
+    },
+    {
+      "path": "src/assets/festival-imagery/prom-night-960.webp",
+      "bytes": 78696,
+      "sha256": "7eee220c4dce7c50dd89da79d564ad59426cbbce2ca419166bd65f6b31bc34f0"
+    },
+    {
+      "path": "src/assets/festival-imagery/push-up-challenge-480.webp",
+      "bytes": 37698,
+      "sha256": "5d6bbc7333694c4b9dea180d301b75a579efe4cefccf5f8e42c1237955ec33c2"
+    },
+    {
+      "path": "src/assets/festival-imagery/push-up-challenge-960.webp",
+      "bytes": 95762,
+      "sha256": "cec097005386ad366467d0cbf15e064d57db22bae5f49f0ea9b55bd744f40de9"
+    },
+    {
+      "path": "src/assets/festival-imagery/recycled-wonders-waste-art-480.webp",
+      "bytes": 45552,
+      "sha256": "f0e5043bbb807f290ef04a1eca25671db1e166e86cc4aeeb79fd3686f6b87558"
+    },
+    {
+      "path": "src/assets/festival-imagery/recycled-wonders-waste-art-960.webp",
+      "bytes": 115256,
+      "sha256": "ee230d204105c7a7727fbe10984d57317b2adb9f62faa215230fface178bdfb9"
+    },
+    {
+      "path": "src/assets/festival-imagery/room-480.webp",
+      "bytes": 19994,
+      "sha256": "cca8f8a741810722ae124a6719c5721ca141d90cb753e2728e17ae9bdf6db55c"
+    },
+    {
+      "path": "src/assets/festival-imagery/room-960.webp",
+      "bytes": 61006,
+      "sha256": "d25fff6f8d365174fb5bc3fe595b5855a87fe4120779c44c65e87318595e25dd"
+    },
+    {
+      "path": "src/assets/festival-imagery/royal-veil-1672.webp",
+      "bytes": 123280,
+      "sha256": "af6f7bdfc105461f18aa1eaf4a33bbc66b834644b79efd23046e7eb3ff60011e"
+    },
+    {
+      "path": "src/assets/festival-imagery/royal-veil-960.webp",
+      "bytes": 50300,
+      "sha256": "789cedebf0685a74d654a1f49cab6e861831ee6311869c0d77498b8b0c98221f"
+    },
+    {
+      "path": "src/assets/festival-imagery/rubik-s-mania-480.webp",
+      "bytes": 27090,
+      "sha256": "e930e3f1fdee8b9414fa99c7f08257fc650264f3775518537501440316f56589"
+    },
+    {
+      "path": "src/assets/festival-imagery/rubik-s-mania-960.webp",
+      "bytes": 63290,
+      "sha256": "5024273a646f629d7ad0f3e7d00a9eeff207bcdd62f3b0fa25926d40f88bd02e"
+    },
+    {
+      "path": "src/assets/festival-imagery/sculpture-spectacle-clay-art-480.webp",
+      "bytes": 47482,
+      "sha256": "8456caea4a054e9090e52bc87d1715b1b9a80d2d427386bfd643a5543c46fb15"
+    },
+    {
+      "path": "src/assets/festival-imagery/sculpture-spectacle-clay-art-960.webp",
+      "bytes": 120984,
+      "sha256": "241093b0549aba8924cec103bf1e69b21760e3e21080c32853bd7bb37f72c935"
+    },
+    {
+      "path": "src/assets/festival-imagery/spell-bee-480.webp",
+      "bytes": 23944,
+      "sha256": "b7dd0665d90c63e317c14ebc47dda743c780431d153494c07b9529471bd6f2e2"
+    },
+    {
+      "path": "src/assets/festival-imagery/spell-bee-960.webp",
+      "bytes": 55112,
+      "sha256": "1ce739170da77428d251f2a05448b60655fc3c8768154bdc61bce5e05c7feab0"
+    },
+    {
+      "path": "src/assets/festival-imagery/stardust-bollywood-recreation-480.webp",
+      "bytes": 38346,
+      "sha256": "29862b97f2dc070fe5b93c01970327d8ea0cfd261d757c95204f897f03e18e66"
+    },
+    {
+      "path": "src/assets/festival-imagery/stardust-bollywood-recreation-960.webp",
+      "bytes": 90008,
+      "sha256": "5410fd531ba702c82ca27f95599d171d0c293b93b03e9ea2509ca084c5f5ea82"
+    },
+    {
+      "path": "src/assets/festival-imagery/suture-knot-so-easy-480.webp",
+      "bytes": 38902,
+      "sha256": "3e324aa8e75760b172fb7cf075ac34d80e44f64fd5f690714fb936aeba1a5104"
+    },
+    {
+      "path": "src/assets/festival-imagery/suture-knot-so-easy-960.webp",
+      "bytes": 93626,
+      "sha256": "20e2c113ef03ff6aea95051bf012856a0dda978c46a90cc2603f36b84a15b283"
+    },
+    {
+      "path": "src/assets/festival-imagery/swarmay-singing-480.webp",
+      "bytes": 53682,
+      "sha256": "6c958690cdb458496927e7f301685f05718258f5bcfc64faf5a94ad166a4e60e"
+    },
+    {
+      "path": "src/assets/festival-imagery/swarmay-singing-960.webp",
+      "bytes": 135044,
+      "sha256": "6f5529c4f3123de639cfd16be84ddc94932cb46147493f7e074dfc1327d5f111"
+    },
+    {
+      "path": "src/assets/festival-imagery/table-tennis-480.webp",
+      "bytes": 32420,
+      "sha256": "bf8169ded8b4a7f43e971671f4a4b12cf9bd08c37a0e157b0cae460637b7dae0"
+    },
+    {
+      "path": "src/assets/festival-imagery/table-tennis-960.webp",
+      "bytes": 85018,
+      "sha256": "04e81b61449dd1b7f4b3b2eb0cadfae66474bc37454a02a62cbddeb631e3a1b5"
+    },
+    {
+      "path": "src/assets/festival-imagery/tattoo-titans-480.webp",
+      "bytes": 35472,
+      "sha256": "527875a0db89a75025de88e16f535d5cca025bdc77cf6d318f5333e2f868c760"
+    },
+    {
+      "path": "src/assets/festival-imagery/tattoo-titans-960.webp",
+      "bytes": 89224,
+      "sha256": "8888d09b282eb49732ff6f33b2db9096f79abaacf90936b6cc885bd807ce19a0"
+    },
+    {
+      "path": "src/assets/festival-imagery/tee-splash-t-shirt-painting-480.webp",
+      "bytes": 45536,
+      "sha256": "40330854676552f0464b62ce58b36c7449b0d25c8a42d57c9da82ff50779041d"
+    },
+    {
+      "path": "src/assets/festival-imagery/tee-splash-t-shirt-painting-960.webp",
+      "bytes": 115100,
+      "sha256": "d2d727ce95dac1f366b5f426ff9fa82848d5190b9fa53199caf7dff75d734288"
+    },
+    {
+      "path": "src/assets/festival-imagery/tmkoc-quiz-480.webp",
+      "bytes": 34666,
+      "sha256": "2e958f49b4b5ac692eb30de31ea211c4c771ec3362bd16d674550d129f86dd3e"
+    },
+    {
+      "path": "src/assets/festival-imagery/tmkoc-quiz-960.webp",
+      "bytes": 86342,
+      "sha256": "2bc0d8018b9260773cc704ae87087aeb0919a4167aa3157078e94f8fe7a03713"
+    },
+    {
+      "path": "src/assets/festival-imagery/trauma-code-basic-life-support-workshop-480.webp",
+      "bytes": 35042,
+      "sha256": "c2d929a5411ab79a36a4f303ac4f0ded44696727d9496141ca751f7c23493c53"
+    },
+    {
+      "path": "src/assets/festival-imagery/trauma-code-basic-life-support-workshop-960.webp",
+      "bytes": 80612,
+      "sha256": "88f3bf0152d06507e419aff5fefcde3248fbc7d2eb006eb9d3f41e5a21466807"
+    },
+    {
+      "path": "src/assets/festival-imagery/treasure-hunt-480.webp",
+      "bytes": 57174,
+      "sha256": "9f68ed4dd1b50df06a43eea326eb012cd1d75ce2bcbc61dcbeee211bc8e33f6e"
+    },
+    {
+      "path": "src/assets/festival-imagery/treasure-hunt-960.webp",
+      "bytes": 155614,
+      "sha256": "45cabde5d1086afc4f2121e39c04a7932d3c4368c4c86baa5e87f33009ee61a4"
+    },
+    {
+      "path": "src/assets/festival-imagery/tug-of-war-480.webp",
+      "bytes": 57302,
+      "sha256": "024bab0b47543fb6acbee8be914a4f2d3e9fda02e61c2136f5f4490402db13e1"
+    },
+    {
+      "path": "src/assets/festival-imagery/tug-of-war-960.webp",
+      "bytes": 156352,
+      "sha256": "cd145b53ade5274e90c1126042aa29c5aeda422dfbcdfad514758b2c9d10ca36"
+    },
+    {
+      "path": "src/assets/festival-imagery/venust-fashion-show-480.webp",
+      "bytes": 48552,
+      "sha256": "4efcb1514ed89f86287eae6411f5186832a58886b15b196737bf800ed64b0766"
+    },
+    {
+      "path": "src/assets/festival-imagery/venust-fashion-show-960.webp",
+      "bytes": 118852,
+      "sha256": "3d04b00110009deae8719fd18d7978d8d92fd20118e722db2861912b0e09a31c"
+    },
+    {
+      "path": "src/assets/festival-imagery/volleyball-480.webp",
+      "bytes": 55504,
+      "sha256": "50603291b154e9e19dc605ecd1b827f93c16095457ac1ac374b4c67a815d4b09"
+    },
+    {
+      "path": "src/assets/festival-imagery/volleyball-960.webp",
+      "bytes": 152128,
+      "sha256": "d7ff2960a08e23a8caf4fdc95223230dc45b39f6f333f3360ac78226243962ac"
+    },
+    {
+      "path": "src/assets/festival-imagery/women-s-cricket-480.webp",
+      "bytes": 46180,
+      "sha256": "cd969cd5276190fbff779371d6e2839f08315791a1ecdd86cd738fc6ef63899a"
+    },
+    {
+      "path": "src/assets/festival-imagery/women-s-cricket-960.webp",
+      "bytes": 126950,
+      "sha256": "4bbfd4f41981401b5c02cd3116973153b4d8e05b3567a3569f8de749aae229a8"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-academic-480.webp",
+      "bytes": 22760,
+      "sha256": "cb7f6cdef1ccec90674ddf5839bca66b83f67fcf7475bad76907650a29400ab7"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-academic-960.webp",
+      "bytes": 56060,
+      "sha256": "8145cf935cc87da1659788578af4ee8e60821195f4ff46aabb3467cddde44afd"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-art-480.webp",
+      "bytes": 123282,
+      "sha256": "defb13398b922542ead8f613bd0dfa5584c19415d1080acd9b3edb2f609c312e"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-art-960.webp",
+      "bytes": 255710,
+      "sha256": "81cb812504c2645af4c8c1a9c193b6564107fb6fe65aa3f9fbfcc58b9b89898e"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-cultural-480.webp",
+      "bytes": 19432,
+      "sha256": "d721a0b9ea5acf759a475db64d44d522fef75a65549e5cfb5440d510c0f6c1dd"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-cultural-960.webp",
+      "bytes": 53960,
+      "sha256": "4bec3ba7a526b825bc11d1521288fe3746bf1cbcf426cc169548bfa647e88d02"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-informal-480.webp",
+      "bytes": 29366,
+      "sha256": "2860eeb70931332d152ce8707b97b0926b2a768d55117134aa97ba38e15a7088"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-informal-960.webp",
+      "bytes": 73648,
+      "sha256": "06687f997e16c8903c9bd9ae8b25f11174b51ec7f2bc67bd6dd08604ff3ab5b9"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-literary-480.webp",
+      "bytes": 26354,
+      "sha256": "aa8a35fd438ba1fd54bb972d78369e579379f61ea9b1b81a54c5f295ef75d63a"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-literary-960.webp",
+      "bytes": 54400,
+      "sha256": "13283fa70024492460e758aedf3d11a27e4449d549c95045f62265d8d2425f7b"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-pronites-480.webp",
+      "bytes": 55482,
+      "sha256": "2c65027516f576216d5330aa41ec9e11ac81887ab06a2cab8d915ff449601c9f"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-pronites-960.webp",
+      "bytes": 170758,
+      "sha256": "4b0bd1f7d2ee10e192f99104bf72491008b981581cdb7103d73077f5ca845170"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-sports-480.webp",
+      "bytes": 35136,
+      "sha256": "a68e49ae70582d8c268800116f948f2ce5c3477f9dc5d866a16b4841f881f2d2"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-sports-960.webp",
+      "bytes": 97712,
+      "sha256": "a5cbbc843feaeeed34cd28131c087bfc58be48c91f8ee74842b7681bc14e8ea4"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-workshops-480.webp",
+      "bytes": 30504,
+      "sha256": "a4813c4f409bcc77a3678370cb8d71d5eb43d8c8f03532bff8f75a2087a88417"
+    },
+    {
+      "path": "src/assets/festival-imagery/world-workshops-960.webp",
+      "bytes": 76312,
+      "sha256": "b7e3162bf07281764631ae63d610ac0bec27b1d11df03dc024bbaf4a56617429"
+    },
+    {
+      "path": "src/assets/guardian-black-clouds.webp",
+      "bytes": 72070,
+      "sha256": "c54c44b22e5a566eaed0588d8d9f87e657b5200ba8ff08da8cfe4e5ff0159a7a"
+    },
+    {
+      "path": "src/assets/guardian-storm-stage.webp",
+      "bytes": 184066,
+      "sha256": "40eb10c7af28e80091617f76cba3770faedb539a15d4739cf1e2d71a22aa6c20"
+    },
+    {
+      "path": "src/assets/hero-bg.mp4.asset.json",
+      "bytes": 442,
+      "sha256": "62f8679d4f2aa372eb4cfde06b977c6f3adc8b792257e58de02c2933e33efa7e"
+    },
+    {
+      "path": "src/assets/home-events/abhinay-film-reenactment-v2.jpg",
+      "bytes": 199909,
+      "sha256": "d24b808770f16b374f06d70cb07827c698fb98274cd6a6f61f2c172902df3273"
+    },
+    {
+      "path": "src/assets/home-events/abhinay-film-reenactment-v3.jpg",
+      "bytes": 239527,
+      "sha256": "55dff0224bac60f3773d2716ed68a0a4d2e3ef7ebfc8f7a3509e8165e0f9042b"
+    },
+    {
+      "path": "src/assets/home-events/agora-debate-v2.jpg",
+      "bytes": 136907,
+      "sha256": "2249e228d613ec2b0d5671fd474baa1be98637c8d64504cde608fa48187ea3bd"
+    },
+    {
+      "path": "src/assets/home-events/antakshari-v2.jpg",
+      "bytes": 160081,
+      "sha256": "e932bbd1b41122169dd43e1d2031ac5927c1393731e9b77973866de18adccf02"
+    },
+    {
+      "path": "src/assets/home-events/aripan-rangoli-v2.jpg",
+      "bytes": 235445,
+      "sha256": "eb7e21305649e7d0887a0d70ec2abd00f02a220a0d914045a22dc809a8726e6f"
+    },
+    {
+      "path": "src/assets/home-events/athletics-v2.jpg",
+      "bytes": 150211,
+      "sha256": "33a79fdaab96b10afb3068c466ac6403b1141b2fac115ad22496f6f73f70b73e"
+    },
+    {
+      "path": "src/assets/home-events/cine-seminar-psychiatry-v2.jpg",
+      "bytes": 100540,
+      "sha256": "9c17f7b364482f13269dbbafde26918653a641ea7790d74753e975855cf8fd6d"
+    },
+    {
+      "path": "src/assets/igims-campus-lineart-optimized.jpg",
+      "bytes": 223363,
+      "sha256": "b2577e7dc5ccb784b408c6226046bb090ba0510ecbfe23f045c25d82e5b695cd"
+    },
+    {
+      "path": "src/assets/igims-lineart.jpg",
+      "bytes": 1374710,
+      "sha256": "dd60d5f3692ccdc397ac939b62ac85a4fd3d11120e66bbfeb51c03b33e68d85c"
+    },
+    {
+      "path": "src/assets/partnership/rewind-14.jpg",
+      "bytes": 149823,
+      "sha256": "043123f8462e2b6828d1890278e01373a36c837c1d57d23ac5742114d4779e02"
+    },
+    {
+      "path": "src/assets/partnership/rewind-2.jpg",
+      "bytes": 168982,
+      "sha256": "7f38067479a0f443c8b55c767c265a388f590e2f7d7f8a2e8fc8a39a398c5ae5"
+    },
+    {
+      "path": "src/assets/partnership/rewind-23.jpg",
+      "bytes": 276516,
+      "sha256": "2e1703a5bb2c0f0eb6e0b9c868f4de8c2b70e59cc9a650c1eb89b9c542c80dfc"
+    },
+    {
+      "path": "src/assets/partnership/rewind-30.jpg",
+      "bytes": 280343,
+      "sha256": "4b89d4e9ae0a62defbaaac83bff5766dbaba6b24ed30523f84342cc4c015b734"
+    },
+    {
+      "path": "src/assets/partnership/rewind-39.jpg",
+      "bytes": 171151,
+      "sha256": "840ea9635f6cacac976ac6ff95fa737765185642fe6a992438dce4b90d909957"
+    },
+    {
+      "path": "src/assets/partnership/rewind-4.jpg",
+      "bytes": 74040,
+      "sha256": "d16d10ab1ac00394df05d5b047af5aea8bf830740a7ae3496d0c709fc4fd2704"
+    },
+    {
+      "path": "src/assets/partnership/rewind-5.jpg",
+      "bytes": 57555,
+      "sha256": "b3b080477e20b31fd25970410913de057313d6918ff33eb0822a20bc607c1726"
+    },
+    {
+      "path": "src/assets/pronite/pronite-day-1-thumb.jpg",
+      "bytes": 7890,
+      "sha256": "0d4ba934103d58e25e9c166dfc13e20c176ca62e197435c8fe3b3a8eddb20000"
+    },
+    {
+      "path": "src/assets/pronite/pronite-day-1.jpg",
+      "bytes": 61591,
+      "sha256": "2e10fbff915abc5860df9be7b7a27e3ac4e7765d65d9b963937cee5fb8cf228d"
+    },
+    {
+      "path": "src/assets/pronite/pronite-day-2-thumb.jpg",
+      "bytes": 10419,
+      "sha256": "987f3bd4c1628ce3f6cd559a875c389f363110d5666ba3b469fceb713c9a8e59"
+    },
+    {
+      "path": "src/assets/pronite/pronite-day-2.jpg",
+      "bytes": 180351,
+      "sha256": "72ec23b5d0b03ecbb438ffdd61f4ee1862fc9ff2ec6718adccf0c3c530d6710f"
+    },
+    {
+      "path": "src/assets/pronite/pronite-day-3-thumb.jpg",
+      "bytes": 9901,
+      "sha256": "9137550d384fc517ad7f8a7b3a9a7d1b958d6abf32252f1e0565c4e7a88e445c"
+    },
+    {
+      "path": "src/assets/pronite/pronite-day-3.jpg",
+      "bytes": 85145,
+      "sha256": "51200d21f8f3b06e71eb0edad7a82d2440a9225653f793d50fbab81f0ce80a53"
+    },
+    {
+      "path": "src/assets/registration-bat-silhouette.png",
+      "bytes": 13921,
+      "sha256": "085fff0fa26f9a1e79acdfa80295389738a4a4a06051b863c4e432d520a9da94"
+    },
+    {
+      "path": "src/assets/registration-masthead-2025.webp",
+      "bytes": 58118,
+      "sha256": "66a50be6ab45a38a582484294a401c5e770e1ebfeb475dc12d2e903b4eb0618f"
+    },
+    {
+      "path": "src/assets/rewind/rewind-1.jpg.asset.json",
+      "bytes": 444,
+      "sha256": "10669322256b93a5be20e329b833ed780fe6cc8496fec94025593960834fbb60"
+    },
+    {
+      "path": "src/assets/rewind/rewind-10.jpg.asset.json",
+      "bytes": 446,
+      "sha256": "d3ed22dd27776a26f0215c503d75182d6eb6bee805bb0ee4f71fca3f1c9490b4"
+    },
+    {
+      "path": "src/assets/rewind/rewind-11.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "2244eccd50c3fd17426df59699f26fd698ab8806f25d1b4ebeac7015c0a91b1c"
+    },
+    {
+      "path": "src/assets/rewind/rewind-12.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "e8c78d65c3564689c6061d2510c51eefd53d932fd6352cb31f826cdd46233886"
+    },
+    {
+      "path": "src/assets/rewind/rewind-13.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "b2f708fe4964953fafd279e4f72fa7420c8572aae1d3a5d8601c6665a71a7b04"
+    },
+    {
+      "path": "src/assets/rewind/rewind-14.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "bd6d4df48b776ac10e0df63bb401cb8a09f5b52704c230638b0ed215462e760d"
+    },
+    {
+      "path": "src/assets/rewind/rewind-15.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "882b120893d79398da827b46ce37e2b8bdfe546de90057c22984334cc6474102"
+    },
+    {
+      "path": "src/assets/rewind/rewind-16.jpg.asset.json",
+      "bytes": 446,
+      "sha256": "fdbc63d936bcf01dc5d15a8d4b37dcdd2bf5aadca7ef360980b0095dcd02c63c"
+    },
+    {
+      "path": "src/assets/rewind/rewind-17.jpg.asset.json",
+      "bytes": 446,
+      "sha256": "0e8c5fb57d2d20e509ec72588cf35dff850fd1ee577e8f11f9373a446c61efe2"
+    },
+    {
+      "path": "src/assets/rewind/rewind-18.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "42bf25552d2b578c20a76293966560bbda0c5848c6c4835e5f34ce785129cd9b"
+    },
+    {
+      "path": "src/assets/rewind/rewind-19.jpg.asset.json",
+      "bytes": 446,
+      "sha256": "8ff217f9b8a3024d08264340be0cdeaab07d1634b48f9edf666ef4d1798bd388"
+    },
+    {
+      "path": "src/assets/rewind/rewind-2.jpg.asset.json",
+      "bytes": 444,
+      "sha256": "0fa362b93ece033183418bc71e2e5892b5cfa172f083396c144855f7602bd6de"
+    },
+    {
+      "path": "src/assets/rewind/rewind-20.jpg.asset.json",
+      "bytes": 446,
+      "sha256": "34bd03c288eabb27d6823717c395c3c37a7b0f1453435cad412503706997cf68"
+    },
+    {
+      "path": "src/assets/rewind/rewind-21.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "ab694e2dd0c00570ec8e405659fa13cf09ae4b91782c82427f44d86de74b1f95"
+    },
+    {
+      "path": "src/assets/rewind/rewind-22.jpg.asset.json",
+      "bytes": 446,
+      "sha256": "487b8f63686608b527281549cd4d33169a32ccc9991bd5eb703f8d6eb85eb484"
+    },
+    {
+      "path": "src/assets/rewind/rewind-23.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "26359fa7686511a8b292c7dbd3f09bef93a4fbc0576b54393085f0cbc717a7ca"
+    },
+    {
+      "path": "src/assets/rewind/rewind-24.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "acef580d0bd04c5817ac6d23c307893349794ff7bf473d3f2629477de695c938"
+    },
+    {
+      "path": "src/assets/rewind/rewind-25.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "83d398321fad3866c7d294337cb62d3aea646f19b863940dd597e8d71c49385b"
+    },
+    {
+      "path": "src/assets/rewind/rewind-26.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "10ec30d29871f5aa5634814c67f719e53c7b493bcad1f32af839e10ab1416ded"
+    },
+    {
+      "path": "src/assets/rewind/rewind-27.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "b6bbdbf6c698d9d1efef37d6a93178c2480a7df32413ec248fea59eab2263626"
+    },
+    {
+      "path": "src/assets/rewind/rewind-28.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "14756cfd46536c3b61dbee9835fcacf2afbdb7c099c7d8069977b03ffd24852d"
+    },
+    {
+      "path": "src/assets/rewind/rewind-29.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "7c5e69be6091b63172d9c52ebfd4fdddf07de48812732f4e831feebc43799295"
+    },
+    {
+      "path": "src/assets/rewind/rewind-3.jpg.asset.json",
+      "bytes": 444,
+      "sha256": "2fa3f78398298c92eba5db099ae285d2869edd488414a008529a14e85d322e88"
+    },
+    {
+      "path": "src/assets/rewind/rewind-30.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "0a0376c495dece87e52eebfffe06360961a295a19c8ae174bf287f2e27039fd0"
+    },
+    {
+      "path": "src/assets/rewind/rewind-31.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "d7ab0996f494c5a9e39e8ab68c67f1d83a155b26101b539975be28f89eea738b"
+    },
+    {
+      "path": "src/assets/rewind/rewind-32.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "93a1b38e6618079e69440fc5a6dea5e9d9d8fc7cf1e61a274808990667f062b4"
+    },
+    {
+      "path": "src/assets/rewind/rewind-33.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "8589e73d1c77cfb529697df0c8d47bbfb03200fe0cfeb1240fe6d4499a959242"
+    },
+    {
+      "path": "src/assets/rewind/rewind-34.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "999edb2eaa435986d5aaaa6711ca07c3dba06672109dbc5e861f94acf24eab0d"
+    },
+    {
+      "path": "src/assets/rewind/rewind-35.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "625a8b0ed7ada917fa91472e26af965596094526b4ba5536a620fec2c2724215"
+    },
+    {
+      "path": "src/assets/rewind/rewind-36.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "1b5a0f8a4b53300bff406f7928add3f102bdb09f89b189c0897b231d759b0c0d"
+    },
+    {
+      "path": "src/assets/rewind/rewind-37.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "f6b07ac4f81d956a7dc8299869ed38e45a9b4297329a928bcb4f4190823c7339"
+    },
+    {
+      "path": "src/assets/rewind/rewind-38.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "4bf030b5b74175ad1eb1f95085f361f8a1b66c0501173f61a9e204b0aaa71a66"
+    },
+    {
+      "path": "src/assets/rewind/rewind-39.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "300f501c46afdb540f69e279e470c11b54fb1818423d37b958f19c7430f4b3c3"
+    },
+    {
+      "path": "src/assets/rewind/rewind-4.jpg.asset.json",
+      "bytes": 443,
+      "sha256": "d6e8a6becb8bd5c9f435862da024f53d14145960ce2a3709f7cac1d74ba368e1"
+    },
+    {
+      "path": "src/assets/rewind/rewind-40.jpg.asset.json",
+      "bytes": 447,
+      "sha256": "a4bbe67802817698cba730a3c320df179face8f363fe67cebf4f180413a864e7"
+    },
+    {
+      "path": "src/assets/rewind/rewind-5.jpg.asset.json",
+      "bytes": 443,
+      "sha256": "5b335fd8e50ac468da812de46d854de7e92b6196a257ee9a3564065da97a32d2"
+    },
+    {
+      "path": "src/assets/rewind/rewind-6.jpg.asset.json",
+      "bytes": 444,
+      "sha256": "a793290f381c948b23cee500b7c097550096968c7217f801e83775d0a8ec0d3a"
+    },
+    {
+      "path": "src/assets/rewind/rewind-7.jpg.asset.json",
+      "bytes": 443,
+      "sha256": "bfbf4a65ca1e1f951f6a81e2f1303eb27e70167773a351a76e8ee0babed8f6ef"
+    },
+    {
+      "path": "src/assets/rewind/rewind-8.jpg.asset.json",
+      "bytes": 443,
+      "sha256": "fa130a66394650bb1e05f87cac81385429736d376d2e3c29d62007b88fb8a80c"
+    },
+    {
+      "path": "src/assets/rewind/rewind-9.jpg.asset.json",
+      "bytes": 444,
+      "sha256": "de841492a1826c95e3fff6b6d4940c6b2571b3c0d5f0ed3b6fdf7dde082fa907"
+    },
+    {
+      "path": "src/assets/sponsorship-partnership-hero.jpg",
+      "bytes": 260508,
+      "sha256": "e24d6fd1345e997badd68249367de58d5ade6fa035f76012bc6327f9bd8657fd"
+    },
+    {
+      "path": "src/assets/world-academic-v2.jpg",
+      "bytes": 159866,
+      "sha256": "24b986a54539e35bdd94bf27bfb164e68ee8355919eabb8b6488c459cbe43cfc"
+    },
+    {
+      "path": "src/assets/world-cultural-v2.jpg",
+      "bytes": 199429,
+      "sha256": "c4c5269d5f5b63ac4abdb9e19347192760bb04397a0621a67d7992023b8b62e8"
+    },
+    {
+      "path": "src/assets/world-informal-v2.jpg",
+      "bytes": 195272,
+      "sha256": "7945192a7485b48e3b975b9a72d69387eeba31c9c7f800a80d8e28287fe6f9ba"
+    },
+    {
+      "path": "src/assets/world-pronites-v2.jpg",
+      "bytes": 160462,
+      "sha256": "eeddd58aae489b4d85a873895e8a4854d609f2285b754361e69c097013ccb4ba"
+    },
+    {
+      "path": "src/assets/world-sports-v2.jpg",
+      "bytes": 224798,
+      "sha256": "8bff29a1698b6147087f2dfb5516b0b51136d107b2ccb5d293557e854a8d3ae8"
+    },
+    {
+      "path": "src/assets/world-workshops-v2.jpg",
+      "bytes": 202128,
+      "sha256": "4cfe969b10abaac3dda81aff0388620f7b6411e8215c97d87522d5917d73c13c"
+    },
+    {
+      "path": "src/components/admin/AccountManager.tsx",
+      "bytes": 7590,
+      "sha256": "42b9e44ed0b6a269b46f9a2c86768546b8e32e7603c1d645e6b3c59ef982c076"
+    },
+    {
+      "path": "src/components/admin/AdminOverviewAnalytics.tsx",
+      "bytes": 11449,
+      "sha256": "968ab60cf10340cce8400eed072ea47fb09ddee8fb2742ac6c4fbe6e35011721"
+    },
+    {
+      "path": "src/components/admin/AdminPagination.tsx",
+      "bytes": 1991,
+      "sha256": "67fb3eb7235f0c5db392dc3bbfb978c9369732aca0bb5b61253a4d78d5492724"
+    },
+    {
+      "path": "src/components/admin/audit-presentation.ts",
+      "bytes": 4000,
+      "sha256": "68a8c5df624996befe89f681e4081f633f4bb92fcf1c0ba2dc57bce60b4ca7d4"
+    },
+    {
+      "path": "src/components/admin/AuditRecord.tsx",
+      "bytes": 5047,
+      "sha256": "aafbd99a43a8ea944f13c6bea62718d9e1fc403d843a759c6a0fe40e4afdf881"
+    },
+    {
+      "path": "src/components/admin/GroupRosterReview.tsx",
+      "bytes": 4085,
+      "sha256": "2007cd81af3973f28a8edc18e5888e6fe2fcee6dd7127b88c07272d69856dfd3"
+    },
+    {
+      "path": "src/components/admin/operations-workspace.css",
+      "bytes": 14103,
+      "sha256": "348194bd51370316ba32638bbaeffba228d055c12b478f45b38b15452eddc95f"
+    },
+    {
+      "path": "src/components/admin/SponsorManager.tsx",
+      "bytes": 19774,
+      "sha256": "5b207d31153f6e86abfd61107d3a3a9819f12ce155d25fd7814d6b9a4f507951"
+    },
+    {
+      "path": "src/components/admin/staff-manager.css",
+      "bytes": 13517,
+      "sha256": "f241d8feadf8a86ebc81f403d56886912798418220da7a1cb4160cd6496b8b02"
+    },
+    {
+      "path": "src/components/admin/StaffManager.tsx",
+      "bytes": 30108,
+      "sha256": "9a19ce3239e90dfca799534ad2a06daf4eb8695f81c7c9860da8d2d7b54ecd9d"
+    },
+    {
+      "path": "src/components/admin/useAdminPage.ts",
+      "bytes": 2710,
+      "sha256": "b62a45deae09f799fb062ff73861ee786539e250d0e7b2db517bdd67955065f3"
+    },
+    {
+      "path": "src/components/auth/DelegatePassCard.tsx",
+      "bytes": 11455,
+      "sha256": "171aa10a2032b8fb9262e86b19ab449889c2604db78051604d95ddc633f0256c"
+    },
+    {
+      "path": "src/components/auth/festival-pass.css",
+      "bytes": 10408,
+      "sha256": "6924ad895d13e8e3f069e0fb0fe72d7a8740463a03f6a6c8d8561790f2b6f040"
+    },
+    {
+      "path": "src/components/auth/GoogleSignInCard.tsx",
+      "bytes": 4100,
+      "sha256": "1aa1d7533e4abbb2feb4cb00e04299c7a6191bec15b884fa5c35458b383811bf"
+    },
+    {
+      "path": "src/components/auth/group-roster.css",
+      "bytes": 1552,
+      "sha256": "62a920aeb95c103c132495a7a86bd795e4f9cbe1e195eb8235649f9c88c835e3"
+    },
+    {
+      "path": "src/components/auth/GroupPassRoster.tsx",
+      "bytes": 6174,
+      "sha256": "3b6e9de27221741dae3a26d5b712d87b020ddebd8ca8d6e5c42bd8b2142da879"
+    },
+    {
+      "path": "src/components/auth/local-pass-preview.css",
+      "bytes": 10099,
+      "sha256": "27b4358ff83d9df7f7175d11ef496badd1f83d76236fa4d39337eda0e2f25c0f"
+    },
+    {
+      "path": "src/components/auth/OpeningGoogleSignInPrompt.tsx",
+      "bytes": 2725,
+      "sha256": "36cef91a9075da6fed1e2be60eaf7aa993f618b3a6b7c9ef61df3f4879883977"
+    },
+    {
+      "path": "src/components/auth/pass-verification.css",
+      "bytes": 2930,
+      "sha256": "22ec34cb725a600fb46692b09afbfeea9fdd234fe6785e0f7a633799660d070e"
+    },
+    {
+      "path": "src/components/auth/pass-wallet.css",
+      "bytes": 15580,
+      "sha256": "69ee877871e0e3cdff16219a88362320e1d3cc165d2726619a85fde918842343"
+    },
+    {
+      "path": "src/components/auth/ProfileCompletionDialog.tsx",
+      "bytes": 9890,
+      "sha256": "53f14318c1aec09fdaeaf66b17ea9ea2897a735ccf3a9ee22da95cc26fd9707f"
+    },
+    {
+      "path": "src/components/auth/staff-scanner.css",
+      "bytes": 5366,
+      "sha256": "ba8361b30271ac7019f35758a7dcbb039a5862a0adc25c5a69bb6a6e2c7b2293"
+    },
+    {
+      "path": "src/components/auth/StaffPassVerification.tsx",
+      "bytes": 6075,
+      "sha256": "67a3c8ebb2590c2d26b6184d2b0cf70e271b405c91db1fed6a1be60c822ceeb0"
+    },
+    {
+      "path": "src/components/motion/avatar-awakening.css",
+      "bytes": 9695,
+      "sha256": "65bd7a64aaa4cd5227d7a292d77e5396b8eb3f8e3c53c9d052e706db0fc72216"
+    },
+    {
+      "path": "src/components/motion/AvatarAwakening.tsx",
+      "bytes": 7275,
+      "sha256": "b5b7eab3edacf38eb8860786d179b26fc95c946b05fa5411956069bb7dce92b4"
+    },
+    {
+      "path": "src/components/motion/AvatarEyeDepth.tsx",
+      "bytes": 7232,
+      "sha256": "5a12e002e89c2803c01d0ac1061216bcc0bd455229bf64d33d95bbb6950354ec"
+    },
+    {
+      "path": "src/components/motion/AvatarLivingDetails.tsx",
+      "bytes": 5716,
+      "sha256": "a2c9d7301c7fe2c8d31653339d343eedcf48bfacad6399ac3c0a4c636a1afec1"
+    },
+    {
+      "path": "src/components/motion/CinematicBats.tsx",
+      "bytes": 1992,
+      "sha256": "87ef477c3257526facd6ee5adb754ab56b2bb22938372731729fbf37c2cb43ab"
+    },
+    {
+      "path": "src/components/motion/festival-cinematics.css",
+      "bytes": 11339,
+      "sha256": "0224432f88d7a083fb3555021134106dea6d13dab1640e42b2c86ec77c697e4e"
+    },
+    {
+      "path": "src/components/motion/guardian-awakening.css",
+      "bytes": 3798,
+      "sha256": "2b466c118608a487f97f01b09cf5c18a054665861097424ddf533a1d26417f3e"
+    },
+    {
+      "path": "src/components/motion/guardian-flight.ts",
+      "bytes": 3227,
+      "sha256": "600ddd317847c95697457db64752eec3a5355888910beeecf6d186279a5e2ada"
+    },
+    {
+      "path": "src/components/motion/guardian-scene.css",
+      "bytes": 7997,
+      "sha256": "5184e8f8ac1d705770f5ea69324b976652e31fe6d2a59b92db86500f8a6ce792"
+    },
+    {
+      "path": "src/components/motion/GuardianScene.tsx",
+      "bytes": 6524,
+      "sha256": "da426b9e6c4877eb9203192cf113f28d7cdb6143d2bffc85b7e89fa9c1bc88f8"
+    },
+    {
+      "path": "src/components/motion/HeroBatFlight.tsx",
+      "bytes": 3099,
+      "sha256": "fe584a7eeb114b73f37e0a4cf1d8dfcc3a4ab59c435df430f05f2ae050dc5613"
+    },
+    {
+      "path": "src/components/motion/opening-scene.css",
+      "bytes": 8534,
+      "sha256": "cb54806347ba6c3872ae8ba2f2380062b8c9fc3449d4f9b783584372947f30d2"
+    },
+    {
+      "path": "src/components/motion/opening-scene.ts",
+      "bytes": 7591,
+      "sha256": "175e0ee3c9c7ec87404a9cc1c07c98c2622da7d59daba841deebe2aaaab43111"
+    },
+    {
+      "path": "src/components/motion/registration-launch.ts",
+      "bytes": 2071,
+      "sha256": "8d6a8d1eb64fb356c6eefe1a9fe67e381a7807cb4c96b15ae8bb9310f01de1f1"
+    },
+    {
+      "path": "src/components/motion/royal-home.css",
+      "bytes": 38985,
+      "sha256": "3425317063f79f43125e7db2eaab18da22f36e61eff05f5b096270755e32138d"
+    },
+    {
+      "path": "src/components/motion/use-avatar-playback.ts",
+      "bytes": 2385,
+      "sha256": "982a32146e4b6a54a5a52da994da56c1d8c89abbfb96f5dcf0c907ca504b66fe"
+    },
+    {
+      "path": "src/components/registration/checkout-design.css",
+      "bytes": 36719,
+      "sha256": "8a6f39992fe2c029e5c8abe2ccf74675f5f4786c617e19034892dc7f143a244b"
+    },
+    {
+      "path": "src/components/registration/CheckoutDesign.tsx",
+      "bytes": 8452,
+      "sha256": "696d09eb82f03dde078f38a480e4e502fa119eb01d4de52602998098736628f7"
+    },
+    {
+      "path": "src/components/registration/CheckoutEvents.tsx",
+      "bytes": 8867,
+      "sha256": "650435923e3f9cef4e6dcf5634dfcec83ed96c94469da70af1538bff0e7f6450"
+    },
+    {
+      "path": "src/components/registration/registration-celebration.css",
+      "bytes": 4572,
+      "sha256": "f349af370e7bb25e760fba2f4be581c6d6a3a244a3869553d876dca67e9c0236"
+    },
+    {
+      "path": "src/components/registration/RegistrationBatArrival.tsx",
+      "bytes": 3901,
+      "sha256": "374030ddc2a8b45de3fd3972ac0e2a1316ce5582296b6045c89b8d4deb5002b4"
+    },
+    {
+      "path": "src/components/registration/RegistrationCelebration.tsx",
+      "bytes": 3457,
+      "sha256": "ad3fcf1af5dc067399f41de4be1f4c533e6538dd207d0d70ff140b9bbde766ef"
+    },
+    {
+      "path": "src/components/registration/RegistrationCinematicRail.tsx",
+      "bytes": 4704,
+      "sha256": "d11564859d9d03de52ef1382c653ffc2875bf3e66c9285a9b06b1e6dbe0277a8"
+    },
+    {
+      "path": "src/components/security/SponsorTurnstile.tsx",
+      "bytes": 2744,
+      "sha256": "fb50d3249c50033fa589de03aa735b88d9bdd11c324348048878290e7cdfa5d9"
+    },
+    {
+      "path": "src/components/site/About.tsx",
+      "bytes": 4852,
+      "sha256": "405ea2f71b8c79f542f2818917c82afca4f45392f2a757f832dfedd0df1763ca"
+    },
+    {
+      "path": "src/components/site/Archive2025Spotlight.tsx",
+      "bytes": 15057,
+      "sha256": "b53ca3bf018644a6223588ed3e68130d0cbe023d8ebb4d48de2fa6880ad6d143"
+    },
+    {
+      "path": "src/components/site/Contact.tsx",
+      "bytes": 7438,
+      "sha256": "c590d81d6695d32cb827c7b3b370bb1f6e4532aac5d582f9463618f8224d6fcf"
+    },
+    {
+      "path": "src/components/site/Countdown.tsx",
+      "bytes": 2252,
+      "sha256": "8c2e78438bd8f20f46dd18b17848ec9506794204079d07a10e51764cc335b33e"
+    },
+    {
+      "path": "src/components/site/DirectorMessage.tsx",
+      "bytes": 3520,
+      "sha256": "06688246a558d7d4924939a1c55f33568fd57fc5220c832fceb234b9befb7e70"
+    },
+    {
+      "path": "src/components/site/event-basket.css",
+      "bytes": 1987,
+      "sha256": "19e0df4331e7fb221f4bc07e030a71391a8fdb4af4918c532e485b3767f5b9bd"
+    },
+    {
+      "path": "src/components/site/EventsPreview.tsx",
+      "bytes": 7674,
+      "sha256": "c1b0ee3cdd1e5fa03fe1195be3eace84c4372509e943c2ca70348b733f6a38e1"
+    },
+    {
+      "path": "src/components/site/Faq.tsx",
+      "bytes": 8037,
+      "sha256": "5e1a00a5004dda0e85e95914c99f7848e974be838cc1942c856dfeea5169bbac"
+    },
+    {
+      "path": "src/components/site/festival-imagery.css",
+      "bytes": 1750,
+      "sha256": "57eb5c78ef7735d816fe249fc38b79836a47a4ee2e9623f5a55c4b518facebd8"
+    },
+    {
+      "path": "src/components/site/FestivalPulse.tsx",
+      "bytes": 1970,
+      "sha256": "8971cbfb84c8573e97ac32898a81bb17be50a0f903fa9fce58de6ba4e06812da"
+    },
+    {
+      "path": "src/components/site/Footer.tsx",
+      "bytes": 2651,
+      "sha256": "31b83c0e870e9eb0a383a4eaaa0391354bcc41a373c0225a9a8743956955e781"
+    },
+    {
+      "path": "src/components/site/Hero.tsx",
+      "bytes": 9253,
+      "sha256": "7fdf58ff0f9b59469c85ac9eff4e9bd6dfdd1a257d55fefa86882b30be867b42"
+    },
+    {
+      "path": "src/components/site/home-premium.css",
+      "bytes": 43922,
+      "sha256": "5860701ebdd114ee1fa6bff9cb163a73c58ba159e0733d7f87aca6175d1d7a98"
+    },
+    {
+      "path": "src/components/site/liquid-glass.css",
+      "bytes": 4287,
+      "sha256": "0b40d74c7bd64e0c3ec71fdbe52630ce30f879ac8cd50616226dd25d8b69b10c"
+    },
+    {
+      "path": "src/components/site/liquid-navigation.css",
+      "bytes": 21140,
+      "sha256": "e14ed7dfe4584b2f517177145cd4092d1981463f449d1711871aeafcd1c7ef93"
+    },
+    {
+      "path": "src/components/site/MotionOrchestrator.tsx",
+      "bytes": 5531,
+      "sha256": "d41df9dbcf3949d99eab9fb9ee03daeec26ddb62ae94fcfca633a3584278735d"
+    },
+    {
+      "path": "src/components/site/Navbar.tsx",
+      "bytes": 22756,
+      "sha256": "b949a91b3da27c7f08215042ce34e2394ea185f4d3717021d098ddaf66587d37"
+    },
+    {
+      "path": "src/components/site/PageShell.tsx",
+      "bytes": 3210,
+      "sha256": "10b5fc5d5221dfd17826b54a494865320e5a9b89391b363da85291fb047813fd"
+    },
+    {
+      "path": "src/components/site/Pillars.tsx",
+      "bytes": 4989,
+      "sha256": "567ae659b7ba429e9438745d0a5936d2263321e816f283bf76644d7483080c1a"
+    },
+    {
+      "path": "src/components/site/PolicyPage.tsx",
+      "bytes": 722,
+      "sha256": "bc2e303bf80437bea60a15f15564edddc6be568bdc6ce83d6ddef6146a44ff03"
+    },
+    {
+      "path": "src/components/site/Preloader.tsx",
+      "bytes": 8035,
+      "sha256": "bb4089de73bcbb8e79bb454b4bb312a774fbbe2f4c0667312825baa449b43215"
+    },
+    {
+      "path": "src/components/site/ProNightLineup.tsx",
+      "bytes": 6059,
+      "sha256": "0e92d602c393d246fa05ebd06b4dcecacd09f4fba06385a194e6ee2118133fd9"
+    },
+    {
+      "path": "src/components/site/PronitesTeaser.tsx",
+      "bytes": 2926,
+      "sha256": "ad4fec4363405fdbe4ddf361a6546a4566b614b86082a939214eba29916d3fce"
+    },
+    {
+      "path": "src/components/site/RegistrationForm.tsx",
+      "bytes": 89551,
+      "sha256": "53db09842410f9e6f331ed60afa32a7faa2a4d0d712a09f1d0024b8bd68b5f2a"
+    },
+    {
+      "path": "src/components/site/Rewind2025.tsx",
+      "bytes": 19311,
+      "sha256": "6a8b8a57b6900df0e77f830bd28aca69ea80c7f05c3ff26ae0ea17e18280b2b5"
+    },
+    {
+      "path": "src/components/site/SectionDivider.tsx",
+      "bytes": 382,
+      "sha256": "e32de83c9921267303d380ced0d399c2931fbdcbaf4c116a84b6c78bb86bbf5d"
+    },
+    {
+      "path": "src/components/site/SiteAnnouncement.tsx",
+      "bytes": 2282,
+      "sha256": "ded778547895d6ebe7e2ff9622666c2ebd239517686c553fcacadb3580535919"
+    },
+    {
+      "path": "src/components/site/Sponsors.tsx",
+      "bytes": 42100,
+      "sha256": "805cdc477c2b3d9bc232e4910a98b35b0bcef452bdabf6e0d1389a8610a44999"
+    },
+    {
+      "path": "src/components/site/Stats.tsx",
+      "bytes": 5401,
+      "sha256": "9816e7237e80d1c134646b46fbaf57c4f7a45e7aba62e8a158c167ca02652f0f"
+    },
+    {
+      "path": "src/components/site/StickyRegisterBar.tsx",
+      "bytes": 1591,
+      "sha256": "318a2f44ff03b28fb4c6de276df68a66462e1af9783f2404f32183763d816b63"
+    },
+    {
+      "path": "src/components/site/WhatsAppFab.tsx",
+      "bytes": 6066,
+      "sha256": "2279d2adab1d647641122831379244c51bc12d84775194ff4c96e507451b1a5c"
+    },
+    {
+      "path": "src/components/team/entry-guide.css",
+      "bytes": 3628,
+      "sha256": "72eea67f12dd6db574777e59dce9198737e199c32c49978a5b4c73a70ed146f5"
+    },
+    {
+      "path": "src/components/team/EntryGuide.tsx",
+      "bytes": 2986,
+      "sha256": "17f3c706d3ae9689af36463f11cbe1be225723c90514ee4e93c6a2f7dd94a935"
+    },
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "bytes": 2015,
+      "sha256": "0903efcd7b746eef0a10c954a541b0dfa7aa1172f3c380a1a88f4e19a317fda3"
+    },
+    {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "bytes": 4183,
+      "sha256": "ee4d7f3341a1e5592787b7dac8e924bd226189492819f6704d8a7faf8fe64d20"
+    },
+    {
+      "path": "src/components/ui/alert.tsx",
+      "bytes": 1589,
+      "sha256": "e7f4c2e6f78c59270905b4152b7d3ef4d5c6b9e3b2d370daa7b301aa7cbd27b3"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "bytes": 143,
+      "sha256": "d72c73d629e37995a0a71647d851d68d6fdcd7ec120797f36ab83a8ee89f2cab"
+    },
+    {
+      "path": "src/components/ui/avatar.tsx",
+      "bytes": 1413,
+      "sha256": "0326c9041c5a0b1ba31ff29822c51950b6aeac485cd0985e7df714741a54e7f4"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "bytes": 1123,
+      "sha256": "6519775252fe729f21c60b92c7c9feefd1fe7d0a8c2cf16d6f1c2fa7e153fe75"
+    },
+    {
+      "path": "src/components/ui/breadcrumb.tsx",
+      "bytes": 2749,
+      "sha256": "d5224e87344b3ac0f8b002e5dda6a71ff8fee296db8a5fbe6b034d06bd5c2ae1"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "bytes": 1894,
+      "sha256": "e39813b666ba434660ec088356a0349246b6803a4e99961295d0c82bab1ab862"
+    },
+    {
+      "path": "src/components/ui/calendar.tsx",
+      "bytes": 7210,
+      "sha256": "3205837b76f652de06126eb65ab7af601013ca989025cd21ed4cda33bd780b46"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "bytes": 1817,
+      "sha256": "f13878a0078a5ef9f3e92af29259fc1e93ea56ea80cb992e0c4dea4e35396459"
+    },
+    {
+      "path": "src/components/ui/carousel.tsx",
+      "bytes": 6200,
+      "sha256": "568e00e8edbfab8af67ee902ca9ef5ceb6d5ed6f3045e7f9b3c15b4f7ef9e974"
+    },
+    {
+      "path": "src/components/ui/chart.tsx",
+      "bytes": 10570,
+      "sha256": "81b1f692f9334ba3030213ff37eeaf2dd762b644e5d96e51ada7072109f07430"
+    },
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "bytes": 1043,
+      "sha256": "c44d02535d5c9c92807576804407dd63d01e7189dbde526e925b53885e645fd4"
+    },
+    {
+      "path": "src/components/ui/collapsible.tsx",
+      "bytes": 335,
+      "sha256": "5f0a45d8f6ca72d37ed10bf0a85306158b67d7cbc386319186ce013ead9bc0a6"
+    },
+    {
+      "path": "src/components/ui/command.tsx",
+      "bytes": 4876,
+      "sha256": "ba8c0f8b23044ce9a5066e66d7ab7be3a3c79bfc4a0ab7dfae6ffafe439145a3"
+    },
+    {
+      "path": "src/components/ui/context-menu.tsx",
+      "bytes": 7391,
+      "sha256": "9ba8c0fc29c25f440a1d8806e16d42c1083e9909e7ed1f1b9b0deb2ae00e1d13"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "bytes": 3783,
+      "sha256": "ed10c93f413db7dd212008c2f379060ce256c53b5a449b563df7ffb913e70863"
+    },
+    {
+      "path": "src/components/ui/drawer.tsx",
+      "bytes": 2973,
+      "sha256": "478c487f66245641d5fa0f0d1c53a07d68bd60c4b3c497ec4c41ce08b482e14b"
+    },
+    {
+      "path": "src/components/ui/dropdown-menu.tsx",
+      "bytes": 7596,
+      "sha256": "c6eb5ff28e5bc3cdbe38a11d680aae56d885285e4aca7c8288609811effc04cb"
+    },
+    {
+      "path": "src/components/ui/form.tsx",
+      "bytes": 4201,
+      "sha256": "1ed53d4ab564a64708938643de590f2bef3718b0b2a309c1019c57e9c1fde23f"
+    },
+    {
+      "path": "src/components/ui/hover-card.tsx",
+      "bytes": 1246,
+      "sha256": "69dc172ece56ac77bf3a044a1cd60ed601b0041945d16b5da4c6cc4f42116988"
+    },
+    {
+      "path": "src/components/ui/input-otp.tsx",
+      "bytes": 2161,
+      "sha256": "9b94ff8e296ba320ebec6550e0fd1a9763132d7edfa4cac842d4ca926dd5f2e3"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "bytes": 776,
+      "sha256": "92debb7d6d2d96d9e607a42d5ce8f37b2d63384ae5dd9ffbbf5f047b680ffb85"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "bytes": 716,
+      "sha256": "9f72e2ecf16206593aa9e3c4fbc14cd8e81aa8488d57d92d4a950b30935a9fa9"
+    },
+    {
+      "path": "src/components/ui/loading-orb.tsx",
+      "bytes": 908,
+      "sha256": "8fcf2addd5f4643a675ec67566f42160e1fcb64b5b1b745ffe7faaceae5505fd"
+    },
+    {
+      "path": "src/components/ui/menubar.tsx",
+      "bytes": 8546,
+      "sha256": "e8a3269de7348e04dc1335cf6227bdcdaf2649484da4654f6a6b20f1c8423a84"
+    },
+    {
+      "path": "src/components/ui/navigation-menu.tsx",
+      "bytes": 5152,
+      "sha256": "755aecc77b7911ab61159c9fbb9b25254009eb4c32c95b1430b6b5b7d37ed8f0"
+    },
+    {
+      "path": "src/components/ui/pagination.tsx",
+      "bytes": 2739,
+      "sha256": "cbe8559c578ee2d34c7daef5ee75dc3afeb795851e294b111dec375ba44a9a2d"
+    },
+    {
+      "path": "src/components/ui/popover.tsx",
+      "bytes": 1352,
+      "sha256": "861c18577ea5988c6f5ca00d1c677200319fd427cf8b424e59a5cca6ff24f830"
+    },
+    {
+      "path": "src/components/ui/progress.tsx",
+      "bytes": 781,
+      "sha256": "418f612946a520d1380b7a0d058185bb6a6d09846846dd6d6904a0016152dd4a"
+    },
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "bytes": 1405,
+      "sha256": "8c55aa0496b00a27fc4f609ca8b43a7e82c6802f6bf613998438b7632899fa96"
+    },
+    {
+      "path": "src/components/ui/resizable.tsx",
+      "bytes": 1552,
+      "sha256": "f0399fec7bc334f06433b41b6ebf34255942ce4916b99173898893fa7fcc8281"
+    },
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "bytes": 1635,
+      "sha256": "b607f562455152a079d70a22538c95072b0267e0d59a1a1cf16a905a2e373a6f"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "bytes": 5749,
+      "sha256": "6d4deee18cf7ced0354eb719300833a83caf46400de6ee9c3d1942fa4c579ad4"
+    },
+    {
+      "path": "src/components/ui/separator.tsx",
+      "bytes": 723,
+      "sha256": "bf5838b692e5f74fde7083280b99492dd402bce6966e912e79f5e23f14bc98eb"
+    },
+    {
+      "path": "src/components/ui/sheet.tsx",
+      "bytes": 4248,
+      "sha256": "a82f9341962e766ee925a2fe883b0a9ab5d5dd8475c402ac8e491ee37dc95fde"
+    },
+    {
+      "path": "src/components/ui/sidebar.tsx",
+      "bytes": 23975,
+      "sha256": "9f44f4523271f965adec608ae1c3b8a2f350f2f45ba1401a2c7ee33bc5eda238"
+    },
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "bytes": 239,
+      "sha256": "f4c42257d73925b0b856a3500e2cbdd918fe6744fcd6be87ef28bb88e7eb7366"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "bytes": 1025,
+      "sha256": "d307cf3ff05b54be4a04389ef4379f9e8b4dc49720197937991ce843a8d4b5ec"
+    },
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "bytes": 734,
+      "sha256": "3ad40f66c339e799b1a57c00e10b4627294c7d580d99d8a48ae0d8d4c13cf931"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "bytes": 1156,
+      "sha256": "c3c298df4ffb56695e4a8f0ff3e37eee08437dec542a677153ec16bed0820107"
+    },
+    {
+      "path": "src/components/ui/table.tsx",
+      "bytes": 2820,
+      "sha256": "1e945e564c2cc5ca3ef33019ba7da7a8b94cbc73feb3cbc2b7b33c36ea648d92"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "bytes": 1934,
+      "sha256": "e9b454d2f987c83b36cc8870bba47d9355db4e8f5c733b310dbc1119a7d27654"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "bytes": 677,
+      "sha256": "35617a2cf053e52c9e56983bde82d556861d38e462f9e578876c8e99a0432687"
+    },
+    {
+      "path": "src/components/ui/toggle-group.tsx",
+      "bytes": 1752,
+      "sha256": "d59cd3937c967a3e221fdfcfe4ea5cd57eb97cbe37e1ac98126664c9c7db49c1"
+    },
+    {
+      "path": "src/components/ui/toggle.tsx",
+      "bytes": 1534,
+      "sha256": "62e6e21993f1ab633b9f830cbbf0c181f3d161bae3a7792dbf2d842d42a2f09c"
+    },
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "bytes": 1278,
+      "sha256": "9682690fc3755d0f4b8684f2d7b1f77945876d41a45b723d0761b26804ad5010"
+    },
+    {
+      "path": "src/config/delegate-registration.ts",
+      "bytes": 1430,
+      "sha256": "7e87c4e35eed6cf9feb378ca6e030a8fb500346c0f627f223b81d8bf0c29fee6"
+    },
+    {
+      "path": "src/data/archive2025.ts",
+      "bytes": 3316,
+      "sha256": "815c5ebf4aafb35ecfdc83d57b37889e57e3474b679f8493ed9edff766893c90"
+    },
+    {
+      "path": "src/data/eventCatalogue.ts",
+      "bytes": 13794,
+      "sha256": "d3b03e73f07064d033b4d2c46e47490e25f9add46d959326776936c2753bbdfe"
+    },
+    {
+      "path": "src/data/festData.ts",
+      "bytes": 27425,
+      "sha256": "f7ef91cc8404c7c4e3f7b91fbc091e101bb1906b6dfe3b8e64244e2df0322502"
+    },
+    {
+      "path": "src/data/partnerData.ts",
+      "bytes": 1018,
+      "sha256": "f9da42fbd6576e98168015204b8fe52b213bf1cd39683971c06732d5bcf45ae0"
+    },
+    {
+      "path": "src/data/partnerEvidence.ts",
+      "bytes": 3016,
+      "sha256": "f84600178e1a66222b596b296afdb9d8f2a9b27063144eb67241484e22574966"
+    },
+    {
+      "path": "src/data/teamEntryGuide.json",
+      "bytes": 8730,
+      "sha256": "002357c94a619372c9754d65d6672e312a7d07449c7bfa6bddb8b1564c9d578e"
+    },
+    {
+      "path": "src/hooks/use-cerebrexia-account.ts",
+      "bytes": 6165,
+      "sha256": "2e4463f295b9e0af6559f18716c6f093d212a67bef5ffca7bfc77d43948b6cdc"
+    },
+    {
+      "path": "src/hooks/use-event-basket.ts",
+      "bytes": 523,
+      "sha256": "79e889a8fbf9a553218d971c657d24999f6a80363beb9d746463e72797eb4e2b"
+    },
+    {
+      "path": "src/hooks/use-mobile.tsx",
+      "bytes": 576,
+      "sha256": "21eff740f9e5c965c7f0782925a7e8f67ddfcdf0f58b6613550f99c3e1c454e9"
+    },
+    {
+      "path": "src/integrations/supabase/auth-attacher.ts",
+      "bytes": 617,
+      "sha256": "6f3a336700721b5cbf9235fb18b9575cdb5d1f55e4656b2f4a3cadc7ae81b8eb"
+    },
+    {
+      "path": "src/integrations/supabase/auth-middleware.ts",
+      "bytes": 2873,
+      "sha256": "cfa70e644f72fe09440cd5301ceeb7d15e22e8b5d70667ca859cd5ef09c36923"
+    },
+    {
+      "path": "src/integrations/supabase/client.server.ts",
+      "bytes": 1815,
+      "sha256": "64794987d700c06a8cb9b259d7498d47ab950688ce9442fa7fb5522fa15dda4f"
+    },
+    {
+      "path": "src/integrations/supabase/client.ts",
+      "bytes": 2048,
+      "sha256": "719521fd76f4e91b2c856b32527bc5eab08beb4aad311738e3d9821ecfc25d9a"
+    },
+    {
+      "path": "src/integrations/supabase/env.server.ts",
+      "bytes": 1889,
+      "sha256": "0d54fd753d0b3b69b30bcc6726bcd59a22e545c1850939f7b15d821d9cbffa52"
+    },
+    {
+      "path": "src/integrations/supabase/fetch.server.ts",
+      "bytes": 1725,
+      "sha256": "3f2aaf1280338908698cde8d186966b1e17cf91c39028565bb8dd5af18aa4b12"
+    },
+    {
+      "path": "src/integrations/supabase/types.ts",
+      "bytes": 32448,
+      "sha256": "13248b403d1f8e433801b4ad30568846829a6d25b92a59d2a1a9c946f242a1a5"
+    },
+    {
+      "path": "src/lib/admin-accounts.ts",
+      "bytes": 2614,
+      "sha256": "d1e23488b005fef066d37c6ac6241bb7ec94e8c2d3bf6dd03322f9b1f298661e"
+    },
+    {
+      "path": "src/lib/admin-password.server.ts",
+      "bytes": 3336,
+      "sha256": "6a340ac5a862d31f3ec4f4e09b487da93ba52fed3868814823588610b3c4ed4a"
+    },
+    {
+      "path": "src/lib/admin-records.server.ts",
+      "bytes": 5274,
+      "sha256": "25a7ff3b81556de02c901ee54276b09df279806e466741cc30dde05e9cbed786"
+    },
+    {
+      "path": "src/lib/admin-records.ts",
+      "bytes": 3045,
+      "sha256": "341cf99d7aa436ea8c49dabd170d632f79727601ba5fd03f4039e8496956197e"
+    },
+    {
+      "path": "src/lib/admin-recovery.functions.ts",
+      "bytes": 14058,
+      "sha256": "9e3a0e494efa4e2daa9659003431ff05c9183e9da1f5bd73e70a904a1b366b41"
+    },
+    {
+      "path": "src/lib/admin-session.server.ts",
+      "bytes": 5801,
+      "sha256": "ea93e105182af69aacc853e5fa194a5d47afb2f589ceb49de7d36ee64f922a87"
+    },
+    {
+      "path": "src/lib/admin.functions.ts",
+      "bytes": 56855,
+      "sha256": "338e1b5f758debbcccba87c7e714f659a4a299b81b377fb9d4689bbf49b42d05"
+    },
+    {
+      "path": "src/lib/admission.functions.ts",
+      "bytes": 4626,
+      "sha256": "acf380ff7a2aa440e6f27227c30df7f6e125d18337491386629295ad2c04eeef"
+    },
+    {
+      "path": "src/lib/announcement.functions.ts",
+      "bytes": 658,
+      "sha256": "439b038854291f25c6b5e8872d651f9570b3fe9853734247d4188e5125f84c40"
+    },
+    {
+      "path": "src/lib/announcement.server.ts",
+      "bytes": 1337,
+      "sha256": "db3bbd904c1f7901c97b08fda9646dfe0a8346ef57ea8647fa52898e4d98b0f3"
+    },
+    {
+      "path": "src/lib/auth-return-path.ts",
+      "bytes": 809,
+      "sha256": "b3d6b8b98983b7a7a5912432e7bb6ba3bd10e7dc38df258584b71b5e0b82ee53"
+    },
+    {
+      "path": "src/lib/bounded-work.ts",
+      "bytes": 796,
+      "sha256": "6c5f40c1cc59b680215248e7baac69c35a47665c09a3dbf8599c361c7f672cbc"
+    },
+    {
+      "path": "src/lib/checkpoint-label.ts",
+      "bytes": 405,
+      "sha256": "ba8eb76478648c053989c5d4ba8b879aa940399d80a8fbbf603ce01910327451"
+    },
+    {
+      "path": "src/lib/coupon-schedule.ts",
+      "bytes": 3657,
+      "sha256": "417273fc0206d3924f1b51a68cccc66a320dd1d5501b1ca095fb665a41e7e5e3"
+    },
+    {
+      "path": "src/lib/coupons.server.ts",
+      "bytes": 5609,
+      "sha256": "67f2c060c5aa2bd4ef1c92c9da81a78ea195c62cda159da5aa10dc3eec1823e4"
+    },
+    {
+      "path": "src/lib/demo-registration.server.ts",
+      "bytes": 2135,
+      "sha256": "d4d833c919cca9d8df81c9fe6393db1d42456c7e762cd94ec87baf4f4c63e349"
+    },
+    {
+      "path": "src/lib/email-retry-safety.ts",
+      "bytes": 844,
+      "sha256": "a9706ddd166de777c92a0177b1b6ec357181c218a8f8dceab7e4d25ff47205d5"
+    },
+    {
+      "path": "src/lib/email-webhook.ts",
+      "bytes": 2341,
+      "sha256": "b4394097a624b62811f44e4a8047c54ecd2b00f925fbdd2ea17654fa17f67f55"
+    },
+    {
+      "path": "src/lib/error-capture.ts",
+      "bytes": 2898,
+      "sha256": "d6fa7756cbc4c399f4e891b174c2dce8160e2354972c2ae68413dfd1db843088"
+    },
+    {
+      "path": "src/lib/error-page.ts",
+      "bytes": 1333,
+      "sha256": "4dca2b04a9a85df6cec0105b307df8db90a704e0d00db5e14c60ea908a95d0fa"
+    },
+    {
+      "path": "src/lib/event-artwork.ts",
+      "bytes": 1652,
+      "sha256": "95011896e53429f920d5f786c13498563964da6cfc3f0542d5330b6207230bb3"
+    },
+    {
+      "path": "src/lib/event-basket.ts",
+      "bytes": 3857,
+      "sha256": "47dffd644a4d4199efcec1fd2e24bf1c829713b8711f7e107336c04e5f5747e2"
+    },
+    {
+      "path": "src/lib/event-discovery.ts",
+      "bytes": 1951,
+      "sha256": "101475e45175c91d891be12a49f16593d423084e608ca544e6a6af330e5da979"
+    },
+    {
+      "path": "src/lib/group-roster-types.ts",
+      "bytes": 724,
+      "sha256": "3461a3dfc24c29d3fc7fd1cf41e8f659275e90456a44ec6cfc0794f6dec7ab99"
+    },
+    {
+      "path": "src/lib/group-roster.functions.ts",
+      "bytes": 4484,
+      "sha256": "d1b15a9221407959bd2afb963fca2e62cd685b3adaa550c6459aa26332f9f2ac"
+    },
+    {
+      "path": "src/lib/hosted-asset.ts",
+      "bytes": 413,
+      "sha256": "d925e6f78bd040e32be2c139763f2255f4b83c51cb5cb4629dfa6bf83bec3c37"
+    },
+    {
+      "path": "src/lib/lovable-error-reporting.ts",
+      "bytes": 1691,
+      "sha256": "2e8e6986898a82da17e34de05ef731ce5b2697fca8fb39c02964a094d840644f"
+    },
+    {
+      "path": "src/lib/navigation-scroll.ts",
+      "bytes": 700,
+      "sha256": "75c4b326b90b529d2bbc439b23732837a7816d36fedda029ed80195c742169f8"
+    },
+    {
+      "path": "src/lib/participant-phone.ts",
+      "bytes": 869,
+      "sha256": "9763075df8c5af94e1354dc29c2ff10f964016af9fa18c1ded222a232cecb70a"
+    },
+    {
+      "path": "src/lib/pass-presentation.ts",
+      "bytes": 1033,
+      "sha256": "bc8033e22e716ac8c2323a71ac1dcf8e78841a35f1b9eae7b5113558cf4bce85"
+    },
+    {
+      "path": "src/lib/pass-staff.functions.ts",
+      "bytes": 2810,
+      "sha256": "d2f2c7220d7980b771f1258becc6cc0e20cdd918af8cca1508918fb1b636cc58"
+    },
+    {
+      "path": "src/lib/pass-url.ts",
+      "bytes": 999,
+      "sha256": "2dddbc91c0ed9ae3bc846e292ee903a7cf2ba39a81b4f8f34c61b407b05960f3"
+    },
+    {
+      "path": "src/lib/pass-verification.ts",
+      "bytes": 917,
+      "sha256": "239bfc9da209f418a48c6719dc0cb8e733b2f60d83bd2dc40cc39948222d522c"
+    },
+    {
+      "path": "src/lib/pass.functions.ts",
+      "bytes": 2592,
+      "sha256": "25c128c000ef8fabd9d612f0d3db12122e0408228f55e04d193cc085263d85b1"
+    },
+    {
+      "path": "src/lib/payment.functions.ts",
+      "bytes": 37295,
+      "sha256": "7d577e08fba26c249c38d36e0549a264b7c28cb2a79d8a72cbfb8259eaa9154f"
+    },
+    {
+      "path": "src/lib/profile.functions.ts",
+      "bytes": 14643,
+      "sha256": "aa514db381deab5ef6a220df7ab222866b6e2881b3ad1227df1b0c528e126688"
+    },
+    {
+      "path": "src/lib/programme-imagery.ts",
+      "bytes": 2169,
+      "sha256": "de635086bd2d3c8837262cd17e58ec06d368b5802dd3c2deb4e3758a9f1f0ba7"
+    },
+    {
+      "path": "src/lib/public-read-cache.ts",
+      "bytes": 862,
+      "sha256": "8b98ff203a05b798dee2463ef5aa2b95194da7c315561be0cd216aad656c02ed"
+    },
+    {
+      "path": "src/lib/razorpay-webhook-payload.ts",
+      "bytes": 1417,
+      "sha256": "3f1277eab311407220a515a56e7f633e9d36615b8aabd5666b4cefcd2ff9454c"
+    },
+    {
+      "path": "src/lib/razorpay.server.ts",
+      "bytes": 12242,
+      "sha256": "08cc58af9fe7796b811ddc82fef625e3f652dc83e5b9a982a40f58a31170d4cc"
+    },
+    {
+      "path": "src/lib/registration-email.ts",
+      "bytes": 17007,
+      "sha256": "15f46e1cb34299c0882e93cd739ab595371f0048ca861916503493f6e3ba290f"
+    },
+    {
+      "path": "src/lib/registration-event-snapshots.ts",
+      "bytes": 2266,
+      "sha256": "a1b5f286aef53ebe0de04f360e734533aa4acc1809268791869e5eb7c9d6c7ba"
+    },
+    {
+      "path": "src/lib/registration-notifications.server.ts",
+      "bytes": 17892,
+      "sha256": "75094550f9628bc133b70ac14d4823cc47ab18f544214a940dd904e929802e2d"
+    },
+    {
+      "path": "src/lib/sponsor.functions.ts",
+      "bytes": 4679,
+      "sha256": "b9e787faa0bfa0f6085acd2a73fa58055cb0be78890f2a0260a4e6a203377035"
+    },
+    {
+      "path": "src/lib/staff-db.server.ts",
+      "bytes": 1869,
+      "sha256": "90be6e7a78d5b08c8cc33878e9be18bc70c129a094843f9d94698c460b4ea51b"
+    },
+    {
+      "path": "src/lib/staff-password.server.ts",
+      "bytes": 1352,
+      "sha256": "32e9054f1b3d0fa986e0ef52a8062d4e8cb8cb5fc8c780eb139e5c53693e9eb7"
+    },
+    {
+      "path": "src/lib/staff-rollout.server.ts",
+      "bytes": 972,
+      "sha256": "97caa07b64497b6e61ff30e05ed7ec33e3a0c9d46d1c4e376c4b802d2f9f7c9e"
+    },
+    {
+      "path": "src/lib/staff-security.server.ts",
+      "bytes": 2030,
+      "sha256": "4a0006530820350ceadccb1ffbf416cd360c6a7cff2003d84fd12ac6a2fd5008"
+    },
+    {
+      "path": "src/lib/staff-session.server.ts",
+      "bytes": 3069,
+      "sha256": "ba84f04df26566b5873fa3628a093cc5648ed83fded179296d56c2ec694f95c1"
+    },
+    {
+      "path": "src/lib/staff-types.ts",
+      "bytes": 2115,
+      "sha256": "7344e929992a6b789f13174541449387411526a46c0955b42b5e3819216cf15f"
+    },
+    {
+      "path": "src/lib/staff.functions.ts",
+      "bytes": 9619,
+      "sha256": "814ba4f8d3aa20c910983d4fda3f999ae7f5343403fa8b695795013b0c3da893"
+    },
+    {
+      "path": "src/lib/ticket-pdf.client.ts",
+      "bytes": 3601,
+      "sha256": "1a4aa2c4cb2355a322e53f79bff674c4c5d9dbbf3ae3acd68c1733fd276cbd6f"
+    },
+    {
+      "path": "src/lib/ticket-pdf.ts",
+      "bytes": 8027,
+      "sha256": "0f8265270e62d6d838fc9ff2eb0dd9cb4872e233b358cc091d5c2d2b7ae0d10a"
+    },
+    {
+      "path": "src/lib/turnstile.server.ts",
+      "bytes": 4013,
+      "sha256": "38c46c604b51e4a3cd283ee724b8f3bac2bc847af10e0c6efe2c0490fd25fde7"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "bytes": 169,
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    {
+      "path": "src/router.tsx",
+      "bytes": 427,
+      "sha256": "91baf8be3ae7c1225d2a78145c6b8c9ca8ef92416ab3c0b626286faf16c8c4ba"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "bytes": 5601,
+      "sha256": "1c8b01f31093c9e245e5693f26cd143e2c277c63f3d8f5f81b02f7f3bdeaeee8"
+    },
+    {
+      "path": "src/routes/accommodation.tsx",
+      "bytes": 15281,
+      "sha256": "cbfc78b369895b6b2fecdb1ad00c0859f1696a6174a4367fee32481aec4e8284"
+    },
+    {
+      "path": "src/routes/api.email-webhook.ts",
+      "bytes": 1823,
+      "sha256": "82e29e80d5a0d76e68ac26cac92ada0c497ad149a8bc97959bf82464736effd5"
+    },
+    {
+      "path": "src/routes/api.notification-worker.ts",
+      "bytes": 1959,
+      "sha256": "0e981701bc837bc463a92b734aab7ceb0f48f2ca2a2315f3805d4a3561644a4d"
+    },
+    {
+      "path": "src/routes/api.razorpay-webhook.ts",
+      "bytes": 10677,
+      "sha256": "1374d3f54a4cf20e4954407902b02c1ef340001343f9509ba0bed5a910656140"
+    },
+    {
+      "path": "src/routes/auth.callback.tsx",
+      "bytes": 3224,
+      "sha256": "efc65578ed01bcb215381df8592ce61a5b2e20b808570ac8d5f2f4e86899379d"
+    },
+    {
+      "path": "src/routes/cerebrexia-ops.tsx",
+      "bytes": 181611,
+      "sha256": "f1d001d6b0de9bf58e1d78dc50cd18c1f4b24640908bfc8c02ffd2de5d0b6846"
+    },
+    {
+      "path": "src/routes/code-of-conduct.tsx",
+      "bytes": 819,
+      "sha256": "42f2b9e461ebebd18ad3003b84a1f939c43b398fe6a5004e38c87a656553d24c"
+    },
+    {
+      "path": "src/routes/events.tsx",
+      "bytes": 19861,
+      "sha256": "4c099ce2da759ac53c525bb6166901ba0d52d611c9583dcbc73ecc6d2f84b501"
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "bytes": 2974,
+      "sha256": "dd3b6fd851a6eaa2614e19641a92bf0ddb899750e2445cec91516a4a961e4149"
+    },
+    {
+      "path": "src/routes/partner-with-us.tsx",
+      "bytes": 1545,
+      "sha256": "ca0a75292062f944f26a43fa7000bd97976a2420790efeb9e92f467578c31c79"
+    },
+    {
+      "path": "src/routes/pass.$token.tsx",
+      "bytes": 3671,
+      "sha256": "65abbaef1f65f7fd179051a2ed73351c5ed8b8b2502811523aea7ec224242d9d"
+    },
+    {
+      "path": "src/routes/privacy-policy.tsx",
+      "bytes": 815,
+      "sha256": "88069991b88b9774fc4075d4079506c2204fcf5c35e9f63ed11e3ddecb69b542"
+    },
+    {
+      "path": "src/routes/profile.tsx",
+      "bytes": 28596,
+      "sha256": "fb3e7cb6ce45fa7e6b4fe1781ce1d87bf75041c992b196b85253dffa96a12feb"
+    },
+    {
+      "path": "src/routes/pronites.tsx",
+      "bytes": 3075,
+      "sha256": "fd048bb0efdd1237f4239d4e24db2c927f0e68aaffe59d48d46ede0054fb2d1d"
+    },
+    {
+      "path": "src/routes/README.md",
+      "bytes": 835,
+      "sha256": "5c8187dbe79dac7a3c494f2600585508f5d15e75f04f21ea364d0de14de10575"
+    },
+    {
+      "path": "src/routes/refund-policy.tsx",
+      "bytes": 808,
+      "sha256": "76a7e3b40c940a45e69545c2ae0f64e14f37d0b4c6eea5414b9790d9682c4eb3"
+    },
+    {
+      "path": "src/routes/register.tsx",
+      "bytes": 2065,
+      "sha256": "91b6e446cff820aaeeb3e4a2b1a90416701ed244ad4a5dad184186544e3f3e7f"
+    },
+    {
+      "path": "src/routes/schedule.tsx",
+      "bytes": 4146,
+      "sha256": "9ac519e3c5bbcb70640eee0208197e3acce6b8491f20e7a5365039291dadfbf7"
+    },
+    {
+      "path": "src/routes/staff.scanner.tsx",
+      "bytes": 440,
+      "sha256": "3b944e67e6bec759c2d44caa71c85ebd57e7dd4d4415e2b3bbb3ad25eccce4d5"
+    },
+    {
+      "path": "src/routes/team.scanner.tsx",
+      "bytes": 20459,
+      "sha256": "1a73cebf6462763f2eca0610e412ad5acab210e9927180951676c77ac5824c7a"
+    },
+    {
+      "path": "src/routes/terms.tsx",
+      "bytes": 788,
+      "sha256": "51fa093abe179fe4bba657a1a642990bd91d36a338f050ec3a16ee96251365f6"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "bytes": 15564,
+      "sha256": "1f9b1beaf0dafa1a228938e989b3543faf77ca8a99e4f8545951f18ee3aa29ab"
+    },
+    {
+      "path": "src/server.ts",
+      "bytes": 5941,
+      "sha256": "07d18ffdb4a5003589bb6709ce7214aa0ef78d2828fcc30f24b59f981a7ed144"
+    },
+    {
+      "path": "src/start.ts",
+      "bytes": 1064,
+      "sha256": "6c324dbcfcb0017a55e6ccbd9d9fcb2f6e476a41da1a8668501d2ca77d3db382"
+    },
+    {
+      "path": "src/styles.css",
+      "bytes": 322080,
+      "sha256": "4e085b27f60b61858a622680da4853495fcf29e534cba800ad73b312fd11a0d0"
+    },
+    {
+      "path": "supabase/config.toml",
+      "bytes": 36,
+      "sha256": "cb39d84d130303ead6e39bb3f833ae922f37a092962a56f041a5dc8b59a5baf5"
+    },
+    {
+      "path": "supabase/migrations/20260730093831_538af3e7-32d1-4d3f-8716-8ff62f6b3581.sql",
+      "bytes": 1071,
+      "sha256": "c971f7f3c737d85731697bedaa4e87ed019bf4ca8b1395e1d573c22c21fc7e8c"
+    },
+    {
+      "path": "supabase/migrations/20260730094231_da406d24-95be-42f4-aa44-6c726faa4a77.sql",
+      "bytes": 1524,
+      "sha256": "3570941c7dbeebf686c3e3e28dbd3a7ece6a2f0c8ee8165e1aa52bb139dfa0cd"
+    },
+    {
+      "path": "supabase/migrations/20260731021801_68d7bf63-ab6f-4a8d-951b-c89a75240822.sql",
+      "bytes": 2052,
+      "sha256": "69b6ee2c30138ce653870343446096467b876dae9548a9d86235502ec93231f9"
+    },
+    {
+      "path": "supabase/migrations/20260731062942_0983244c-22df-47c4-b4e7-7afd34f0f92c.sql",
+      "bytes": 3541,
+      "sha256": "b9c792f335d004c952c95a75514cf2fd2ccb1ce849f814577f573214b109e92f"
+    },
+    {
+      "path": "supabase/migrations/20260802000000_security_hardening.sql",
+      "bytes": 6440,
+      "sha256": "e6a2d2c94eb45ba5a0c33de2dfe8466ac8a82fa74a0438987acf46c193539b8e"
+    },
+    {
+      "path": "supabase/migrations/20260802010000_payment_methods.sql",
+      "bytes": 1347,
+      "sha256": "38aa21e3f80c055e228dc3d8deb32dde9f256bf789440b2341c801bc9fd8fef6"
+    },
+    {
+      "path": "supabase/migrations/20260802020000_registration_stay_and_consent.sql",
+      "bytes": 1280,
+      "sha256": "657a65e2ce713148420fdfab20b6b661bb9c5fe17b1d8a97656dd6b687bca2be"
+    },
+    {
+      "path": "supabase/migrations/20260802030000_coupon_discount.sql",
+      "bytes": 747,
+      "sha256": "a59e7ce91f703fdabbb2bfe973cf5ce4c13d0bb5628047b29b1115132f0a2cfd"
+    },
+    {
+      "path": "supabase/migrations/20260802040000_admin_operations_and_announcements.sql",
+      "bytes": 3194,
+      "sha256": "faec169e800b1685edb7b1fb78dd3718ea1853e897d4fd21f1e5512ee1cee394"
+    },
+    {
+      "path": "supabase/migrations/20260803000000_google_auth_profiles.sql",
+      "bytes": 9676,
+      "sha256": "c450f3fab6abec6987a6a5959d6619b0eb3a99c76899ed33e05dad6445850c7d"
+    },
+    {
+      "path": "supabase/migrations/20260803010000_google_auth_security_followup.sql",
+      "bytes": 3717,
+      "sha256": "10f59547987af57b3a7a6362eb68b14163fcf0097d5e4f959f57754a9c301500"
+    },
+    {
+      "path": "supabase/migrations/20260803020000_registration_notifications.sql",
+      "bytes": 10287,
+      "sha256": "e35b67eee9489e86e01def6bbf71dbd1a5c42ab981bbbe581161705b10cbd050"
+    },
+    {
+      "path": "supabase/migrations/20260803030000_event_builder_demo_registration.sql",
+      "bytes": 8057,
+      "sha256": "3cc05739d875140e9aabe1daf3546a0b373b7600b74b59d68c3618b03e96b360"
+    },
+    {
+      "path": "supabase/migrations/20260803040000_production_coupon_management.sql",
+      "bytes": 31390,
+      "sha256": "e80b6e41d2a5387eb533ad4094f27d0adb0bf2b42f7ec5b77d106f786f64470e"
+    },
+    {
+      "path": "supabase/migrations/20260803050000_complimentary_managed_coupons.sql",
+      "bytes": 10726,
+      "sha256": "00220ffc84d2f5f7f9efd7be2ff07d9f041e47b5010847eff5d00db1925f990d"
+    },
+    {
+      "path": "supabase/migrations/20260803060000_admin_password_recovery.sql",
+      "bytes": 10333,
+      "sha256": "ff8596b0bc3d9055fd4cdb43f5aea068e930ceaeb925e3a1ce82fbb253aabc91"
+    },
+    {
+      "path": "supabase/migrations/20260803070000_registration_product_choices.sql",
+      "bytes": 1758,
+      "sha256": "16722e15aba2716c762f6c7704446122068b7c2c96423d22f852a027a19bc3a7"
+    },
+    {
+      "path": "supabase/migrations/20260803080000_fix_coupon_reservation_conflict.sql",
+      "bytes": 1737,
+      "sha256": "1f0df9bcff1829ca08420eb2d7d52645b6e18c0a4358d0e287e733957bbf2c26"
+    },
+    {
+      "path": "supabase/migrations/20260803090000_multiple_account_passes.sql",
+      "bytes": 2746,
+      "sha256": "65224a9d824b72db80fa14e05707e3e1077516697f795e14dea31c0bf45ff7b7"
+    },
+    {
+      "path": "supabase/migrations/20260803100000_sponsor_enquiries.sql",
+      "bytes": 6271,
+      "sha256": "eac4295c250e4448d79c21a43725f00fd96608de504404be581d8d12860c5ea4"
+    },
+    {
+      "path": "supabase/migrations/20260803101000_fix_sponsor_rate_limit_timestamp.sql",
+      "bytes": 2470,
+      "sha256": "bfd998248303b6997e69ae0dd5a6550d63e2e58391f326967cabd23fd7e62208"
+    },
+    {
+      "path": "supabase/migrations/20260809000000_operational_rate_limit_hardening.sql",
+      "bytes": 5738,
+      "sha256": "fd5d1a118b4e7c35569009665a852d3f07d935d59c07017efda801e1518fac0e"
+    },
+    {
+      "path": "supabase/migrations/20260809001000_profile_write_security.sql",
+      "bytes": 655,
+      "sha256": "b519a2fa599cf5fa510f18fec07ace017e90120109f71d7afd9301d120049240"
+    },
+    {
+      "path": "supabase/migrations/20260809002000_admin_dashboard_performance.sql",
+      "bytes": 2694,
+      "sha256": "70d037cbd4b8146f1e203e4ae506555837849f59ec989025ffd7b45bfb5d2312"
+    },
+    {
+      "path": "supabase/migrations/20260905010000_admin_complete_records.sql",
+      "bytes": 6834,
+      "sha256": "eb505209eaddcdae90b10067db0e2cbd39f673c6597dba1cbdc9853ce5a9c3a8"
+    },
+    {
+      "path": "supabase/migrations/20260906033347_email_delivery_receipts.sql",
+      "bytes": 5017,
+      "sha256": "c6e28099675042a9044d7d2ffaea7217d505a29792c41741cd45019d831e9a61"
+    },
+    {
+      "path": "supabase/migrations/20260906171114_backend_coupon_owner_index.sql",
+      "bytes": 502,
+      "sha256": "d613879f1612e4cea46c5b2045aa83833dfccda82d1318902a02dfe931bd7b21"
+    },
+    {
+      "path": "supabase/migrations/20260906171116_admin_account_visibility.sql",
+      "bytes": 1735,
+      "sha256": "7c31368c3bb7fee3f71a33508854146cc7e102c59bfae7b2a5258d272125778e"
+    },
+    {
+      "path": "supabase/migrations/20260908132851_participant_admission_checkin.sql",
+      "bytes": 10920,
+      "sha256": "b0482f414f69013b3d4ac6133b89b4b53f320cc45c9ea9c140c6fd0880e73b1d"
+    },
+    {
+      "path": "supabase/migrations/20260909080000_staff_password_access.sql",
+      "bytes": 14769,
+      "sha256": "fc1972029c41e036fd26931de7eedecf73ce372a9f56ede787544265ded3ca3b"
+    },
+    {
+      "path": "supabase/migrations/20260909081000_group_member_admissions.sql",
+      "bytes": 13126,
+      "sha256": "930e6fa3f944631220420a9db53c96073e525a988a0b7d08241920d99bfa1abd"
+    },
+    {
+      "path": "supabase/migrations/20260910173445_staff_bulk_gate_assignments.sql",
+      "bytes": 4589,
+      "sha256": "ffe88cde7c58b82d6326bdddeac9f838f035e7b77c9bbeb82e9eb335f98c41bb"
+    },
+    {
+      "path": "supabase/migrations/20261001090000_group_roster_input_guards.sql",
+      "bytes": 4630,
+      "sha256": "68662c96380427bee3eb26fe2c00f90d320dde94c7b190b1fdaf7f239d1696ba"
+    },
+    {
+      "path": "supabase/migrations/20261002020000_admin_dashboard_analytics.sql",
+      "bytes": 4481,
+      "sha256": "beff5f2e1e4acfde6ba26dc8f1b79d73b060b192ba630869091151fe6407cbbd"
+    },
+    {
+      "path": "tests/admin-accounts.test.ts",
+      "bytes": 6679,
+      "sha256": "a53619156867047da186196bfc7b2ad3c1865e4be36c2bb4077f708c60fac24d"
+    },
+    {
+      "path": "tests/admin-analytics.test.ts",
+      "bytes": 7483,
+      "sha256": "72d3374aa5341934a84fa751a3cd2d32cba186da5b5e9dc86c23eee9da687b6c"
+    },
+    {
+      "path": "tests/admin-dashboard-operations.test.ts",
+      "bytes": 4373,
+      "sha256": "4287f826be92d853026ce96c19e5a8dcf0bf42699032ef2c001cbd90b07bfb8c"
+    },
+    {
+      "path": "tests/admin-presentation.test.ts",
+      "bytes": 3410,
+      "sha256": "27a06e360a5fd97ab35d760f899d0b7575cf31f1c47ea320b8bd6f9ce714dfc9"
+    },
+    {
+      "path": "tests/admin-records-database.test.ts",
+      "bytes": 9646,
+      "sha256": "27d7a6ed75253e8eb445a75a26d05111e02354da52bc472f415bd8d9ecf5cb56"
+    },
+    {
+      "path": "tests/admin-security.test.ts",
+      "bytes": 7379,
+      "sha256": "da9444c3f5f48c84317fd091ec6a992fcfaa8235c0359518326bfa46982a9924"
+    },
+    {
+      "path": "tests/admin-session.test.ts",
+      "bytes": 6446,
+      "sha256": "aa3e8e273fbefa7e72c99cfd3fcbbcfd1bf1b01888ce4335876762c179ee5838"
+    },
+    {
+      "path": "tests/admission-endpoint.test.ts",
+      "bytes": 6974,
+      "sha256": "01f428c9999c0602e57202d78e0618d9039e4244ba58863c3d5f9339bef07304"
+    },
+    {
+      "path": "tests/admission.test.ts",
+      "bytes": 8691,
+      "sha256": "55a8fe6c4a712aa36dcb165875a819b6dfcab980941fdce6bba91b72a8036abf"
+    },
+    {
+      "path": "tests/checkpoint-label.test.ts",
+      "bytes": 681,
+      "sha256": "65a8aa9c1551ef426c4243315d4d2e0cd071250705af4064374856e15b18fc7b"
+    },
+    {
+      "path": "tests/coupon-schedule.test.ts",
+      "bytes": 2466,
+      "sha256": "d02f986f22e17cba7bae1c4ed264ebac157937dd9e71ce8f32fd7f8fe316d3ee"
+    },
+    {
+      "path": "tests/database-backup.test.ts",
+      "bytes": 4303,
+      "sha256": "317daee2e37cae6ffd4d380b1ce7ab1d37497824d53b6dafa81d6b52abaed397"
+    },
+    {
+      "path": "tests/email-delivery-receipts.test.ts",
+      "bytes": 9820,
+      "sha256": "e57fe2d893344b78ac86930cb6fbecb900caa5a387981a7cccfd6d3b2e27090b"
+    },
+    {
+      "path": "tests/event-basket.test.ts",
+      "bytes": 3239,
+      "sha256": "5d4f6d4704cf388d0501c1b884e29aaeaeec1c70129aec1dfc2976533d4845a6"
+    },
+    {
+      "path": "tests/festival-imagery.test.ts",
+      "bytes": 2626,
+      "sha256": "1340ad4d207dd62f9da5231f328d71f18cd5237c025fcf7faf4e3d664ded1431"
+    },
+    {
+      "path": "tests/guardian-flight.test.ts",
+      "bytes": 1666,
+      "sha256": "8ea028fbcc6b581190b585eecfa8c6232f6f6e36c777f199bf9f8eca513d79bc"
+    },
+    {
+      "path": "tests/navigation-scroll.test.ts",
+      "bytes": 1323,
+      "sha256": "d97ff9d621d861c198295588d9636b0db969596ba067c3a7fc3ea57f67da7ada"
+    },
+    {
+      "path": "tests/pass-experience.test.ts",
+      "bytes": 11194,
+      "sha256": "3ad41da2a9753cd76e5a29948766425b79d9cf2b72855f672c9543a0fb46ae13"
+    },
+    {
+      "path": "tests/payment-reliability.test.ts",
+      "bytes": 10851,
+      "sha256": "e5b4e8f3bf94683c0d6412b9c066735fbac26011ddc7ab1e4624492db1409335"
+    },
+    {
+      "path": "tests/razorpay-webhook-payload.test.ts",
+      "bytes": 2255,
+      "sha256": "d2fe637e3dfc772af4dec4839d9232542ad5cd3c436ea1decdf2fcf9edd98da2"
+    },
+    {
+      "path": "tests/readiness-reliability.test.ts",
+      "bytes": 2417,
+      "sha256": "888bd7a8f922c3a1c6fd14388180da8914f78ac1be051356a60e8f94f342e6d2"
+    },
+    {
+      "path": "tests/registration-lifecycle-database.test.ts",
+      "bytes": 19515,
+      "sha256": "85e8cdf6a4692a78712bd8ff534a2e6297c1e8d6dca95360aba2d981f26059b1"
+    },
+    {
+      "path": "tests/registration-notifications.test.ts",
+      "bytes": 66129,
+      "sha256": "a0e5586344a2562aae9b92cc9a90f6c0b1065c6bc5fa263ade679eb8a4f74335"
+    },
+    {
+      "path": "tests/sponsorship-accommodation.test.ts",
+      "bytes": 4377,
+      "sha256": "07fe8c7eebe925ddaa7b82cfc003ca3d41b81af28c07e5b7d1bee1313764d571"
+    },
+    {
+      "path": "tests/staff-access.test.ts",
+      "bytes": 19172,
+      "sha256": "f6e3406d9b1fcc68e46c284e883cba2f12be8c78b263ecee4960ff8a7294982d"
+    },
+    {
+      "path": "tests/staff-cookie.test.ts",
+      "bytes": 1989,
+      "sha256": "0a7bcf3ec580c9f2f089ddef8f4dd6a693b3f7c87af72580fcebe33af0c90844"
+    },
+    {
+      "path": "tests/staff-endpoint.test.ts",
+      "bytes": 8987,
+      "sha256": "6ab52e70fcec4ae72b53ca571f9601ce5a0e3f60c829bab60178fe6720fb658c"
+    },
+    {
+      "path": "tests/staff-rollout.test.ts",
+      "bytes": 1797,
+      "sha256": "a4bc0a954f1a28c14dddb432e4d5130aa0e33d668354546425249f8687faef14"
+    },
+    {
+      "path": "tests/supabase-transport.test.ts",
+      "bytes": 3380,
+      "sha256": "faa918b2a940b08fe2d8f2e11512a7f2934edf42caf98276c45aa1e4f1c8fd59"
+    },
+    {
+      "path": "tests/team-scanner-route.test.ts",
+      "bytes": 2816,
+      "sha256": "704cae87fcb9eb4b96795f12feaf36dc0deeee934204bdb65a57e7932e56cc15"
+    },
+    {
+      "path": "tests/turnstile-security.test.ts",
+      "bytes": 2873,
+      "sha256": "3e3a586d5e056aabf21e00e5bbdcd30bc418aaa9cddd2aa1010da873991b14e4"
+    },
+    {
+      "path": "tests/workspace-ui-reliability.test.ts",
+      "bytes": 3971,
+      "sha256": "95fd396af8b25d6c0a5de97c02663824d381c05fc6aeccfd033e3f600117fc7a"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 672,
+      "sha256": "8f085c1d4841928370f6922fc9b8cabe3dfe84d266fc734a08d3e0dc3f92490d"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 225,
+      "sha256": "4612feec87e5c6eb1f50c50cb1cfeb4ec59995068bc7df8e2b0272bfaef7ebf6"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 999,
+      "sha256": "45321a3fb4b1cf5b9501d5f29f39caaebfdde07d13b7835f7f783e35ae6668b9"
+    }
+  ]
+}

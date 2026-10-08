@@ -1,0 +1,194 @@
+{
+  "createdOn": "2026-10-07",
+  "hostNodeVersion": "v25.2.1",
+  "productionRuntime": "nodejs24.x",
+  "referenceDeployment": "dpl_4gMdYkdtGGTrpVaWChxcRZwFuaHo",
+  "files": {
+    "publishedFilesUnchanged": 797,
+    "packagedManifestFiles": 808,
+    "originalWebsiteFilesUnchanged": true,
+    "schemaMigrationFiles": 34
+  },
+  "checks": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "scope": "Fresh isolated extraction; installed 490 locked packages"
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "target": "Vercel"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 1,
+      "tests": 203,
+      "failed": 1,
+      "passed": 202,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 162,
+      "suites": 0,
+      "failure": {
+        "test": "coupon admin UI exposes explicit lifecycle controls without exposing backend secrets",
+        "file": "tests/registration-notifications.test.ts",
+        "line": 905,
+        "explanation": "Source-text assertion still expects confidential-field filtering inline in organiser route; filtering is now in audit-presentation.ts and its direct tests pass. Original code and tests preserved."
+      }
+    },
+    {
+      "command": "node HANDOFF-VERIFY.mjs",
+      "exitCode": 0,
+      "files": 808
+    },
+    {
+      "command": "Source credential check",
+      "knownPrivateValuesCompared": 7,
+      "findings": 0,
+      "scope": "Known local private credential values plus selected secret/JWT heuristics; not an exhaustive pentest"
+    },
+    {
+      "command": "node scripts/check-client-secrets.mjs",
+      "exitCode": 0,
+      "publicBuildFilesInspected": 91,
+      "findings": 0,
+      "note": "Built with no private environment files or server secrets present"
+    },
+    {
+      "command": "npm run dev -- --host 127.0.0.1 --port 8087",
+      "outcome": "HTTP page checks passed",
+      "suppliedConfiguration": "Two existing public Supabase settings supplied privately to process environment; no passwords, service-role keys or payment configuration; no configuration files included",
+      "routes": [
+        {
+          "path": "/",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 190986
+        },
+        {
+          "path": "/events",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 186396
+        },
+        {
+          "path": "/register",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 35967
+        },
+        {
+          "path": "/profile",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 36763
+        },
+        {
+          "path": "/pronites",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 102925
+        },
+        {
+          "path": "/accommodation",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 72561
+        },
+        {
+          "path": "/schedule",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 41313
+        },
+        {
+          "path": "/partner-with-us",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 103038
+        },
+        {
+          "path": "/cerebrexia-ops",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 35988
+        },
+        {
+          "path": "/team/scanner",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 6781
+        },
+        {
+          "path": "/staff/scanner",
+          "status": 308,
+          "redirect": "/team/scanner",
+          "contentType": null,
+          "bytes": 0
+        },
+        {
+          "path": "/privacy-policy",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 39906
+        },
+        {
+          "path": "/refund-policy",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 38311
+        },
+        {
+          "path": "/terms",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 41482
+        },
+        {
+          "path": "/code-of-conduct",
+          "status": 200,
+          "redirect": null,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 39194
+        }
+      ]
+    },
+    {
+      "command": "vite preview --host 127.0.0.1 --port 8087",
+      "outcome": "Not supported by this existing build layout",
+      "explanation": "Default TanStack preview expects dist/server/server.js; existing pinned Nitro preset emits Vercel output. Use dev for local previews; standalone production Node hosting requires separate compatibility work."
+    }
+  ],
+  "notVerified": [
+    "Authenticated organiser operations",
+    "Real Google OAuth sign-in",
+    "Real or sandbox payment completion",
+    "Provider webhook delivery",
+    "Real-phone QR admission",
+    "Customer database backup/restore or replication",
+    "New Lovable project import"
+  ],
+  "productionWrites": false,
+  "productionDeploymentChanged": false,
+  "privateCredentialsIncluded": false,
+  "productionCustomerRecordsIncluded": false
+}

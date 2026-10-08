@@ -1,0 +1,1800 @@
+/* Homepage art direction. Deliberately scoped: registration,
+   payment, account and scanner styles keep their existing contracts. */
+main.royal-home.home-premium {
+  --home-ink: #0b0b10;
+  --home-paper: #f5f0e9;
+  --home-muted: #b6afb2;
+  --home-gold: #f3d29a;
+  --home-crimson: #e84432;
+  --home-red-light: #f07762;
+  --home-line: rgb(239 226 219 / 13%);
+  background: var(--home-ink);
+  color: var(--home-paper);
+}
+
+main.royal-home.home-premium #hero {
+  min-height: 0;
+  padding: 126px 0 0;
+  gap: 0;
+  background: #0b0b10;
+  isolation: isolate;
+}
+
+main.royal-home.home-premium #hero .royal-hero-masthead {
+  width: 100%;
+  gap: 10px;
+  margin: 0;
+  animation: none;
+  align-items: center;
+  max-width: none;
+}
+
+main.royal-home.home-premium #hero .guardian-institution {
+  color: #d3c3b6;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+}
+
+main.royal-home.home-premium #hero .guardian-dateline {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--home-red-light);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+main.royal-home.home-premium #hero .hero-guardian-heading {
+  position: relative;
+  isolation: isolate;
+  margin: 22px auto 0;
+  padding: 0;
+  width: auto;
+  font-size: clamp(58px, 8.1vw, 126px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.045em;
+  color: #edf3f8;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0.35px #9aafc1;
+  text-shadow:
+    0 -1px 0 #ffffff,
+    1px 1px 0 #536273,
+    2px 2px 0 #29313b,
+    3px 3px 0 #13151b,
+    4px 8px 12px rgb(0 0 0 / 75%);
+  filter: none;
+  animation: none;
+  opacity: 1;
+  transform: none;
+  white-space: nowrap;
+}
+
+/* The solid face stays readable while a single colour layer crossfades. */
+main.royal-home.home-premium #hero .hero-guardian-heading::before,
+main.royal-home.home-premium #hero .hero-guardian-heading::after {
+  content: attr(data-wordmark);
+  position: absolute;
+  inset: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  pointer-events: none;
+  animation: none;
+}
+
+main.royal-home.home-premium #hero .hero-guardian-heading::before {
+  z-index: -1;
+  color: #050406;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 4px 8px rgb(0 0 0 / 55%);
+  transform: translate(0.035em, 0.12em) skewX(-14deg) scaleY(0.8);
+  transform-origin: 50% 100%;
+  opacity: 0.4;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  main.royal-home.home-premium #hero .hero-guardian-heading::after {
+    background: linear-gradient(
+      110deg,
+      #ff5747 0%,
+      #ef3846 36%,
+      #f8fbff 58%,
+      #a9c5dd 74%,
+      #ff655b 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    opacity: 0;
+    animation: home-wordmark-chromatic 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+main.royal-home.home-premium #hero[data-motion="paused"] .hero-guardian-heading::after {
+  animation-play-state: paused;
+}
+
+@keyframes home-wordmark-chromatic {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.royal-home.home-premium #hero .hero-guardian-heading::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  main.royal-home.home-premium #hero .hero-guardian-heading {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  main.royal-home.home-premium #hero .hero-guardian-heading::before,
+  main.royal-home.home-premium #hero .hero-guardian-heading::after {
+    display: none;
+  }
+}
+
+main.royal-home.home-premium #hero .royal-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 540px) minmax(220px, 1fr);
+  grid-template-areas: "copy portrait decision";
+  align-items: center;
+  gap: clamp(24px, 3vw, 46px);
+  max-width: 1400px;
+  padding: 18px 40px 24px;
+  margin: 0 auto;
+}
+
+main.royal-home.home-premium #hero .royal-hero-portrait {
+  min-width: 0;
+  justify-self: center;
+  width: 100%;
+  margin: 0;
+}
+
+main.royal-home.home-premium #hero .hero-emblem-stage {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  transform: none;
+}
+
+main.royal-home.home-premium #hero .hero-guardian-art,
+main.royal-home.home-premium #hero .royal-avatar-float {
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  transform: none;
+  animation: none;
+}
+
+main.royal-home.home-premium #hero .royal-avatar-float {
+  mask-image: linear-gradient(#000 0 96%, transparent 100%);
+}
+
+main.royal-home.home-premium #hero .hero-emblem-poster {
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  filter: none;
+  transform: none;
+}
+
+main.royal-home.home-premium #hero .hero-avatar-open,
+main.royal-home.home-premium #hero[data-awakened="true"] .hero-avatar-open {
+  opacity: 1;
+  animation: none !important;
+  z-index: 2;
+}
+
+/* Same artwork, clipped to the eyes: no full-face morph or blinking crown. */
+main.royal-home.home-premium #hero .hero-avatar-closed {
+  z-index: 3;
+  opacity: 1;
+  clip-path: polygon(33% 51%, 67% 51%, 67% 61%, 33% 61%);
+}
+
+main.royal-home.home-premium #hero[data-awakened="true"] .hero-avatar-closed {
+  animation: home-eye-reveal 1s ease-out both !important;
+}
+
+main.royal-home.home-premium #hero .guardian-awakening-halo {
+  inset: 11% -9% 3%;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(156 22 38 / 24%), transparent 67%);
+  opacity: 1;
+  box-shadow: none;
+  animation: none !important;
+}
+
+main.royal-home.home-premium #hero .guardian-awakening-halo::after {
+  display: none;
+}
+
+main.royal-home.home-premium #hero .guardian-crown-light {
+  display: none;
+}
+
+main.royal-home.home-premium #hero .guardian-art-light {
+  opacity: 0;
+  filter: brightness(1.45);
+  mix-blend-mode: screen;
+}
+
+main.royal-home.home-premium #hero[data-awakened="true"] .guardian-art-light-necklace {
+  animation: home-necklace-light 9s 1s ease-in-out infinite !important;
+}
+
+main.royal-home.home-premium #hero[data-awakened="true"] .guardian-art-light-crown {
+  animation: home-crown-light 9s 1s ease-in-out infinite !important;
+}
+
+main.royal-home.home-premium .guardian-jewels {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+main.royal-home.home-premium .guardian-jewels span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background: #ffe1b3;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: home-jewel-light 9s var(--jewel-delay) ease-in-out infinite;
+}
+
+main.royal-home.home-premium #hero .guardian-environment {
+  height: 100%;
+}
+
+main.royal-home.home-premium #hero .guardian-environment-image {
+  opacity: 0.9;
+  object-position: center 42%;
+  filter: none;
+  animation: none !important;
+}
+
+main.royal-home.home-premium #hero .guardian-ambient-clouds {
+  display: none;
+}
+
+main.royal-home.home-premium #hero .guardian-environment-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(11 11 16 / 38%),
+    rgb(11 11 16 / 18%) 40%,
+    rgb(11 11 16 / 28%) 64%,
+    #0b0b10 98%
+  );
+}
+
+main.royal-home.home-premium #hero .guardian-blue-light {
+  display: none;
+}
+
+main.royal-home.home-premium #hero .guardian-red-light {
+  background: radial-gradient(ellipse at center, rgb(171 24 42 / 15%), transparent 67%);
+  opacity: 0.7;
+  animation: none;
+}
+
+main.royal-home.home-premium #hero .guardian-mist {
+  display: none;
+}
+
+main.royal-home.home-premium #hero .guardian-bat-figure {
+  opacity: 0.55;
+  filter: none;
+}
+
+main.royal-home.home-premium #hero .royal-hero-copy,
+main.royal-home.home-premium #hero .royal-hero-decision {
+  align-self: center;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+
+main.royal-home.home-premium .hero-edition-label {
+  margin-bottom: 18px;
+  color: #d7b990;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+main.royal-home.home-premium .hero-story-heading {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.3vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .hero-activity-line {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+
+main.royal-home.home-premium .hero-activity-prefix {
+  color: var(--home-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+main.royal-home.home-premium .hero-activity-words {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.7vw, 40px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  color: var(--home-gold);
+}
+
+main.royal-home.home-premium .hero-activity-word {
+  /* Overlapping grid items reserve the longest label's space, including
+     when text is enlarged. Changing words never move the next paragraph. */
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: linear-gradient(105deg, #fff0d9 6%, #f0d2af 48%, var(--home-crimson) 94%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: home-activity-cycle 36s calc(var(--activity-index) * 3s) linear infinite both;
+}
+
+main.royal-home.home-premium #hero[data-motion="paused"] .hero-activity-word,
+main.royal-home.home-premium #hero:focus-within .hero-activity-word {
+  animation-play-state: paused;
+}
+
+@keyframes home-activity-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+  1%,
+  7.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  8.333333%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.2em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.royal-home.home-premium .hero-activity-word {
+    animation: none;
+    transform: none;
+  }
+  main.royal-home.home-premium .hero-activity-word:first-child {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  main.royal-home.home-premium #hero .hero-guardian-heading,
+  main.royal-home.home-premium .hero-activity-word {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+main.royal-home.home-premium #hero .royal-hero-description {
+  max-width: 32ch;
+  margin: 20px 0 0;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+main.royal-home.home-premium #hero .royal-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+main.royal-home.home-premium #hero .royal-hero-action {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--home-line);
+  box-shadow: none;
+  background: rgb(15 14 19 / 75%);
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease;
+}
+
+main.royal-home.home-premium #hero .royal-hero-action strong {
+  color: var(--home-paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+main.royal-home.home-premium #hero .royal-hero-action-primary {
+  border-color: #b32235;
+  background: #a9192c;
+}
+
+main.royal-home.home-premium #hero .royal-hero-action:hover {
+  transform: translateY(-2px);
+  background: #29121b;
+}
+
+main.royal-home.home-premium #hero .royal-hero-action-primary:hover {
+  background: #c72239;
+}
+
+main.royal-home.home-premium #hero .royal-hero-action svg {
+  width: 18px;
+  height: 18px;
+  color: var(--home-paper);
+}
+
+main.royal-home.home-premium .hero-edition-date {
+  font-family: var(--font-display);
+  font-size: 60px;
+  line-height: 1;
+  color: #ebd4b6;
+}
+
+main.royal-home.home-premium .hero-edition-date span {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--home-paper);
+}
+
+main.royal-home.home-premium #hero .royal-hero-countdown {
+  margin-top: 26px;
+}
+
+main.royal-home.home-premium .festival-countdown {
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--home-line);
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+main.royal-home.home-premium .festival-countdown-heading {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  color: var(--home-muted);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .festival-countdown-heading span:last-child {
+  color: #e3ceaf;
+  text-align: left;
+}
+
+main.royal-home.home-premium .festival-countdown-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 18px;
+}
+
+main.royal-home.home-premium .festival-countdown-cell {
+  align-items: center;
+  border: 0;
+  gap: 8px;
+}
+
+main.royal-home.home-premium .festival-countdown-cell[data-unit="days"] {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--home-line);
+}
+
+main.royal-home.home-premium .festival-countdown-cell[data-unit="minutes"],
+main.royal-home.home-premium .festival-countdown-cell[data-unit="seconds"] {
+  border-left: 1px solid var(--home-line);
+}
+
+main.royal-home.home-premium .festival-countdown-value {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  overflow: hidden;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--home-paper);
+  font-family: var(--font-display);
+  font-size: 62px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+main.royal-home.home-premium .festival-countdown-cell[data-unit="days"] .festival-countdown-value {
+  width: 3ch;
+  min-width: 0;
+  flex-shrink: 0;
+  min-height: 110px;
+  font-size: 116px;
+  color: var(--home-paper);
+  text-shadow: 0 2px 0 rgb(92 14 14 / 60%);
+}
+
+main.royal-home.home-premium .festival-countdown-cell[data-unit="days"] .festival-countdown-unit {
+  color: var(--home-red-light);
+}
+
+main.royal-home.home-premium .festival-countdown-digits {
+  display: block;
+  animation: home-countdown-settle 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+main.royal-home.home-premium #hero[data-motion="paused"] .festival-countdown-digits {
+  animation: none;
+}
+
+@keyframes home-countdown-settle {
+  from {
+    transform: translateY(-4%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+main.royal-home.home-premium .festival-countdown-unit {
+  color: var(--home-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+main.royal-home.home-premium .hero-motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 18px;
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+main.royal-home.home-premium .hero-motion-control svg,
+main.royal-home.home-premium .hero-practical-links svg {
+  width: 14px;
+  height: 14px;
+}
+
+main.royal-home.home-premium .hero-practical-links {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: calc(100% - 80px);
+  max-width: 1320px;
+  margin: 6px auto 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--home-line);
+  font-size: 13px;
+}
+
+main.royal-home.home-premium .hero-practical-links > span {
+  color: var(--home-muted);
+}
+
+main.royal-home.home-premium .hero-practical-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--home-paper);
+}
+
+main.royal-home.home-premium #hero[data-motion="paused"] *,
+main.royal-home.home-premium #hero[data-guardian-motion="paused"] .guardian-ambient-clouds,
+main.royal-home.home-premium #hero[data-guardian-motion="paused"] .guardian-art-light,
+main.royal-home.home-premium #hero[data-guardian-motion="paused"] .guardian-jewels span {
+  animation-play-state: paused !important;
+}
+
+/* A calm visual hierarchy: fewer frames, no repeated giant watermarks. */
+main.royal-home.home-premium .home-chapter,
+main.royal-home.home-premium .festival-pulse,
+main.royal-home.home-premium #rewind {
+  border-color: var(--home-line);
+  background: var(--home-ink);
+}
+
+main.royal-home.home-premium .home-chapter::before {
+  background:
+    linear-gradient(90deg, rgb(11 11 16 / 94%), rgb(11 11 16 / 83%) 65%, rgb(11 11 16 / 88%)),
+    url("../../assets/festival-imagery/royal-veil-960.webp") center / cover no-repeat;
+  opacity: 1;
+}
+
+main.royal-home.home-premium .home-section {
+  padding-block: clamp(52px, 5.5vw, 84px) !important;
+}
+
+main.royal-home.home-premium .home-chapter-watermark,
+main.royal-home.home-premium .home-section-count,
+main.royal-home.home-premium .home-section-orbit,
+main.royal-home.home-premium .home-section-glow {
+  display: none;
+}
+
+main.royal-home.home-premium .home-section-header {
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 0;
+}
+
+main.royal-home.home-premium .home-section-kicker,
+main.royal-home.home-premium .rewind-kicker {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  color: #e3b69c;
+}
+
+main.royal-home.home-premium .home-section-title {
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.1vw, 60px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--home-paper);
+}
+
+main.royal-home.home-premium .home-section-note {
+  max-width: 390px;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.7;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+main.royal-home.home-premium .home-chapter-guide {
+  padding: 0 40px;
+  background: var(--home-ink);
+  border-block: 1px solid var(--home-line);
+}
+
+main.royal-home.home-premium .home-chapter-guide-inner {
+  padding-block: 12px;
+  max-width: 1280px;
+}
+
+main.royal-home.home-premium .home-chapter-guide a {
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 16px;
+  background: none;
+}
+
+main.royal-home.home-premium .home-chapter-guide strong {
+  color: var(--home-paper);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+main.royal-home.home-premium .home-chapter-guide span,
+main.royal-home.home-premium .home-chapter-guide-label {
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+main.royal-home.home-premium .home-world-editorial {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px !important;
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+}
+
+main.royal-home.home-premium .home-world-card {
+  min-height: 290px;
+  height: 290px;
+  border: 1px solid var(--home-line);
+  border-radius: 10px;
+  grid-column: auto;
+  grid-row: auto;
+  grid-column-end: auto;
+}
+
+main.royal-home.home-premium .home-world-card > div:last-of-type {
+  min-height: 0;
+  padding: 22px;
+}
+
+main.royal-home.home-premium .home-world-vignette {
+  background: linear-gradient(
+    180deg,
+    rgb(4 3 7 / 12%),
+    transparent 30%,
+    rgb(5 4 8 / 88%) 78%,
+    #050408 100%
+  );
+}
+
+main.royal-home.home-premium .home-world-media img {
+  filter: none;
+  object-position: center 38%;
+}
+
+main.royal-home.home-premium .home-world-card[data-world="cultural"] img {
+  object-position: center 28%;
+}
+
+main.royal-home.home-premium .home-world-copy h3 {
+  font-size: 36px;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .home-world-copy p:last-child {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d1c8c9;
+}
+
+main.royal-home.home-premium .home-world-eyebrow,
+main.royal-home.home-premium .home-world-card-rail {
+  display: none;
+}
+
+main.royal-home.home-premium .home-card-index,
+main.royal-home.home-premium .home-world-archive-label {
+  font-size: 12px;
+}
+
+main.royal-home.home-premium .home-card-arrow {
+  width: 32px;
+  height: 32px;
+  border-color: rgb(255 240 235 / 30%);
+  background: rgb(9 8 13 / 35%);
+}
+
+main.royal-home.home-premium .home-events-stage {
+  gap: 20px;
+  margin-top: 30px !important;
+  align-items: stretch;
+}
+
+main.royal-home.home-premium .home-event-spotlight,
+main.royal-home.home-premium .home-event-ledger {
+  border-radius: 10px;
+  border-color: var(--home-line);
+}
+
+main.royal-home.home-premium .home-event-spotlight > div:last-child {
+  min-height: 520px;
+  padding: 28px;
+}
+
+main.royal-home.home-premium .home-event-spotlight h3 {
+  font-size: 52px;
+  line-height: 1;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .home-event-ledger-row {
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 14px;
+  min-height: 98px;
+  background: #101015;
+}
+
+main.royal-home.home-premium .home-event-ledger-row h3 {
+  font-size: 23px;
+  line-height: 1.1;
+  white-space: normal;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .home-event-ledger-row p {
+  font-size: 12px;
+}
+
+main.royal-home.home-premium .home-event-ledger-row > div:last-child {
+  gap: 8px;
+  grid-column: auto;
+  grid-row: auto;
+  align-self: center;
+}
+
+main.royal-home.home-premium .home-event-ledger-row > div:first-child {
+  grid-row: auto;
+}
+
+main.royal-home.home-premium .home-event-ledger-media {
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+main.royal-home.home-premium .home-outline-cta,
+main.royal-home.home-premium .home-primary-cta {
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 7px;
+}
+
+main.royal-home.home-premium .festival-pulse {
+  padding-block: 58px;
+}
+
+main.royal-home.home-premium .festival-pulse-intro h2 {
+  max-width: 16ch;
+  font-size: clamp(36px, 3.5vw, 50px);
+  line-height: 1.05;
+}
+
+main.royal-home.home-premium .festival-pulse-gallery figure {
+  border-radius: 10px;
+}
+
+main.royal-home.home-premium .home-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 26px;
+  gap: 0;
+}
+
+main.royal-home.home-premium .home-stat-card {
+  min-height: 175px;
+  padding: 22px;
+  border: 0;
+  border-left: 1px solid var(--home-line);
+  border-radius: 0;
+  background: none;
+}
+
+main.royal-home.home-premium .home-stat-card:first-child {
+  border-left: 0;
+}
+
+main.royal-home.home-premium .home-stat-label {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .home-stat-card dd:nth-of-type(1) {
+  margin-top: 12px;
+  font-size: 48px;
+  color: #efd1b2;
+}
+
+main.royal-home.home-premium .home-stat-card dd:nth-of-type(2) {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+main.royal-home.home-premium .home-data-integrity {
+  margin-top: 25px;
+  padding-block: 16px;
+}
+
+main.royal-home.home-premium .home-data-integrity p:first-child {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+main.royal-home.home-premium .rewind-opening-inner {
+  min-height: 500px !important;
+  padding-block: 72px 48px !important;
+}
+
+main.royal-home.home-premium .rewind-title {
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 1;
+}
+
+main.royal-home.home-premium .rewind-title span {
+  font-size: 0.7em;
+  line-height: 1.25;
+}
+
+main.royal-home.home-premium .rewind-facts {
+  margin-top: 32px;
+}
+
+main.royal-home.home-premium .rewind-story-summary {
+  min-height: 110px;
+  padding-block: 22px;
+}
+
+main.royal-home.home-premium .home-about-editorial {
+  gap: 24px;
+  margin-top: 30px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+}
+
+main.royal-home.home-premium .home-about-campus {
+  min-height: 320px;
+  border-radius: 10px;
+  grid-column: 1;
+}
+
+main.royal-home.home-premium .home-about-copy,
+main.royal-home.home-premium .home-institute-panel > div {
+  padding: 24px;
+  border-radius: 10px;
+}
+
+main.royal-home.home-premium .home-about-copy {
+  grid-column: 2;
+}
+
+main.royal-home.home-premium .home-institute-panel {
+  grid-column: 1 / -1;
+  border-color: var(--home-line);
+  border-radius: 8px;
+}
+
+main.royal-home.home-premium .home-institute-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  padding: 18px 24px;
+  color: var(--home-paper);
+  font-size: 15px;
+  list-style: none;
+  cursor: pointer;
+}
+
+main.royal-home.home-premium .home-institute-summary::-webkit-details-marker {
+  display: none;
+}
+
+main.royal-home.home-premium .home-institute-summary > span:last-child {
+  font-size: 24px;
+  transition: transform 180ms ease;
+}
+
+main.royal-home.home-premium .home-institute-panel[open] .home-institute-summary > span:last-child {
+  transform: rotate(45deg);
+}
+
+main.royal-home.home-premium .home-about-copy p {
+  line-height: 1.75;
+}
+
+main.royal-home.home-premium .home-about-copy p:first-child,
+main.royal-home.home-premium .home-institute-panel p:first-child,
+main.royal-home.home-premium .home-institute-fact dt {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+main.royal-home.home-premium .home-institute-panel dl {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+main.royal-home.home-premium .home-institute-fact {
+  padding: 14px;
+}
+
+main.royal-home.home-premium .home-director-layout {
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: 44px;
+}
+
+main.royal-home.home-premium .home-director-photo {
+  aspect-ratio: 472 / 660;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+main.royal-home.home-premium .home-director-portrait-label {
+  position: static;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+main.royal-home.home-premium .home-director-portrait-label p:first-child {
+  font-size: 23px;
+}
+
+main.royal-home.home-premium .home-director-portrait-label p:last-child {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+main.royal-home.home-premium .home-director-message {
+  padding: 26px 0;
+  background: none;
+}
+
+main.royal-home.home-premium .home-director-message h2 {
+  margin-top: 24px;
+  font-size: clamp(32px, 3.3vw, 48px);
+  letter-spacing: 0;
+}
+
+main.royal-home.home-premium .home-director-message > p {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+main.royal-home.home-premium .home-director-message span,
+main.royal-home.home-premium .home-director-message > div:last-child p:last-child {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+main.royal-home.home-premium .home-faq-sculpture,
+main.royal-home.home-premium .home-story-avatar-ring {
+  display: none;
+}
+
+main.royal-home.home-premium .home-faq-intro {
+  margin-bottom: 28px;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+main.royal-home.home-premium .home-faq-intro::before {
+  display: none;
+}
+
+main.royal-home.home-premium .home-faq-item {
+  border-radius: 8px;
+  background: #101015;
+}
+
+main.royal-home.home-premium .home-faq-item summary {
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  gap: 12px;
+  min-height: 72px;
+  padding: 16px 18px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+main.royal-home.home-premium .home-faq-item summary span,
+main.royal-home.home-premium .home-story-avatar-caption {
+  font-size: 12px;
+}
+
+main.royal-home.home-premium .home-story-panel {
+  margin-top: 42px;
+  padding: 32px;
+  border-radius: 10px;
+}
+
+main.royal-home.home-premium .home-story-copy h3 {
+  font-size: 44px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+main.royal-home.home-premium .home-story-copy > p:first-child {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+main.royal-home.home-premium .home-story-avatar-stage {
+  width: 220px;
+  min-height: 220px;
+}
+
+main.royal-home.home-premium .home-story-panel a {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+main.royal-home.home-premium .home-contact-grid {
+  margin-top: 30px;
+}
+
+main.royal-home.home-premium .home-contact-panel {
+  padding: 26px;
+  border-radius: 10px;
+}
+
+main.royal-home.home-premium .home-contact-panel > div:last-child > div > :is(a, span) {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 8px 10px;
+}
+
+main.royal-home.home-premium .home-map-panel {
+  min-height: 380px;
+  padding: 24px;
+  border-radius: 10px;
+}
+
+main.royal-home.home-premium .home-map-panel iframe {
+  min-height: 240px;
+}
+
+main.royal-home.home-premium .home-map-panel :is(p, a) {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+main.royal-home.home-premium .home-map-panel .font-display {
+  font-size: 32px;
+}
+
+main.royal-home.home-premium .home-contact-list li {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--home-line);
+  border-radius: 0;
+  background: none;
+}
+
+main.royal-home.home-premium .home-contact-panel p,
+main.royal-home.home-premium .home-contact-panel a,
+main.royal-home.home-premium .home-contact-panel > div:last-child span {
+  font-size: max(12px, 0.8rem);
+}
+
+main.royal-home.home-premium a:focus-visible,
+main.royal-home.home-premium button:focus-visible,
+main.royal-home.home-premium summary:focus-visible {
+  outline: 2px solid #f0cfad;
+  outline-offset: 5px;
+}
+
+/* Navigation polish only on the homepage; existing focus/scroll/menu logic stays. */
+body:has(main.royal-home.home-premium) .site-navbar-dock {
+  min-height: 70px;
+  border-color: rgb(255 239 230 / 16%) !important;
+  border-radius: 18px !important;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 2.94%), rgb(255 255 255 / 0.49%) 40%),
+    rgb(12 11 17 / 33.32%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 13%),
+    0 8px 28px rgb(0 0 0 / 16%) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+}
+
+body:has(main.royal-home.home-premium) .site-header[data-glass-compact="true"] .site-navbar-dock {
+  min-height: 62px;
+  background: rgb(14 13 19 / 41.65%) !important;
+}
+
+body:has(main.royal-home.home-premium) .liquid-nav-reflection {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body:has(main.royal-home.home-premium) .site-navbar-dock,
+  body:has(main.royal-home.home-premium) .site-header[data-glass-compact="true"] .site-navbar-dock {
+    background: #101013 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body:has(main.royal-home.home-premium) .site-navbar-dock,
+  body:has(main.royal-home.home-premium) .site-header[data-glass-compact="true"] .site-navbar-dock {
+    background: #151419f5 !important;
+  }
+}
+
+body:has(main.royal-home.home-premium) .site-desktop-nav-link {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #e4deda;
+}
+
+body:has(main.royal-home.home-premium) .site-navbar-utility {
+  font-size: 13px;
+}
+
+body:has(main.royal-home.home-premium) .site-navbar-register {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 8px;
+}
+
+body:has(main.royal-home.home-premium) .site-menu-trigger {
+  border-radius: 10px;
+}
+
+body:has(main.royal-home.home-premium) .site-menu-trigger-label {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+body:has(main.royal-home.home-premium) .site-mobile-nav-link {
+  color: #f5f0e9;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body:has(main.royal-home.home-premium) .home-sticky-register {
+  background: rgb(11 11 16 / 95%);
+  backdrop-filter: none;
+}
+
+body:has(main.royal-home.home-premium) .home-sticky-register a {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 6px;
+}
+
+body:has(main.royal-home.home-premium) .home-sticky-register p:last-child {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+@keyframes home-eye-reveal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes home-necklace-light {
+  0%,
+  12%,
+  44%,
+  100% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes home-crown-light {
+  0%,
+  24%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  43% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes home-jewel-light {
+  0%,
+  6%,
+  30%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  18% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes home-cloud-drift {
+  from {
+    transform: translate3d(-1%, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1%, 2%, 0) scale(1.05);
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 900px) {
+  main.royal-home.home-premium #hero {
+    padding-top: 106px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-grid {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 440px) minmax(220px, 1fr);
+  }
+  main.royal-home.home-premium #hero .hero-guardian-heading {
+    font-size: clamp(72px, 7.3vw, 110px);
+  }
+  main.royal-home.home-premium #hero .royal-hero-masthead {
+    gap: 6px;
+  }
+  main.royal-home.home-premium #hero .hero-guardian-heading {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 1099px) {
+  main.royal-home.home-premium #hero {
+    padding-top: 116px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "portrait portrait" "copy decision";
+    max-width: 780px;
+    gap: 20px 50px;
+    padding-inline: 30px;
+  }
+  main.royal-home.home-premium #hero .hero-emblem-stage {
+    max-width: 410px;
+  }
+  main.royal-home.home-premium #hero .hero-guardian-heading {
+    font-size: clamp(54px, 9vw, 88px);
+  }
+  main.royal-home.home-premium .hero-practical-links {
+    gap: 24px;
+    width: calc(100% - 60px);
+  }
+  main.royal-home.home-premium .hero-practical-links > span {
+    display: none;
+  }
+  main.royal-home.home-premium .home-world-card {
+    height: 270px;
+    min-height: 270px;
+  }
+  main.royal-home.home-premium .home-world-copy h3 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  main.royal-home.home-premium #hero .guardian-environment-image {
+    height: 760px;
+    object-position: 62% top;
+    opacity: 0.55;
+  }
+  main.royal-home.home-premium #hero .guardian-environment-shade {
+    background: linear-gradient(
+      180deg,
+      rgb(11 11 16 / 20%),
+      rgb(11 11 16 / 8%) 450px,
+      #0b0b10 860px
+    );
+  }
+  main.royal-home.home-premium #hero {
+    padding-top: 102px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-masthead {
+    gap: 5px;
+    padding-inline: 14px;
+  }
+  main.royal-home.home-premium #hero .guardian-institution {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+  main.royal-home.home-premium #hero .hero-guardian-heading {
+    margin-top: 16px;
+    font-size: clamp(35px, 13.3vw, 85px);
+    letter-spacing: 0.015em;
+    line-height: 1.05;
+  }
+  main.royal-home.home-premium #hero .royal-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "portrait" "copy" "decision";
+    gap: 16px;
+    padding: 10px 20px 20px;
+  }
+  main.royal-home.home-premium #hero .hero-emblem-stage {
+    width: min(100%, 300px);
+  }
+  main.royal-home.home-premium #hero .royal-hero-copy {
+    width: 100%;
+    text-align: center;
+    padding-block: 0;
+  }
+  main.royal-home.home-premium .hero-story-heading {
+    max-width: 19ch;
+    margin: auto;
+    font-size: 29px;
+  }
+  main.royal-home.home-premium .hero-activity-line {
+    margin-top: 14px;
+  }
+  main.royal-home.home-premium .hero-activity-words {
+    font-size: 36px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-description {
+    max-width: 38ch;
+    margin: 12px auto 0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  main.royal-home.home-premium #hero .royal-hero-actions {
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-action {
+    padding: 12px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-action strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  main.royal-home.home-premium #hero .royal-hero-action svg {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+  }
+  main.royal-home.home-premium #hero .royal-hero-decision {
+    width: 100%;
+    padding-top: 12px;
+  }
+  main.royal-home.home-premium .hero-edition-label,
+  main.royal-home.home-premium .hero-edition-date {
+    display: none;
+  }
+  main.royal-home.home-premium #hero .royal-hero-countdown {
+    margin-top: 0;
+  }
+  main.royal-home.home-premium .festival-countdown-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  main.royal-home.home-premium .festival-countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 16px;
+    gap: 0;
+  }
+  main.royal-home.home-premium .festival-countdown-cell {
+    align-items: center;
+    justify-content: flex-end;
+    border-left: 1px solid var(--home-line);
+  }
+  main.royal-home.home-premium .festival-countdown-cell[data-unit="days"] {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  main.royal-home.home-premium .festival-countdown-value {
+    min-height: 86px;
+    font-size: clamp(36px, 8.7vw, 62px);
+  }
+  main.royal-home.home-premium
+    .festival-countdown-cell[data-unit="days"]
+    .festival-countdown-value {
+    width: 100%;
+    min-width: 0;
+    min-height: 86px;
+    font-size: clamp(44px, 11vw, 82px);
+  }
+  main.royal-home.home-premium .festival-countdown-unit {
+    letter-spacing: 0.015em;
+  }
+  main.royal-home.home-premium .hero-motion-control {
+    display: flex;
+    margin: 10px auto 0;
+  }
+  main.royal-home.home-premium .hero-practical-links {
+    width: calc(100% - 40px);
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0 10px;
+    font-size: 12px;
+  }
+  main.royal-home.home-premium .hero-practical-links a {
+    gap: 3px;
+  }
+  main.royal-home.home-premium .hero-practical-links svg {
+    display: none;
+  }
+  main.royal-home.home-premium .home-chapter-guide {
+    padding-inline: 10px;
+  }
+  main.royal-home.home-premium .home-chapter-guide-inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding-block: 6px;
+  }
+  main.royal-home.home-premium .home-chapter-guide-label,
+  main.royal-home.home-premium .home-chapter-guide a > span {
+    display: none;
+  }
+  main.royal-home.home-premium .home-chapter-guide a {
+    justify-content: center;
+    padding: 8px 4px;
+  }
+  main.royal-home.home-premium .home-chapter-guide strong {
+    font-size: 12px;
+  }
+  main.royal-home.home-premium .home-section-header {
+    display: block;
+  }
+  main.royal-home.home-premium .home-section-note {
+    max-width: none;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  main.royal-home.home-premium .home-section-title {
+    font-size: 40px;
+  }
+  main.royal-home.home-premium .home-world-editorial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px !important;
+  }
+  main.royal-home.home-premium .home-world-card {
+    height: 250px;
+    min-height: 250px;
+  }
+  main.royal-home.home-premium .home-world-card > div:last-of-type {
+    padding: 14px;
+  }
+  main.royal-home.home-premium .home-world-copy h3 {
+    font-size: 27px;
+  }
+  main.royal-home.home-premium .home-world-copy p:last-child {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  main.royal-home.home-premium .home-world-archive-label {
+    position: absolute;
+    top: 45px;
+    left: 14px;
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  main.royal-home.home-premium .home-section-outro {
+    margin-top: 24px;
+    gap: 12px;
+    padding-top: 20px;
+  }
+  main.royal-home.home-premium .home-events-stage {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px !important;
+  }
+  main.royal-home.home-premium .home-event-spotlight > div:last-child {
+    min-height: 360px;
+    padding: 22px;
+  }
+  main.royal-home.home-premium .home-event-spotlight h3 {
+    font-size: 42px;
+  }
+  main.royal-home.home-premium .home-event-ledger-row {
+    grid-template-columns: 62px minmax(0, 1fr) 38px;
+    gap: 10px;
+    min-height: 100px;
+    padding: 12px;
+  }
+  main.royal-home.home-premium .home-event-ledger-row h3 {
+    font-size: 22px;
+  }
+  main.royal-home.home-premium .home-event-ledger-row > div:last-child {
+    flex-direction: column;
+    align-items: end;
+    gap: 6px;
+  }
+  main.royal-home.home-premium .home-event-ledger-row > div:last-child > span:first-child {
+    font-size: 18px;
+  }
+  main.royal-home.home-premium .festival-pulse {
+    padding-block: 46px;
+  }
+  main.royal-home.home-premium .festival-pulse-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 22px;
+  }
+  main.royal-home.home-premium .festival-pulse-gallery figure {
+    grid-column: auto;
+    width: 100%;
+    min-height: 150px;
+    aspect-ratio: auto;
+    height: clamp(170px, 36vw, 240px);
+    margin-top: 0;
+  }
+  main.royal-home.home-premium .festival-pulse-gallery figcaption {
+    right: 10px;
+    bottom: 12px;
+    left: 10px;
+    padding: 0;
+  }
+  main.royal-home.home-premium .festival-pulse-gallery figcaption strong {
+    font-size: clamp(16px, 3.5vw, 22px);
+    line-height: 1.15;
+  }
+  main.royal-home.home-premium .festival-pulse-gallery figcaption span {
+    display: none;
+  }
+  main.royal-home.home-premium .home-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main.royal-home.home-premium .home-stat-card {
+    min-height: 160px;
+    padding: 20px 12px;
+    border-bottom: 1px solid var(--home-line);
+  }
+  main.royal-home.home-premium .home-stat-card:nth-child(odd) {
+    border-left: 0;
+  }
+  main.royal-home.home-premium .home-stat-card dd:nth-of-type(1) {
+    font-size: 42px;
+  }
+  main.royal-home.home-premium .rewind-opening-inner {
+    min-height: 440px !important;
+    padding-block: 64px 32px !important;
+  }
+  main.royal-home.home-premium .rewind-title {
+    font-size: clamp(35px, 10vw, 58px);
+  }
+  main.royal-home.home-premium .rewind-facts {
+    margin-top: 24px;
+  }
+  main.royal-home.home-premium .home-about-campus {
+    min-height: 260px;
+  }
+  main.royal-home.home-premium .home-about-editorial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main.royal-home.home-premium .home-about-campus,
+  main.royal-home.home-premium .home-about-copy {
+    grid-column: 1;
+  }
+  main.royal-home.home-premium .home-institute-panel dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main.royal-home.home-premium .home-director-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  main.royal-home.home-premium .home-director-portrait {
+    width: min(100%, 220px);
+    justify-self: center;
+  }
+  main.royal-home.home-premium .home-director-message > div:first-child {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  main.royal-home.home-premium .home-story-panel {
+    padding: 24px;
+  }
+  main.royal-home.home-premium .home-story-copy h3 {
+    font-size: 32px;
+    line-height: 1.12;
+  }
+  main.royal-home.home-premium .home-story-copy > div:last-child {
+    margin-top: 20px;
+  }
+  main.royal-home.home-premium .home-faq-item summary {
+    min-height: 68px;
+  }
+  main.royal-home.home-premium .home-contact-panel > div:last-child {
+    margin-top: 24px;
+  }
+  main.royal-home.home-premium .home-story-avatar-stage {
+    width: 180px;
+    min-height: 180px;
+    margin-inline: auto;
+  }
+  body:has(main.royal-home.home-premium) .site-navbar-dock {
+    min-height: 64px;
+    backdrop-filter: blur(12px) !important;
+    border-radius: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.royal-home.home-premium #hero * {
+    animation: none !important;
+    transition: none !important;
+  }
+  main.royal-home.home-premium #hero .hero-avatar-closed,
+  main.royal-home.home-premium #hero .guardian-jewels,
+  main.royal-home.home-premium #hero .guardian-art-light,
+  main.royal-home.home-premium .hero-motion-control {
+    display: none;
+  }
+  main.royal-home.home-premium .home-reveal-item,
+  main.royal-home.home-premium .reveal-on-scroll {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

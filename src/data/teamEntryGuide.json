@@ -1,0 +1,168 @@
+{
+  "title": "Team & Entry guide",
+  "subtitle": "One visitor QR. One checkpoint at a time. Separate entry records.",
+  "version": "11 September 2026",
+  "pages": [
+    {
+      "title": "Set up your team",
+      "intro": "Organiser: open Admin > Team & Entry > Team logins. Create a personal scanner login for each person helping at the gates. Never share the organiser password.",
+      "sections": [
+        {
+          "title": "1. Create a team login",
+          "headers": ["Field or action", "What to enter or do"],
+          "rows": [
+            [
+              "Team member name",
+              "The actual person's name, for example Rohan Kumar. This identifies who checked people in."
+            ],
+            [
+              "Username",
+              "A unique login, for example rohan-main-gate. Use 3-40 lowercase letters, digits, dots, underscores or hyphens; begin with a letter or digit."
+            ],
+            [
+              "Create Team Login",
+              "A strong password is generated and shown once. Save it securely and send the login privately to that person."
+            ]
+          ]
+        },
+        {
+          "title": "2. Assign a checkpoint",
+          "paragraphs": [
+            "Find the person and tap Manage > Add checkpoint access. A checkpoint is a specific festival day or event at a named entrance."
+          ],
+          "headers": ["Field", "Example / meaning"],
+          "rows": [
+            [
+              "How much access?",
+              "One day or event is best for a fixed gate team. Broader options are explained on page 2."
+            ],
+            [
+              "Day or event",
+              "Choose Day 1 - 18 December, or the event this person will manage. Search by name when needed."
+            ],
+            [
+              "Gate or entrance name",
+              "Main Gate, Auditorium Entrance or Sports Ground. Use the same spelling for the same physical entrance."
+            ],
+            [
+              "Review checkpoint access",
+              "Check the person, event/day and gate, then confirm. Existing permissions are kept; this adds access."
+            ]
+          ]
+        },
+        {
+          "title": "3. Hand over the scanner",
+          "paragraphs": [
+            "Share https://www.cognitoresources.in.net/team/scanner and the person's own login privately. After a permission change, ask them to refresh and check their assigned checkpoints.",
+            "Needs checkpoint means the account cannot admit anyone yet. Assigned means permissions exist, not that every visitor has a valid pass. Access paused blocks that account. Demo names appear only in the local design preview; they are not your live team."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Understand all-events access",
+      "intro": "All events is permission for the TEAM MEMBER to operate those checkpoints. It does not give the visitor extra events, and one scan never uses the whole pass.",
+      "sections": [
+        {
+          "title": "Choose the right permission scope",
+          "headers": ["Scope", "What the team member can select"],
+          "rows": [
+            ["One day or event", "That specific day/event at the assigned gate."],
+            [
+              "All 3 festival days",
+              "Day 1, Day 2 or Day 3. No additional event checkpoints are added by this choice."
+            ],
+            [
+              "All published events",
+              "Any currently published event. Festival-day checkpoints are not added by this choice."
+            ],
+            [
+              "All days & events",
+              "All three days and current published events. They still select ONE checkpoint before scanning."
+            ]
+          ],
+          "paragraphs": [
+            "A broad grant applies at the gate name you enter. If the person moves to a different gate, assign that gate too. New events published later need a new grant. None of these options grants admin access."
+          ]
+        },
+        {
+          "title": "Example: one QR, five separate entries",
+          "paragraphs": [
+            "A visitor bought the three-day Delegate Pass plus Event A and Event B in one booking. At Event A, the team selects Event A and scans the QR."
+          ],
+          "headers": ["Entry on this pass", "Status after that scan"],
+          "rows": [
+            ["Day 1 - 18 December", "Still unused"],
+            ["Day 2 - 19 December", "Still unused"],
+            ["Day 3 - 20 December", "Still unused"],
+            ["Event A", "Checked in. A repeat is rejected for Event A."],
+            ["Event B", "Still unused"]
+          ],
+          "paragraphsAfter": [
+            "The same QR can later check in to Event B and each included day separately, subject to validity and expiry. Day 1 entry does not consume Day 2, Day 3 or an event. Changing the gate does not allow a second admission to the same day/event."
+          ]
+        },
+        {
+          "title": "Different purchases, different permissions",
+          "paragraphs": [
+            "Delegate-only bookings do not include separately priced event participation. Event-only bookings do not gain a three-day Delegate Pass. The backend checks what was actually purchased. Separate bookings can have separate passes: ask the visitor to open the matching pass in My Pass."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Scan with confidence",
+      "intro": "Use a phone with internet and camera permission. The checkpoint shown on screen is the entry being checked - not every item on the visitor's pass.",
+      "sections": [
+        {
+          "title": "The gate team's routine",
+          "paragraphs": [
+            "1. Sign in with your own team username and password. If only one checkpoint is assigned, it is selected automatically.",
+            "2. With multiple assignments, choose Event and gate, then tap Use this checkpoint. Check the actual day, venue and event; the system does not automatically choose today's day for you.",
+            "3. Tap Start scanner and allow the camera. Ask the visitor to open the relevant QR in My Pass. Keep it bright, steady and fully visible.",
+            "4. Read the result and compare the participant's name with a valid identity card. Only Entry accepted means a new admission was recorded.",
+            "5. Tap Scan next. The checkpoint stays selected. Restart the camera for the next visitor. Change checkpoint only when moving to a different assigned day/event; it cannot change during a scan or while a result is open."
+          ]
+        },
+        {
+          "title": "What each result means",
+          "headers": ["Result", "What to do"],
+          "rows": [
+            [
+              "Entry accepted",
+              "Admit after the identity check. Only the displayed day/event has been recorded."
+            ],
+            [
+              "Already checked in",
+              "Do not admit again for this day/event. Check the original time and gate. Other purchased entries are independent."
+            ],
+            [
+              "Not valid for this entry",
+              "Check the selected checkpoint and the visitor's purchase. Ask for another matching pass if they booked separately."
+            ],
+            [
+              "Invalid / revoked / expired / unconfirmed",
+              "Do not admit. Refer the visitor to the organiser; never alter their payment status from the scanner."
+            ],
+            [
+              "Unable to confirm / camera problem",
+              "Check internet or camera permission. Manual QR-link input is available. Retry the same QR if confirmation was uncertain; do not assume success."
+            ],
+            [
+              "Access denied / not open",
+              "Ask the organiser to check your account, assignment and recording configuration. Do not use someone else's login."
+            ]
+          ]
+        },
+        {
+          "title": "Important limits and daily handover",
+          "paragraphs": [
+            "There is no check-out/re-entry flow: a second admission to the same day/event is blocked. Ask the organiser about exits; never reset or delete entry records to bypass this.",
+            "A shared group QR cannot admit the entire group. Individual group passes require a separate approved roster/issuance process; refer these cases to the organiser.",
+            "Admin > Team & Entry > Entry history shows the checkpoint, result, gate, team member and time. Totals count admissions, not unique people. Test only with designated test passes, and sign out when your shift ends. A team login is for one person/device at a time."
+          ]
+        }
+      ]
+    }
+  ]
+}

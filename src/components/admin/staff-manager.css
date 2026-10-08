@@ -1,0 +1,696 @@
+.staff-manager {
+  margin-top: 28px;
+  min-width: 0;
+  color: #f5f2ed;
+  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --team-line: #34343c;
+  --team-muted: #b8b8c2;
+  scroll-margin-top: 100px;
+}
+.staff-management-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.staff-management-header > div {
+  max-width: 660px;
+}
+.staff-manager h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+.staff-manager h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.staff-manager p {
+  color: #bdb7bf;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.staff-manager .staff-kicker {
+  color: #d6bc86;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.staff-manager button,
+.staff-manager a,
+.staff-dialog-actions button,
+.staff-secret button,
+.staff-secret-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #69515a;
+  border-radius: 10px;
+  background: #251b22;
+  color: #f5f2ed;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.staff-manager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.staff-manager :focus-visible {
+  outline: 2px solid #d6bc86;
+  outline-offset: 3px;
+}
+.staff-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+.staff-tabs button[aria-pressed="true"] {
+  background: #8b1421;
+  border-color: #d0485b;
+}
+.staff-tabs button:last-child {
+  margin-left: auto;
+}
+.staff-create {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.3fr) 1fr 1fr auto;
+  gap: 18px;
+  align-items: end;
+  padding: 24px;
+  border: 1px solid #58424c;
+  background: linear-gradient(125deg, #27141d, #141318);
+  border-radius: 18px;
+}
+.staff-manager label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #ece6eb;
+  font-size: 14px;
+}
+.staff-manager input,
+.staff-manager select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px;
+  min-height: 46px;
+  border-radius: 8px;
+  border: 1px solid #594c55;
+  color: #f5f2ed;
+  background: #0d0c10;
+  font-size: 16px;
+}
+.staff-search {
+  margin: 24px 0 16px;
+  max-width: 560px;
+}
+.staff-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.staff-account {
+  padding: 22px;
+  border: 1px solid #413940;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #1a1a20, #141418);
+  min-width: 0;
+}
+.staff-account header,
+.staff-account footer,
+.staff-log-list article > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.staff-state {
+  display: inline-block;
+  border: 1px solid #996576;
+  color: #f5aebd;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.staff-state[data-active="true"] {
+  color: #8fe0b5;
+  border-color: #3b8061;
+}
+.staff-manager .staff-permission {
+  color: #d6bc86;
+  font-size: 13px;
+}
+.staff-assignment-list {
+  margin: 18px 0;
+}
+.staff-assignment-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #383139;
+}
+.staff-assignment-list span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.staff-assignment-list small,
+.staff-attendance-summary small {
+  display: block;
+  color: #bdb7bf;
+  margin-top: 5px;
+  font-size: 12px;
+}
+.staff-assignment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 0.7fr);
+  gap: 12px;
+}
+.staff-assignment-form button {
+  grid-column: 1/-1;
+}
+.staff-how-it-works,
+.staff-assignment-details {
+  min-width: 0;
+  margin: 18px 0;
+  border: 1px solid #413940;
+  border-radius: 12px;
+  padding: 4px 14px;
+}
+.staff-manager summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  color: #e8cc95;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.staff-how-it-works ol {
+  list-style: decimal;
+  padding: 0 0 0 22px;
+  line-height: 1.6;
+}
+.staff-how-it-works li {
+  margin: 12px 0;
+}
+.staff-how-it-works > p {
+  margin-bottom: 14px;
+}
+.staff-assignment-details .staff-assignment-list {
+  margin-top: 0;
+}
+.staff-scope-hint {
+  grid-column: 1/-1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.staff-account footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #383139;
+}
+.staff-notice,
+.staff-error {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #807052;
+  background: #242017;
+}
+.staff-error {
+  background: #321720;
+  border-color: #a45366;
+}
+.staff-log-list {
+  display: grid;
+  gap: 12px;
+}
+.staff-log-list article {
+  border: 1px solid #413940;
+  border-radius: 14px;
+  background: #151318;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+.staff-log-list time {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #d6bc86;
+}
+.staff-attendance-summary {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border: 1px solid #3b8061;
+  padding: 20px;
+  border-radius: 16px;
+  background: #101e17;
+}
+.staff-attendance-summary > strong {
+  font-size: 36px;
+  color: #8fe0b5;
+}
+.staff-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 13px;
+}
+.staff-dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.staff-access-dialog h2 {
+  font-family: system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.staff-secret {
+  padding: 18px;
+  border: 1px solid #64513d;
+  border-radius: 10px;
+  min-width: 0;
+}
+.staff-secret code {
+  display: block;
+  user-select: all;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  padding: 18px 0;
+}
+.staff-manager h2,
+.staff-manager h3,
+.staff-manager h4,
+.staff-manager button,
+.staff-manager summary,
+.staff-access-dialog h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+}
+.staff-manager h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.035em;
+}
+.staff-manager h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.staff-manager p {
+  color: var(--team-muted);
+}
+.staff-manager .staff-kicker {
+  color: #c6c6d0;
+  font-size: 13px;
+}
+.staff-manager button,
+.staff-manager a {
+  background: #24242c;
+  border-color: #45454f;
+  border-radius: 12px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.staff-manager button:not(:disabled):hover,
+.staff-manager a:hover {
+  background: #32323d;
+  border-color: #777781;
+}
+.staff-manager .staff-primary {
+  background: #f3f1f5;
+  color: #17171c;
+  border-color: #f3f1f5;
+}
+.staff-manager .staff-primary:not(:disabled):hover {
+  background: #d8d5dd;
+  border-color: #d8d5dd;
+}
+.staff-workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--team-line);
+  border: 1px solid var(--team-line);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 26px;
+}
+.staff-workflow > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  background: #16161c;
+  min-width: 0;
+}
+.staff-workflow > div > span {
+  color: #ff8d96;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.staff-workflow p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+.staff-workflow strong {
+  display: block;
+  font-size: 14px;
+  color: #f5f2f7;
+}
+.staff-workflow small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.staff-workflow svg {
+  flex-shrink: 0;
+  color: #9696a6;
+}
+.staff-how-it-works {
+  border: 0;
+  border-bottom: 1px solid var(--team-line);
+  border-radius: 0;
+  margin: 4px 0 24px;
+  padding: 0 2px;
+}
+.staff-manager summary {
+  color: #c8c8d3;
+}
+.staff-tabs {
+  padding: 5px;
+  background: #101014;
+  border: 1px solid var(--team-line);
+  border-radius: 15px;
+  gap: 4px;
+}
+.staff-tabs button {
+  background: transparent;
+  border-color: transparent;
+  padding: 10px 16px;
+}
+.staff-tabs button[aria-pressed="true"] {
+  background: #303039;
+  border-color: #494955;
+  color: #fff;
+  box-shadow: 0 2px 6px #0003;
+}
+.staff-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 18px;
+}
+.staff-section-heading p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.staff-section-heading > button {
+  flex-shrink: 0;
+}
+.staff-search {
+  margin: 18px 0;
+  max-width: 100%;
+}
+.staff-search input {
+  max-width: 560px;
+}
+.staff-manager input,
+.staff-manager select {
+  border-color: #494953;
+  background: #101015;
+  border-radius: 12px;
+  color-scheme: dark;
+}
+.staff-account {
+  padding: 18px 20px;
+  border-color: var(--team-line);
+  border-radius: 16px;
+}
+.staff-account header {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+}
+.staff-person-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #44444e;
+  border-radius: 14px;
+  background: #27272f;
+  display: grid;
+  place-items: center;
+  color: #d1d1dc;
+}
+.staff-person-name {
+  min-width: 0;
+}
+.staff-person-name p {
+  margin-top: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.staff-account-status {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+}
+.staff-account-status small {
+  color: var(--team-muted);
+  font-size: 12px;
+}
+.staff-state {
+  color: #bfc0ca;
+  border-color: #50515c;
+  background: #25262e;
+}
+.staff-state[data-active="true"] {
+  background: #142e26;
+  color: #93e8bf;
+}
+.staff-state[data-pending="true"] {
+  background: #332c1e;
+  color: #f0cd8e;
+  border-color: #756040;
+}
+.staff-account-body {
+  border-top: 1px solid var(--team-line);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+.staff-account-body > .staff-permission {
+  color: #bbbcca;
+}
+.staff-account header button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.staff-form-title {
+  font-size: 16px;
+  margin: 22px 0 14px;
+}
+.staff-assignment-wide {
+  grid-column: 1/-1;
+}
+.staff-assignment-form {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.staff-assignment-form > button {
+  justify-self: start;
+}
+.staff-assignment-details {
+  background: #101014;
+  border-color: var(--team-line);
+}
+.staff-assignment-list {
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: 3px;
+}
+.staff-assignment-list button {
+  flex-shrink: 0;
+}
+.staff-security-actions {
+  margin-top: 22px;
+  border-top: 1px solid var(--team-line);
+}
+.staff-security-actions footer {
+  margin-top: 0;
+  border: 0;
+  justify-content: flex-start;
+  padding-bottom: 8px;
+}
+.staff-group-panel {
+  border: 1px solid var(--team-line);
+  border-radius: 18px;
+  padding: 24px;
+  background: #16161c;
+}
+.staff-group-panel > p {
+  max-width: 680px;
+}
+.staff-create-dialog {
+  margin-top: 0;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: #17171d;
+  border: 1px solid #45454f;
+  border-radius: 22px;
+}
+.staff-create-dialog .staff-create {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  background: none;
+  border: 0;
+  gap: 18px;
+}
+.staff-create-dialog .staff-create > button {
+  width: 100%;
+}
+.staff-manager .staff-notice {
+  background: #1c2029;
+  border-color: #424c60;
+  color: #cbd5e5;
+  font-size: 13px;
+  margin-block: 16px;
+}
+.staff-attendance-summary {
+  background: #14241e;
+  border-color: #315d49;
+}
+.staff-refresh svg {
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-manager button,
+  .staff-manager a {
+    transition: none;
+  }
+}
+@media (max-width: 1100px) {
+  .staff-create {
+    grid-template-columns: 1fr 1fr;
+  }
+  .staff-create > div {
+    grid-column: 1/-1;
+  }
+  .staff-workflow > div {
+    padding: 16px 12px;
+  }
+  .staff-workflow svg {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .staff-account-grid,
+  .staff-create {
+    grid-template-columns: 1fr;
+  }
+  .staff-account,
+  .staff-create {
+    padding: 18px;
+  }
+  .staff-tabs button:last-child {
+    margin-left: 0;
+  }
+  .staff-assignment-form {
+    grid-template-columns: 1fr;
+  }
+  .staff-manager h3 {
+    font-size: 19px;
+  }
+  .staff-section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .staff-workflow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .staff-workflow > div {
+    padding: 14px 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .staff-workflow svg,
+  .staff-workflow small {
+    display: none;
+  }
+  .staff-workflow strong {
+    font-size: 13px;
+  }
+  .staff-workflow p {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .staff-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .staff-tabs button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .staff-tabs .staff-refresh {
+    margin-left: 0;
+  }
+  .staff-account header {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .staff-person-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .staff-account-status {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .staff-account header > button {
+    grid-column: 3;
+    grid-row: 1;
+    padding-inline: 10px;
+  }
+  .staff-account h3 {
+    font-size: 16px;
+  }
+  .staff-account {
+    padding: 16px 12px;
+  }
+  .staff-group-panel {
+    padding: 18px;
+  }
+  .staff-assignment-form > button {
+    width: 100%;
+  }
+}

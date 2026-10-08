@@ -1,0 +1,135 @@
+/* A single, four-second character reveal. Every light uses the original
+   illustration's pixels, so the gems and beads brighten in place. */
+.royal-hero .hero-avatar-closed {
+  z-index: 2;
+}
+
+#hero .hero-avatar-open {
+  z-index: 3;
+  opacity: 0;
+}
+
+#hero[data-awakened="true"] .hero-avatar-open {
+  animation: guardian-eyes-open 950ms 180ms cubic-bezier(0.33, 0, 0.19, 1) forwards !important;
+}
+
+.royal-hero .guardian-art-light {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  filter: brightness(1.52) saturate(1.12);
+  mix-blend-mode: screen;
+}
+
+.royal-hero .guardian-art-light-necklace {
+  -webkit-mask-image:
+    radial-gradient(ellipse 6% 17% at 37.5% 92%, #000 38%, transparent 100%),
+    radial-gradient(ellipse 6% 17% at 62.5% 92%, #000 38%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 6% 17% at 37.5% 92%, #000 38%, transparent 100%),
+    radial-gradient(ellipse 6% 17% at 62.5% 92%, #000 38%, transparent 100%);
+}
+
+.royal-hero .guardian-art-light-crown {
+  -webkit-mask-image: radial-gradient(ellipse 35% 32% at 50% 25%, #000 44%, transparent 100%);
+  mask-image: radial-gradient(ellipse 35% 32% at 50% 25%, #000 44%, transparent 100%);
+}
+
+.royal-hero[data-awakened="true"] .guardian-art-light-necklace {
+  animation: guardian-necklace-current 2.3s 780ms ease-in-out both;
+}
+
+.royal-hero[data-awakened="true"] .guardian-art-light-crown {
+  animation: guardian-crown-current 2.45s 1.35s ease-in-out both;
+}
+
+.guardian-awakening-halo {
+  position: absolute;
+  z-index: 0;
+  inset: 1% -11% -4%;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 27% 39% at 50% 29%, rgb(253 211 143 / 22%), transparent 100%),
+    radial-gradient(ellipse 48% 56% at 50% 53%, rgb(165 29 44 / 20%), transparent 100%);
+}
+
+.guardian-awakening-halo::after {
+  position: absolute;
+  inset: 4% 8% 8%;
+  border: 1px solid rgb(222 172 107 / 25%);
+  border-radius: 50%;
+  box-shadow: 0 0 2.8rem rgb(143 35 41 / 13%);
+  content: "";
+}
+
+.royal-hero[data-awakened="true"] .guardian-awakening-halo {
+  animation: guardian-halo-unveil 3.2s 1.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.royal-hero[data-awakened="true"] .guardian-environment-image {
+  animation: guardian-world-unveil 4.25s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes guardian-eyes-open {
+  0%, 9% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes guardian-necklace-current {
+  0%, 100% { opacity: 0; }
+  22% { opacity: 0.26; }
+  47% { opacity: 0.62; }
+  72% { opacity: 0.18; }
+}
+
+@keyframes guardian-crown-current {
+  0%, 100% { opacity: 0; }
+  26% { opacity: 0.22; }
+  51% { opacity: 0.58; }
+  73% { opacity: 0.15; }
+}
+
+@keyframes guardian-halo-unveil {
+  0% { opacity: 0; transform: scale(0.82); }
+  45% { opacity: 0.88; transform: scale(1.02); }
+  100% { opacity: 0.48; transform: scale(1); }
+}
+
+@keyframes guardian-world-unveil {
+  0% { opacity: 0.58; transform: scale(1.075); }
+  100% { opacity: 0.78; transform: scale(1); }
+}
+
+@media (max-width: 767px) {
+  .guardian-awakening-halo { inset: 0 -7% -2%; }
+  .royal-hero[data-awakened="true"] .guardian-environment-image {
+    animation-name: guardian-world-unveil-mobile;
+  }
+  @keyframes guardian-world-unveil-mobile {
+    0% { opacity: 0.48; transform: scale(1.055); }
+    100% { opacity: 0.62; transform: scale(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero[data-awakened] .hero-avatar-open {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .royal-hero .guardian-art-light,
+  .royal-hero .guardian-awakening-halo {
+    opacity: 0 !important;
+    animation: none !important;
+  }
+  .royal-hero .guardian-environment-image {
+    animation: none !important;
+    transform: none !important;
+  }
+}

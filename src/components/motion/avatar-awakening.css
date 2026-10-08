@@ -1,0 +1,369 @@
+/* Eyes open over 2.5s; the remaining choreography runs at 1.75×.
+   Trim only the first 0.3s: same remaining phases, 8.2s to the open-eye final pose. */
+main.home-premium #hero .royal-avatar-float {
+  --awakening-speed: 1.75;
+  --eye-opening-duration: 2.5s;
+  --awakening-trim-start: 0.3s;
+  --awakening-intro-offset: calc(var(--eye-opening-duration) - 3.5s / var(--awakening-speed));
+  --awakening-ease: cubic-bezier(0.37, 0, 0.23, 1);
+}
+main.home-premium #hero .awakening-avatar {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+main.home-premium #hero .awakening-avatar[data-ready="true"] {
+  opacity: 1;
+}
+.awakening-plate-probe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+}
+main.home-premium
+  #hero
+  .royal-avatar-float:has(.awakening-avatar[data-ready="true"])
+  .hero-avatar-open {
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+}
+main.royal-home.home-premium #hero .royal-avatar-float:has(.awakening-avatar) {
+  overflow: visible;
+  mask-image: none;
+}
+main.royal-home.home-premium #hero .hero-emblem-stage:has(.awakening-avatar) {
+  contain: layout style;
+}
+main.home-premium #hero .royal-hero-masthead {
+  z-index: 11;
+}
+main.home-premium #hero .hero-avatar-closed {
+  z-index: 4;
+  mask-image:
+    radial-gradient(ellipse 6% 3.3% at 40.5% 56.8%, #000 72%, transparent 100%),
+    radial-gradient(ellipse 6% 3.3% at 59.2% 56.8%, #000 72%, transparent 100%) !important;
+  clip-path: inset(0 0 40% 0);
+}
+main.royal-home.home-premium
+  #hero
+  .royal-avatar-float:not(:has(.awakening-avatar[data-ready="true"]))
+  .hero-avatar-closed {
+  opacity: 0;
+  animation: none !important;
+}
+main.royal-home.home-premium
+  #hero[data-awakened="true"]
+  .royal-avatar-float:has(.awakening-avatar[data-ready="true"])
+  .hero-avatar-closed {
+  animation: awakening-eyes-open var(--eye-opening-duration) calc(0s - var(--awakening-trim-start))
+    ease-in-out forwards !important;
+}
+.awakening-art,
+.awakening-rays,
+.awakening-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.awakening-art {
+  overflow: visible;
+  mask-image: linear-gradient(#000 0 96%, transparent 100%);
+}
+.awakening-rays {
+  z-index: -1;
+}
+.awakening-strand {
+  transform-box: view-box;
+  transform: scaleX(1) rotate(0deg);
+}
+.awakening-crown,
+.awakening-facet-current,
+.awakening-bead {
+  opacity: 0;
+}
+.awakening-eye-depth {
+  position: absolute;
+  left: 34.1796875%;
+  top: 53.7109375%;
+  width: 31.73828125%;
+  height: 5.859375%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+.awakening-eye-depth canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.awakening-eye-depth:not([data-depth="mesh"]) {
+  visibility: hidden;
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-eye-depth {
+  animation: awakening-depth-reveal calc(3s / var(--awakening-speed))
+    calc(var(--eye-opening-duration) - var(--awakening-trim-start)) var(--awakening-ease) forwards;
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-crown {
+  animation: awakening-crown-reveal calc(2s / var(--awakening-speed))
+    calc(
+      6.5s / var(--awakening-speed) + var(--awakening-intro-offset) - var(--awakening-trim-start)
+    )
+    var(--awakening-ease) forwards;
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-scalp {
+  animation: awakening-scalp-hide calc(2s / var(--awakening-speed))
+    calc(
+      6.5s / var(--awakening-speed) + var(--awakening-intro-offset) - var(--awakening-trim-start)
+    )
+    var(--awakening-ease) forwards;
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-strand {
+  animation: awakening-strand-extension calc(var(--strand-duration) / var(--awakening-speed))
+    calc(
+      var(--strand-delay) / var(--awakening-speed) + var(--awakening-intro-offset) -
+        var(--awakening-trim-start)
+    )
+    var(--awakening-ease) forwards;
+}
+.awakening-ray {
+  position: absolute;
+  width: 11%;
+  height: 40%;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotate(var(--ray-angle)) scaleY(0.35);
+  opacity: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(255 206 146 / 88%),
+    rgb(232 80 71 / 30%) 30%,
+    rgb(198 48 49 / 12%) 64%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 43%, #000 57%, transparent);
+  clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%);
+  filter: blur(3px);
+}
+main.home-premium #hero[data-awakened="true"] .awakening-avatar[data-ready="true"] .awakening-ray {
+  animation: awakening-radiance calc(5.5s / var(--awakening-speed))
+    calc(
+      8.5s / var(--awakening-speed) + var(--awakening-intro-offset) - var(--awakening-trim-start)
+    )
+    var(--awakening-ease) forwards;
+}
+.awakening-light {
+  object-fit: contain;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: brightness(1.5) saturate(1.1);
+}
+.awakening-brain-light {
+  mask-image: radial-gradient(ellipse 20% 9% at 50% 24%, #000 45%, transparent);
+}
+.awakening-crown-light {
+  mask-image:
+    radial-gradient(ellipse 2.4% 3.8% at 50% 12%, #000 45%, transparent),
+    radial-gradient(ellipse 3% 4% at 50% 23%, #000 45%, transparent),
+    radial-gradient(ellipse 2.4% 5% at 24% 25%, #000 30%, transparent),
+    radial-gradient(ellipse 2.4% 5% at 76% 25%, #000 30%, transparent),
+    radial-gradient(ellipse 2.1% 2.1% at 50% 34%, #000 40%, transparent),
+    radial-gradient(ellipse 2.1% 2.1% at 42% 34%, #000 40%, transparent),
+    radial-gradient(ellipse 2.1% 2.1% at 57% 34%, #000 40%, transparent),
+    radial-gradient(ellipse 2.1% 2.1% at 37% 35%, #000 40%, transparent),
+    radial-gradient(ellipse 2.1% 2.1% at 63% 35%, #000 40%, transparent),
+    radial-gradient(ellipse 1.7% 2.1% at 32% 36%, #000 40%, transparent),
+    radial-gradient(ellipse 1.7% 2.1% at 69% 36%, #000 40%, transparent);
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-brain-light {
+  animation: awakening-brain calc(5.5s / var(--awakening-speed))
+    calc(
+      8.5s / var(--awakening-speed) + var(--awakening-intro-offset) - var(--awakening-trim-start)
+    )
+    ease-in-out forwards;
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-crown-light {
+  animation: awakening-diamond-current calc(5.5s / var(--awakening-speed))
+    calc(
+      8.5s / var(--awakening-speed) + var(--awakening-intro-offset) - var(--awakening-trim-start)
+    )
+    ease-in-out forwards;
+}
+main.home-premium
+  #hero[data-awakened="true"]
+  .awakening-avatar[data-ready="true"]
+  .awakening-facet-current {
+  animation: awakening-facet-current calc(5.5s / var(--awakening-speed))
+    calc(
+      8.5s / var(--awakening-speed) + var(--awakening-intro-offset) - var(--awakening-trim-start)
+    )
+    ease-in-out forwards;
+}
+main.home-premium #hero[data-awakened="true"] .awakening-avatar[data-ready="true"] .awakening-bead {
+  animation: awakening-necklace calc(var(--bead-duration) / var(--awakening-speed))
+    calc(
+      var(--bead-delay) / var(--awakening-speed) + var(--awakening-intro-offset) -
+        var(--awakening-trim-start)
+    )
+    ease-in-out forwards;
+}
+main.home-premium #hero[data-motion="paused"] .awakening-avatar *,
+main.home-premium #hero[data-motion="paused"] .hero-avatar-closed,
+main.home-premium #hero[data-guardian-motion="paused"] .awakening-avatar *,
+main.home-premium #hero[data-guardian-motion="paused"] .hero-avatar-closed {
+  animation-play-state: paused !important;
+}
+@keyframes awakening-eyes-open {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 40% 0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 46.7% 0);
+  }
+}
+@keyframes awakening-depth-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.74;
+  }
+}
+@keyframes awakening-crown-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes awakening-scalp-hide {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes awakening-strand-extension {
+  0%,
+  25% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  65% {
+    transform: scaleX(var(--strand-extension)) rotate(var(--strand-angle));
+  }
+  100% {
+    transform: scaleX(1.035) rotate(0deg);
+  }
+}
+@keyframes awakening-radiance {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(var(--ray-angle)) scaleY(0.35);
+  }
+  50% {
+    opacity: var(--ray-strength);
+    transform: translateX(-50%) rotate(var(--ray-angle)) scaleY(1);
+  }
+  100% {
+    opacity: calc(var(--ray-strength) * 0.2);
+    transform: translateX(-50%) rotate(var(--ray-angle)) scaleY(0.92);
+  }
+}
+@keyframes awakening-brain {
+  0% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.07;
+  }
+}
+@keyframes awakening-diamond-current {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.32;
+  }
+  65% {
+    opacity: 0.18;
+  }
+  100% {
+    opacity: 0.1;
+  }
+}
+@keyframes awakening-facet-current {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.38;
+  }
+  100% {
+    opacity: 0.08;
+  }
+}
+@keyframes awakening-necklace {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.38;
+  }
+  70% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 0.58;
+  }
+}
+@media (max-width: 767px) {
+  .awakening-ray {
+    height: 32%;
+    width: 10%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main.home-premium #hero .awakening-avatar {
+    display: none;
+  }
+  main.home-premium
+    #hero
+    .royal-avatar-float:has(.awakening-avatar[data-ready="true"])
+    .hero-avatar-open {
+    opacity: 1 !important;
+  }
+  main.home-premium #hero .hero-avatar-closed {
+    display: none;
+  }
+}

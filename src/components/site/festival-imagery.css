@@ -1,0 +1,62 @@
+/* Static, responsive atmosphere on public surfaces only. No fixed backgrounds,
+   new animation loops, or imagery behind admin tables / QR codes. */
+.events-universe .events-hero,
+.schedule-page .schedule-hero,
+.festival-page-shell--editorial .festival-page-masthead,
+.pass-wallet-page .festival-page-masthead {
+  background-color: #0d0d0f;
+  background-image:
+    linear-gradient(90deg, rgb(11 11 16 / 82%), rgb(11 11 16 / 60%) 70%, rgb(11 11 16 / 72%)),
+    url("../../assets/festival-imagery/royal-veil-1672.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.events-universe .events-hero-ambient {
+  filter: none;
+}
+
+.events-universe .events-category-portal img,
+.events-universe .events-card-media img {
+  filter: none;
+}
+
+.events-universe .events-category-copy small {
+  display: block;
+  margin-top: 3px;
+  color: #ead6b5;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.festival-page-shell--editorial .festival-page-masthead::after {
+  display: none;
+}
+
+main.royal-home.home-premium .home-event-spotlight-vignette {
+  background: linear-gradient(
+    180deg,
+    rgb(5 4 8 / 8%),
+    transparent 28%,
+    rgb(5 4 8 / 78%) 60%,
+    #050408 100%
+  );
+}
+
+/* Preserve informative foregrounds: wallet/admin/scanner data stays flat. */
+.pass-wallet-page .festival-page-masthead {
+  background-position: center 28%;
+}
+
+@media (max-width: 767px) {
+  .events-universe .events-hero,
+  .schedule-page .schedule-hero,
+  .festival-page-shell--editorial .festival-page-masthead,
+  .pass-wallet-page .festival-page-masthead {
+    background-image:
+      linear-gradient(180deg, rgb(11 11 16 / 65%), rgb(11 11 16 / 85%)),
+      url("../../assets/festival-imagery/royal-veil-960.webp");
+  }
+}

@@ -1,0 +1,1769 @@
+/* The homepage follows the new crowned-brain artwork without recolouring event facts or UI. */
+.royal-home {
+  background: #080709;
+}
+
+.hero-gothic.hero-cinematic.hero-guardian.royal-hero {
+  min-height: 100svh;
+  padding-top: clamp(8.25rem, 12vw, 10.5rem);
+  padding-bottom: clamp(7rem, 10vw, 9rem);
+  background: #090709;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.royal-hero .guardian-environment {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.royal-hero .guardian-environment-image {
+  object-position: center;
+  opacity: 0.78;
+}
+
+.royal-hero .guardian-environment-shade {
+  background:
+    linear-gradient(180deg, #0807099c 0%, transparent 25%, transparent 65%, #080709 98%),
+    linear-gradient(90deg, #0807098a 0%, transparent 28%, transparent 72%, #08070987 100%);
+}
+
+.royal-hero .guardian-blue-light {
+  top: 15%;
+  left: 69%;
+  width: min(44rem, 52vw);
+  height: 32rem;
+  margin-left: calc(min(44rem, 52vw) / -2);
+  background: radial-gradient(
+    ellipse,
+    rgb(214 156 91 / 18%),
+    rgb(117 19 29 / 7%) 48%,
+    transparent 74%
+  );
+}
+
+.royal-hero .guardian-red-light {
+  background:
+    radial-gradient(ellipse at 2% 80%, rgb(123 22 34 / 13%), transparent 35%),
+    radial-gradient(ellipse at 94% 60%, rgb(177 62 45 / 15%), transparent 39%);
+}
+
+.royal-hero .guardian-mist {
+  opacity: 0.15;
+  background: radial-gradient(ellipse at 50% 70%, rgb(186 89 66 / 26%), transparent 69%);
+}
+
+.royal-hero .guardian-blue-light,
+.royal-hero .guardian-red-light,
+.royal-hero .guardian-mist {
+  animation: none;
+}
+
+.royal-hero-masthead {
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.royal-hero .guardian-institution {
+  color: #ecd9b0;
+  font-size: clamp(0.67rem, 0.9vw, 0.76rem);
+  letter-spacing: 0.3em;
+}
+
+.royal-hero .guardian-dateline {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-color: rgb(220 178 114 / 49%);
+  background: rgb(12 8 10 / 74%);
+  color: #f1d8a6;
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+}
+
+.royal-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  max-width: 80rem;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.royal-hero-copy {
+  position: relative;
+  z-index: 13;
+  min-width: 0;
+  max-width: 43rem;
+  padding-block: 1.5rem;
+  text-align: left;
+}
+
+.royal-hero .hero-guardian-heading {
+  margin: 0;
+  font-size: clamp(3.15rem, 4.1vw, 3.5rem);
+  line-height: 0.91;
+  letter-spacing: -0.05em;
+  text-align: left;
+  background-image: linear-gradient(180deg, #fffdf6 0%, #fff0d3 62%, #edba7c 100%);
+  filter: drop-shadow(0 0 0.55rem rgb(247 204 148 / 22%));
+}
+
+.royal-hero-copy .tech-line {
+  text-align: left;
+}
+
+.royal-hero-copy .tech-line:nth-of-type(1) {
+  margin-top: clamp(1.15rem, 2vw, 2rem);
+  color: #f3ece2;
+  font-size: clamp(0.85rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.15em;
+}
+
+.royal-hero-copy .tech-line:nth-of-type(2) {
+  justify-content: flex-start;
+  font-size: clamp(0.9rem, 1.55vw, 1.35rem);
+  letter-spacing: 0.04em;
+}
+
+.royal-hero-description {
+  max-width: 36rem;
+  color: #d0c4bd;
+  font-size: clamp(0.92rem, 1vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.royal-hero-actions {
+  justify-content: flex-start;
+}
+
+.royal-hero .hero-primary-cta {
+  border: 1px solid #f4b59a5e;
+  box-shadow: 0 0.9rem 2.1rem rgb(83 10 17 / 34%);
+}
+
+.royal-hero .royal-hero-actions > a:last-child {
+  border-color: rgb(229 197 151 / 65%);
+  background: rgb(14 9 12 / 48%);
+}
+
+.royal-hero-countdown {
+  margin-top: clamp(1.75rem, 3vw, 2.8rem);
+}
+
+.royal-hero-portrait {
+  position: relative;
+  z-index: 9;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+
+.hero-gothic.hero-guardian.royal-hero .hero-emblem-stage {
+  width: min(100%, 36rem);
+  max-width: 100%;
+  overflow: visible;
+}
+
+.royal-hero .hero-guardian-art {
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: none;
+}
+
+.royal-hero .hero-emblem-stage.is-art-loaded .hero-guardian-art {
+  animation: royal-avatar-arrive 820ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.royal-avatar-float {
+  position: absolute;
+  inset: 0;
+  animation: royal-avatar-drift 8.5s 1.1s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+.royal-avatar-jewel-glint {
+  position: absolute;
+  z-index: 4;
+  top: 15%;
+  left: 45%;
+  width: 10%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    #fff8e8 0 3%,
+    #f7d9a2 8%,
+    rgb(244 166 112 / 46%) 18%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  animation: royal-jewel-glint 11s 1.7s linear infinite;
+}
+
+.hero-gothic.hero-guardian.royal-hero .hero-emblem-poster {
+  z-index: 2;
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: drop-shadow(0 1.8rem 2.2rem rgb(13 2 6 / 58%));
+}
+
+.royal-hero .guardian-crown-light {
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 45%;
+  background: radial-gradient(ellipse at 50% 35%, rgb(245 194 126 / 24%), transparent 64%);
+  opacity: 0.35;
+  animation: none;
+}
+
+.royal-hero[data-guardian-motion="paused"] .royal-avatar-float,
+.royal-hero[data-guardian-motion="paused"] .royal-avatar-jewel-glint {
+  animation-play-state: paused;
+}
+
+@keyframes royal-avatar-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes royal-avatar-drift {
+  from {
+    transform: translate3d(0, 2px, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -4px, 0) scale(1.025);
+  }
+}
+
+@keyframes royal-jewel-glint {
+  0%,
+  9%,
+  18%,
+  100% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  12% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  15% {
+    opacity: 0.3;
+    transform: scale(1.14);
+  }
+}
+
+.royal-hero .guardian-flock-front {
+  z-index: 11;
+}
+
+@media (min-width: 1440px) {
+  .hero-gothic.hero-cinematic.hero-guardian.royal-hero {
+    padding-top: clamp(7.25rem, 8vw, 8.5rem);
+    padding-bottom: clamp(5.75rem, 7vw, 7rem);
+  }
+
+  .royal-hero-masthead,
+  .royal-hero-grid {
+    max-width: 86rem;
+  }
+
+  .royal-hero-grid {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  }
+
+  .hero-gothic.hero-guardian.royal-hero .hero-emblem-stage {
+    width: min(100%, 40rem);
+  }
+
+  .royal-hero .hero-guardian-art {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 99%);
+  }
+}
+
+@media (min-width: 1600px) {
+  .royal-hero-masthead,
+  .royal-hero-grid {
+    max-width: 94rem;
+  }
+
+  .royal-hero-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .hero-gothic.hero-guardian.royal-hero .hero-emblem-stage {
+    width: min(100%, 45rem);
+  }
+}
+
+.royal-home .home-chapter {
+  border-top-color: rgb(214 171 115 / 18%);
+  background-color: #0b090b;
+}
+
+.royal-home .home-chapter::before {
+  background:
+    radial-gradient(ellipse 44rem 18rem at 94% 3%, rgb(178 72 50 / 9%), transparent 78%),
+    radial-gradient(ellipse 34rem 23rem at 5% 84%, rgb(207 155 92 / 4%), transparent 76%),
+    linear-gradient(120deg, rgb(20 9 13 / 80%), rgb(9 8 11 / 93%));
+}
+
+.royal-home .home-section-title {
+  color: #f4ede4;
+}
+
+.royal-home .home-section-kicker,
+.royal-home .home-card-index,
+.royal-home .home-section-count {
+  color: #d7b886;
+}
+
+.royal-home .home-divider .gilded-rule {
+  opacity: 0.7;
+}
+
+.royal-home .home-story-panel {
+  border-color: rgb(216 170 115 / 31%);
+  background:
+    radial-gradient(circle at 78% 46%, rgb(143 39 42 / 19%), transparent 39%),
+    linear-gradient(126deg, #1b0d13, #100d12 75%);
+}
+
+/* A short, clearly dated look at the real festival before the illustrative
+   programme imagery. Static images keep this section smooth on mobile. */
+.festival-pulse {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 6vw, 6rem) 1.25rem;
+  border-block: 1px solid rgb(218 179 126 / 14%);
+  background:
+    radial-gradient(ellipse at 78% 12%, rgb(145 54 45 / 12%), transparent 49%),
+    linear-gradient(180deg, #0b090b, #151012 51%, #0b090b);
+}
+
+.festival-pulse-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.festival-pulse-intro h2 {
+  max-width: 11ch;
+  margin-top: 1.1rem;
+  color: #f4ede4;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 4.5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.festival-pulse-intro > p:not(.home-section-kicker) {
+  max-width: 35ch;
+  margin-top: 1.35rem;
+  color: #c9c2c0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.festival-pulse-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid rgb(214 184 134 / 62%);
+  color: #e5c99b;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.festival-pulse-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.festival-pulse-link:focus-visible {
+  outline: 2px solid #e5c99b;
+  outline-offset: 4px;
+}
+
+.festival-pulse-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.festival-pulse-frame {
+  position: relative;
+  min-width: 0;
+  height: clamp(15rem, 27vw, 23rem);
+  overflow: hidden;
+  border: 1px solid rgb(232 204 163 / 21%);
+  border-radius: 0.6rem;
+  background: #1d1718;
+}
+
+.festival-pulse-frame:nth-child(2) {
+  margin-top: -1.1rem;
+}
+
+.festival-pulse-frame:nth-child(3) {
+  margin-top: 1.1rem;
+}
+
+.festival-pulse-frame::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgb(7 6 7 / 84%));
+  content: "";
+  pointer-events: none;
+}
+
+.festival-pulse-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.04);
+  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.festival-pulse-frame figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.festival-pulse-frame figcaption span {
+  color: #e4cba5;
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.festival-pulse-frame figcaption strong {
+  color: #f8f3eb;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  font-weight: 400;
+}
+
+.home-world-archive-label {
+  margin-left: auto;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgb(231 206 169 / 35%);
+  background: rgb(8 7 8 / 73%);
+  color: #f1d3a6;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .festival-pulse-link:hover {
+    border-color: #fff0d0;
+    color: #fff0d0;
+  }
+
+  .festival-pulse-frame:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 767px) {
+  .festival-pulse-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.1rem;
+  }
+
+  .festival-pulse-intro h2 {
+    max-width: 13ch;
+  }
+
+  .festival-pulse-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .festival-pulse-frame {
+    height: 10rem;
+  }
+
+  .festival-pulse-frame:first-child {
+    grid-column: 1 / -1;
+    height: 14rem;
+  }
+
+  .festival-pulse-frame:nth-child(2),
+  .festival-pulse-frame:nth-child(3) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-pulse-frame img {
+    transition: none;
+  }
+}
+
+/* The full 2025 archive remains available without making the home page a long film reel. */
+.rewind-story-details {
+  position: relative;
+  z-index: 2;
+}
+
+.rewind-story-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100% - 2.5rem, 78rem);
+  margin: 2rem auto 4.5rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid rgb(214 188 134 / 28%);
+  border-radius: 1.25rem;
+  background: linear-gradient(112deg, rgb(44 17 25 / 80%), rgb(13 12 17 / 92%) 68%);
+  box-shadow: inset 0 1px 0 rgb(255 239 224 / 9%), 0 1rem 3rem rgb(0 0 0 / 25%);
+  color: #f5f2ed;
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.rewind-story-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rewind-story-summary:hover,
+.rewind-story-summary:focus-visible {
+  border-color: rgb(214 188 134 / 65%);
+}
+
+.rewind-story-summary:focus-visible {
+  outline: 2px solid #d6bc86;
+  outline-offset: 4px;
+}
+
+.rewind-story-summary > span {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.rewind-story-summary-kicker {
+  color: #d6bc86;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rewind-story-summary strong {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.4rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.rewind-story-summary small {
+  color: #c6bdc1;
+  font-size: clamp(0.82rem, 1vw, 0.94rem);
+  line-height: 1.5;
+}
+
+.rewind-story-summary > svg {
+  flex: 0 0 auto;
+  width: 1.3rem;
+  height: 1.3rem;
+  color: #d6bc86;
+  transition: transform 220ms ease;
+}
+
+.rewind-story-details[open] .rewind-story-summary > svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 640px) {
+  .rewind-story-summary {
+    width: calc(100% - 2rem);
+    margin: 1rem auto 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rewind-story-summary,
+  .rewind-story-summary > svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-gothic.hero-cinematic.hero-guardian.royal-hero {
+    padding-top: 7.9rem;
+    padding-bottom: 8rem;
+    gap: 0.35rem;
+  }
+
+  .royal-hero .guardian-environment-image {
+    object-position: 66% center;
+    opacity: 0.62;
+  }
+
+  .royal-hero .guardian-environment-shade {
+    background:
+      linear-gradient(
+        180deg,
+        #080709b0 0%,
+        rgb(8 7 9 / 16%) 20%,
+        rgb(8 7 9 / 32%) 47%,
+        #080709 82%
+      ),
+      linear-gradient(90deg, rgb(8 7 9 / 30%), transparent 55%);
+  }
+
+  .royal-hero-masthead {
+    align-items: center;
+    text-align: center;
+    padding-inline: 1rem;
+  }
+
+  .royal-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-inline: clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .royal-hero-portrait {
+    order: -1;
+    margin-top: -0.25rem;
+  }
+
+  .hero-gothic.hero-guardian.royal-hero .hero-emblem-stage {
+    width: min(20rem, 75vw);
+  }
+
+  .royal-hero-copy {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .royal-hero .hero-guardian-heading {
+    font-size: clamp(3.05rem, 13.6vw, 4.25rem);
+    text-align: center;
+    letter-spacing: -0.045em;
+  }
+
+  .royal-hero-copy .tech-line {
+    text-align: center;
+  }
+
+  .royal-hero-copy .tech-line:nth-of-type(1) {
+    margin-top: 1.25rem;
+    font-size: 0.77rem;
+    letter-spacing: 0.13em;
+  }
+
+  .royal-hero-copy .tech-line:nth-of-type(2) {
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+
+  .royal-hero-description {
+    margin-inline: auto;
+    font-size: 0.85rem;
+  }
+
+  .royal-hero-actions {
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+
+  .royal-hero .guardian-blue-light {
+    top: 10rem;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    height: 25rem;
+  }
+
+  .royal-avatar-float {
+    animation-name: royal-avatar-drift-mobile;
+  }
+}
+
+@keyframes royal-avatar-drift-mobile {
+  from {
+    transform: translate3d(0, 1px, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -2px, 0) scale(1.018);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-hero .hero-emblem-stage.is-art-loaded .hero-guardian-art,
+  .royal-hero .royal-avatar-float,
+  .royal-hero .royal-avatar-jewel-glint,
+  .royal-hero .guardian-crown-light {
+    animation: none !important;
+  }
+
+  .royal-hero .hero-guardian-art {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Local homepage composition: the avatar is the centre of a measured stage,
+   while the message and decision each have their own quiet column. */
+.royal-hero-portrait {
+  grid-area: portrait;
+}
+
+.royal-hero-copy {
+  grid-area: copy;
+}
+
+.royal-hero-decision {
+  position: relative;
+  z-index: 13;
+  grid-area: decision;
+  min-width: 0;
+}
+
+.royal-hero-decision-kicker {
+  margin-bottom: 1.25rem;
+  color: #d9b98a;
+  font-size: 0.67rem;
+  font-weight: 650;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.festival-countdown-placeholder {
+  min-height: 8rem;
+}
+
+.festival-countdown {
+  overflow: hidden;
+  padding: 1rem;
+  border: 1px solid rgb(216 184 120 / 32%);
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(circle at 90% 5%, rgb(185 27 48 / 15%), transparent 52%),
+    rgb(11 8 11 / 83%);
+  box-shadow: inset 0 1px 0 rgb(255 245 220 / 9%), 0 1rem 2rem rgb(0 0 0 / 18%);
+  backdrop-filter: blur(10px);
+}
+
+.festival-countdown-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgb(216 184 120 / 23%);
+  color: #ddcbaa;
+  font-size: 0.61rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.festival-countdown-heading span:last-child {
+  color: #f2dfbd;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.festival-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: 0.9rem;
+}
+
+.festival-countdown-cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  border-left: 1px solid rgb(216 184 120 / 17%);
+  text-align: center;
+}
+
+.festival-countdown-cell:first-child {
+  border-left: 0;
+}
+
+.festival-countdown-value {
+  color: #f4e3be;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.festival-countdown-cell[data-unit="days"] .festival-countdown-value {
+  color: #e9b967;
+}
+
+.festival-countdown-unit {
+  color: #bfb1a9;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .hero-gothic.hero-cinematic.hero-guardian.royal-hero {
+    min-height: 100svh;
+    padding-top: 6.5rem;
+    padding-bottom: 4rem;
+    gap: 1rem;
+  }
+
+  .royal-hero-masthead {
+    align-items: center;
+    text-align: center;
+  }
+
+  .royal-hero-copy {
+    padding-block: 0;
+  }
+
+  .royal-hero .hero-guardian-heading {
+    font-size: clamp(3.15rem, 4.1vw, 3.5rem);
+  }
+
+  .royal-hero .hero-emblem-stage.is-art-loaded .hero-guardian-art {
+    animation-duration: 700ms;
+  }
+
+  .royal-hero .royal-hero-actions > a {
+    width: 100%;
+    min-height: 3.35rem;
+  }
+
+  .royal-hero-countdown {
+    margin-top: 1.45rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .royal-hero .guardian-environment-image {
+    object-position: 40% center;
+    opacity: 0.62;
+  }
+
+  .royal-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "copy portrait" "decision portrait";
+    gap: 1.5rem;
+  }
+
+  .hero-gothic.hero-guardian.royal-hero .hero-emblem-stage {
+    width: min(100%, calc(100svh - 15rem), 32rem);
+  }
+
+  .royal-hero-decision {
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .royal-hero-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+    grid-template-areas: "copy portrait decision";
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.75rem);
+  }
+
+  .hero-gothic.hero-guardian.royal-hero .hero-emblem-stage {
+    width: min(100%, calc(100svh - 16rem), 39rem);
+  }
+
+  .royal-hero-copy {
+    max-width: none;
+  }
+
+  .royal-hero .hero-guardian-heading,
+  .royal-hero-copy .tech-line {
+    text-align: left;
+  }
+
+  .royal-hero-copy .tech-line:nth-of-type(1) {
+    font-size: clamp(0.79rem, 0.9vw, 1rem);
+  }
+
+  .royal-hero-copy .tech-line:nth-of-type(2) {
+    font-size: clamp(0.8rem, 1vw, 1.1rem);
+  }
+
+  .royal-hero-description {
+    font-size: 0.91rem;
+  }
+
+  .royal-hero-decision {
+    padding: 1.3rem;
+    border: 1px solid rgb(216 184 120 / 16%);
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, rgb(26 13 19 / 79%), rgb(6 5 8 / 82%));
+    box-shadow: inset 0 1px 0 rgb(255 235 217 / 7%), 0 1.5rem 4rem rgb(0 0 0 / 20%);
+    backdrop-filter: blur(12px);
+  }
+
+  .royal-hero .hero-primary-cta {
+    padding-inline: 1rem;
+    letter-spacing: 0.11em;
+  }
+
+  .royal-hero .royal-hero-actions > a:last-child {
+    padding-inline: 1rem;
+    letter-spacing: 0.11em;
+  }
+}
+
+@media (max-width: 767px) {
+  .royal-hero-grid {
+    grid-template-areas: "portrait" "copy" "decision";
+  }
+
+  .royal-hero-portrait {
+    order: initial;
+  }
+
+  .royal-hero-decision {
+    width: 100%;
+    max-width: 34rem;
+    margin: 1.5rem auto 0;
+  }
+
+  .royal-hero-decision-kicker {
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+
+  .royal-hero-countdown {
+    margin-top: 1.6rem;
+  }
+
+  .festival-countdown-heading {
+    font-size: 0.55rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .festival-countdown-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* The face keeps its original artwork; only small story details move. */
+.avatar-living-details {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.avatar-hair-glimmer {
+  fill: none;
+  stroke: #e77766;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.12;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: avatar-hair-breathe 9s 1.1s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+.royal-avatar-hair {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.92;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: avatar-hair-unfurl 10s 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+.royal-avatar-hair-left {
+  -webkit-mask-image: radial-gradient(ellipse 13% 29% at 19% 63%, #000 41%, transparent 100%);
+  mask-image: radial-gradient(ellipse 13% 29% at 19% 63%, #000 41%, transparent 100%);
+  transform-origin: 32% 62%;
+}
+
+.royal-avatar-hair-right {
+  -webkit-mask-image: radial-gradient(ellipse 13% 29% at 81% 63%, #000 41%, transparent 100%);
+  mask-image: radial-gradient(ellipse 13% 29% at 81% 63%, #000 41%, transparent 100%);
+  transform-origin: 68% 62%;
+  animation-name: avatar-hair-unfurl-right;
+}
+
+.avatar-eyelid-opening,
+.avatar-eyelid-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  opacity: 0;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-eyelid-opening {
+  animation: avatar-eyes-awaken 1s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-eyelid-blink {
+  animation: avatar-living-blink 7.8s 2.2s linear infinite;
+}
+
+.avatar-brain-light {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-brain-light {
+  animation: avatar-brain-ignite 7s 1s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+.avatar-necklace-aura,
+.avatar-necklace-star,
+.avatar-bead-lights > *,
+.avatar-eye-light > *,
+.avatar-crown-base-gems > *,
+.avatar-crown-upper-gems > *,
+.avatar-crown-apex > * {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.avatar-necklace-aura,
+.avatar-necklace-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-necklace-aura,
+.royal-hero[data-guardian-motion="active"] .avatar-necklace-star {
+  animation: avatar-necklace-ignite 7s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-necklace-star {
+  animation-delay: 0.13s;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-bead-lights > * {
+  animation: avatar-gem-spark 7s 0.25s ease-in-out infinite;
+}
+
+.avatar-bead-lights > :nth-child(2),
+.avatar-bead-lights > :nth-child(5) { animation-delay: 0.42s !important; }
+.avatar-bead-lights > :nth-child(3),
+.avatar-bead-lights > :nth-child(6) { animation-delay: 0.59s !important; }
+
+.royal-hero[data-guardian-motion="active"] .avatar-eye-light > * {
+  animation: avatar-gem-spark 7s 0.78s ease-in-out infinite;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-crown-base-gems > * {
+  animation: avatar-gem-spark 7s 1.35s ease-in-out infinite;
+}
+
+.avatar-crown-base-gems > :nth-child(2) { animation-delay: 1.43s !important; }
+.avatar-crown-base-gems > :nth-child(3) { animation-delay: 1.51s !important; }
+.avatar-crown-base-gems > :nth-child(4) { animation-delay: 1.59s !important; }
+.avatar-crown-base-gems > :nth-child(5) { animation-delay: 1.67s !important; }
+.avatar-crown-base-gems > :nth-child(6) { animation-delay: 1.75s !important; }
+.avatar-crown-base-gems > :nth-child(7) { animation-delay: 1.83s !important; }
+
+.royal-hero[data-guardian-motion="active"] .avatar-crown-upper-gems > * {
+  animation: avatar-gem-spark 7s 1.85s ease-in-out infinite;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-crown-apex > * {
+  animation: avatar-gem-spark 7s 2.25s ease-in-out infinite;
+}
+
+.avatar-tear-shimmer {
+  opacity: 0;
+  animation: avatar-tear-travel 9.3s 2.5s ease-in-out infinite;
+}
+
+.avatar-tear-right {
+  animation-delay: 2.8s;
+}
+
+.avatar-locket {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+}
+
+.royal-hero[data-guardian-motion="active"] .avatar-locket {
+  animation: avatar-locket-arrive 650ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes avatar-eyes-awaken {
+  0%, 8% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  88% {
+    opacity: 1;
+    transform: scaleY(0.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.04);
+  }
+}
+
+@keyframes avatar-living-blink {
+  0%, 50%, 55%, 100% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  52%, 53% {
+    opacity: 0.95;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes avatar-brain-ignite {
+  0% { opacity: 0; }
+  8% { opacity: 0.24; }
+  26% { opacity: 0.1; }
+  52% { opacity: 0.15; }
+  100% { opacity: 0; }
+}
+
+@keyframes avatar-gem-spark {
+  0%, 3%, 24%, 100% { opacity: 0; }
+  8% { opacity: 0.82; }
+  15% { opacity: 0.43; }
+  20% { opacity: 0.12; }
+}
+
+@keyframes avatar-necklace-ignite {
+  0%, 22%, 100% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  8% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+  16% {
+    opacity: 0.24;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes avatar-hair-unfurl {
+  from { transform: translate3d(0, 0, 0) scaleX(1); }
+  to { transform: translate3d(-2px, -2px, 0) scaleX(1.045); }
+}
+
+@keyframes avatar-hair-unfurl-right {
+  from { transform: translate3d(0, 0, 0) scaleX(1); }
+  to { transform: translate3d(2px, -2px, 0) scaleX(1.045); }
+}
+
+@keyframes avatar-tear-travel {
+  0%, 39%, 70%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  44% {
+    opacity: 0.78;
+    transform: translate3d(0, 6px, 0);
+  }
+  62% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0);
+  }
+}
+
+@keyframes avatar-hair-breathe {
+  from {
+    opacity: 0.1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  to {
+    opacity: 0.32;
+    transform: translate3d(0, -4px, 0) scaleX(1.07);
+  }
+}
+
+@keyframes avatar-locket-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.royal-hero[data-guardian-motion="paused"] :is(
+  .avatar-hair-glimmer,
+  .royal-avatar-hair,
+  .avatar-tear-shimmer,
+  .avatar-locket
+) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-hair-glimmer,
+  .avatar-eyelid-opening,
+  .avatar-eyelid-blink,
+  .avatar-tear-shimmer,
+  .avatar-necklace-aura,
+  .avatar-necklace-star,
+  .avatar-bead-lights > *,
+  .avatar-eye-light > *,
+  .avatar-crown-base-gems > *,
+  .avatar-crown-upper-gems > *,
+  .avatar-crown-apex > *,
+  .avatar-brain-light {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .avatar-locket {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .royal-avatar-hair {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* A small two-step choice, readable at a glance instead of tiny all-caps bars. */
+.royal-hero .royal-hero-actions > .royal-hero-action {
+  display: flex;
+  min-height: 4.45rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.74rem 0.92rem 0.74rem 1.05rem;
+  border-radius: 0.72rem;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.royal-hero .royal-hero-action-primary {
+  border: 1px solid rgb(255 210 175 / 58%);
+  background: linear-gradient(112deg, #b2112c 0%, #d92234 55%, #8f1325 100%);
+  color: #fff8ed;
+  box-shadow: inset 0 1px 0 rgb(255 237 207 / 22%), 0 0.8rem 2.1rem rgb(83 10 17 / 28%);
+}
+
+.royal-hero .royal-hero-action-secondary {
+  border: 1px solid rgb(226 193 145 / 46%);
+  background: linear-gradient(110deg, rgb(18 13 17 / 87%), rgb(44 18 25 / 63%));
+  color: #f4e7d2;
+  box-shadow: inset 0 1px 0 rgb(255 243 219 / 5%);
+}
+
+.royal-hero-action-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.royal-hero-action-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.royal-hero-action-primary .royal-hero-action-eyebrow {
+  color: #ffe1d3;
+}
+
+.royal-hero-action-secondary .royal-hero-action-eyebrow {
+  color: #d9b988;
+}
+
+.royal-hero-action-copy strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.royal-hero-action > svg {
+  flex: 0 0 auto;
+  width: 1.22rem;
+  height: 1.22rem;
+  stroke-width: 1.8;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.royal-hero .royal-hero-action:active {
+  transform: scale(0.98);
+}
+
+.royal-hero .royal-hero-action:focus-visible {
+  outline: 2px solid #f5d69e;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .royal-hero .royal-hero-action:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: #ffe0b0;
+  }
+
+  .royal-hero .royal-hero-action:hover > svg {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+@media (max-width: 400px) {
+  .royal-hero-action-copy strong {
+    font-size: 1.34rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .royal-hero-decision {
+    margin-top: 0.45rem;
+  }
+
+  .royal-hero-decision-kicker {
+    margin-bottom: 0.5rem;
+  }
+
+  .royal-hero .royal-hero-actions > .royal-hero-action {
+    min-height: 4rem;
+    padding-block: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-hero .royal-hero-action,
+  .royal-hero .royal-hero-action > svg {
+    transition: none;
+  }
+}
+
+/* The chapter guide makes a long homepage easy to scan without removing any
+   programme, archive, or institute content. */
+.royal-home .home-chapter-guide {
+  position: relative;
+  z-index: 2;
+  padding: 1.1rem 1.25rem;
+  border-block: 1px solid rgb(216 188 134 / 23%);
+  background: linear-gradient(95deg, #180e13, #100d11 48%, #180d12);
+}
+
+.royal-home .home-chapter-guide-inner {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.9fr) repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 0;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.royal-home .home-chapter-guide-label {
+  color: #d9b989;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.royal-home .home-chapter-guide a {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem clamp(0.75rem, 1.6vw, 1.4rem);
+  border-left: 1px solid rgb(216 188 134 / 19%);
+  color: #f4ede4;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.royal-home .home-chapter-guide a span {
+  color: #d9b989;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.royal-home .home-chapter-guide a strong {
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.royal-home .home-chapter-guide a:focus-visible {
+  outline: 2px solid #d9b989;
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .royal-home .home-chapter-guide a:hover {
+    background: rgb(210 50 59 / 13%);
+    color: #fff;
+  }
+}
+
+.royal-home :is(#pillars, #events-preview, #rewind, #about) {
+  scroll-margin-top: 7rem;
+}
+
+/* Opaque gold chapter numerals were covering the supporting copy. Give each
+   numeral a deliberate column instead of leaving it as an absolute watermark. */
+.royal-home .home-section-note {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.royal-home .home-section-count {
+  position: static;
+  display: block;
+  color: #d7b886;
+  font-size: clamp(2.25rem, 3.3vw, 3.1rem);
+  line-height: 0.95;
+}
+
+.royal-home .home-section-note p {
+  max-width: 32rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.royal-home .home-section-kicker,
+.royal-home .home-world-eyebrow,
+.royal-home .home-stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.royal-home .home-world-eyebrow {
+  line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+  .royal-home .home-chapter-guide-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .royal-home .home-chapter-guide-label {
+    grid-column: 1 / -1;
+    padding: 0.35rem 0 0.65rem;
+  }
+
+  .royal-home .home-chapter-guide a {
+    min-height: 3.65rem;
+    padding: 0.55rem 0.7rem;
+    border-top: 1px solid rgb(216 188 134 / 19%);
+  }
+
+  .royal-home .home-chapter-guide a:nth-of-type(odd) {
+    border-left: 0;
+  }
+
+  .royal-home .home-chapter-guide a strong {
+    font-size: 0.875rem;
+  }
+
+  .royal-home .home-section-note {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding-left: 0;
+  }
+
+  .royal-home .home-section-count {
+    font-size: 2.35rem;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 639px) {
+  .royal-home .home-about-campus {
+    min-height: 23rem;
+  }
+
+  .royal-home .home-institute-panel dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .royal-home .home-institute-fact {
+    padding: 0.85rem;
+  }
+
+  .royal-home .home-institute-fact dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .royal-home .home-institute-fact dd {
+    overflow-wrap: anywhere;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .royal-home .home-world-editorial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .royal-home .home-world-card:first-child,
+  .royal-home .home-world-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .royal-home .home-world-card {
+    min-height: 18.5rem;
+  }
+
+  .royal-home .home-world-card:first-child,
+  .royal-home .home-world-card:last-child {
+    min-height: 21rem;
+  }
+
+  .royal-home .home-world-card > div:nth-of-type(2) {
+    min-height: inherit;
+    padding: 0.9rem;
+  }
+
+  .royal-home .home-world-card h3 {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+    line-height: 1.02;
+  }
+
+  .royal-home .home-world-card:first-child h3,
+  .royal-home .home-world-card:last-child h3 {
+    font-size: 2.35rem;
+  }
+
+  .royal-home .home-world-card .home-world-copy > p:last-child {
+    margin-top: 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.38;
+    color: #eee5e1;
+  }
+
+  .royal-home .home-world-card-rail {
+    display: none;
+  }
+
+  .royal-home .home-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .royal-home .home-stat-card {
+    min-height: 13.5rem;
+    padding: 1.1rem;
+  }
+
+  .royal-home .home-stat-card:nth-child(even) {
+    margin-left: -1px;
+  }
+
+  .royal-home .home-stat-card dd:nth-of-type(1) {
+    margin-top: 1.5rem;
+    font-size: clamp(2.7rem, 11vw, 3.6rem);
+  }
+
+  .royal-home .home-stat-card dd:nth-of-type(2) {
+    margin-top: 1rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 639px) {
+  .royal-home .home-event-ledger-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0.35rem 0.8rem;
+    padding: 0.85rem;
+  }
+
+  .royal-home .home-event-ledger-media {
+    grid-row: 1 / 3;
+    height: 100%;
+    min-height: 6rem;
+    aspect-ratio: auto;
+  }
+
+  .royal-home .home-event-ledger-row > :last-child {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .royal-home .home-event-ledger-row h3 {
+    font-size: clamp(1.22rem, 5.5vw, 1.6rem);
+    line-height: 1.07;
+  }
+
+  .royal-home .home-event-ledger-row > :last-child > span:first-child {
+    font-size: 1.15rem;
+  }
+
+  .royal-home .home-stat-card {
+    min-height: 12.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .royal-home .home-world-card {
+    min-height: 19rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-home .home-chapter-guide a {
+    transition: none;
+  }
+}
+
+/* Keep the laptop story and its actions together, with the guardian as the
+   dominant second column. The mobile composition is intentionally unchanged. */
+@media (min-width: 1024px) {
+  .royal-hero-masthead {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .royal-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    grid-template-areas: "copy portrait" "decision portrait";
+    grid-template-rows: min-content min-content;
+    align-content: center;
+    column-gap: clamp(2rem, 4vw, 5rem);
+    row-gap: 1.1rem;
+  }
+
+  .royal-hero-copy {
+    max-width: none;
+    padding: 0;
+    align-self: end;
+  }
+
+  .royal-hero .hero-guardian-heading {
+    font-size: clamp(3.2rem, 5.1vw, 5.35rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .royal-hero .hero-emblem-stage {
+    width: min(100%, calc(100svh - 15.5rem), 42rem);
+  }
+
+  .royal-hero-decision {
+    align-self: start;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .royal-hero-decision-kicker {
+    margin-bottom: 0.6rem;
+  }
+
+  .royal-hero-countdown {
+    margin-top: 1rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .royal-hero .royal-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .royal-hero .royal-hero-actions > .royal-hero-action {
+    min-height: 5.7rem;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .royal-hero-action-copy strong {
+    font-size: clamp(1.18rem, 1.5vw, 1.4rem);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .royal-hero .guardian-ambient-clouds {
+    position: absolute;
+    inset: -7%;
+    display: block;
+    pointer-events: none;
+    background: url("../../assets/guardian-black-clouds.webp") center / cover no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.2;
+    animation: guardian-ambient-drift 26s ease-in-out infinite alternate;
+  }
+
+  .royal-hero[data-guardian-motion="paused"] .guardian-ambient-clouds {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes guardian-ambient-drift {
+  from {
+    transform: translate3d(-1.8%, 0, 0) scale(1.03);
+  }
+  to {
+    transform: translate3d(1.8%, -1%, 0) scale(1.08);
+  }
+}
