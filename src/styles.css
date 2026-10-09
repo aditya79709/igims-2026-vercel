@@ -14070,12 +14070,6 @@ html[data-route-motion="revealing"] .site-route-transition > span {
     linear-gradient(135deg, #150e12, #0c0d11 68%, #101014);
 }
 
-.festival-page-shell--editorial.accommodation-migration-test .festival-page-masthead {
-  background:
-    linear-gradient(90deg, rgb(7 7 10 / 92%), rgb(7 7 10 / 70%)),
-    url("./assets/festival-imagery/room-960.webp") center / cover;
-}
-
 .festival-page-shell--editorial .festival-page-masthead::after {
   position: absolute;
   right: clamp(-12rem, 1vw, 3rem);

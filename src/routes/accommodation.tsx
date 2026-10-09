@@ -49,7 +49,6 @@ function AccommodationPage() {
 
   return (
     <PageShell
-      className="accommodation-migration-test"
       eyebrow="Stay on campus · CEREBREXIA 2026"
       title={accommodation.heading}
       description={accommodation.eligibility}
