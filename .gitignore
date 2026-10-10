@@ -46,3 +46,10 @@ recovery-keys/
 *.agekey
 *.identity
 *.pgpass
+
+# Local verification, screenshots and handoff exports are not website source.
+.unlazy/
+.unlazy-hook-state.json
+.playwright-cli/
+.claude/settings.local.json
+output/

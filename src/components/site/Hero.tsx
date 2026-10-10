@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-import partyAvatar from "@/assets/cerebrexia-avatar-royal.png";
-import partyAvatarLarge from "@/assets/cerebrexia-avatar-royal-1024.png";
-import partyAvatarMedium from "@/assets/cerebrexia-avatar-royal-768.png";
-import partyAvatarSmall from "@/assets/cerebrexia-avatar-royal-384.png";
-import closedEyesAvatar from "@/assets/cerebrexia-avatar-eyes-closed.png";
-import closedEyesAvatarMedium from "@/assets/cerebrexia-avatar-eyes-closed-768.png";
-import closedEyesAvatarSmall from "@/assets/cerebrexia-avatar-eyes-closed-384.png";
 import { GuardianScene } from "@/components/motion/GuardianScene";
-import { AvatarAwakening } from "@/components/motion/AvatarAwakening";
+import { RoyalAvatar } from "@/components/motion/RoyalAvatar";
 import "@/components/motion/festival-cinematics.css";
 import "@/components/motion/royal-home.css";
 import "@/components/motion/guardian-awakening.css";
@@ -20,12 +13,31 @@ import { additionalCtas, fest, heroActivities } from "@/data/festData";
 
 export function Hero() {
   const [active, setActive] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(true);
   const [artLoaded, setArtLoaded] = useState(false);
-  const [artSource, setArtSource] = useState("");
   const [awakened, setAwakened] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const emblemStageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sync = () =>
+      setOverlayOpen(
+        Boolean(
+          document.querySelector(
+            '.site-preloader, .site-mobile-menu.is-open, [role="dialog"][data-state="open"], dialog[open]',
+          ),
+        ),
+      );
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "open", "data-state"],
+    });
+    sync();
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const images = Array.from(
@@ -34,9 +46,6 @@ export function Hero() {
     if (!images.length) return;
     const markLoaded = () => {
       if (images.every((image) => image.complete && image.naturalWidth > 0)) {
-        setArtSource(
-          images.find((image) => image.classList.contains("hero-avatar-open"))?.currentSrc ?? "",
-        );
         setArtLoaded(true);
       }
     };
@@ -86,12 +95,11 @@ export function Hero() {
     <section
       ref={heroRef}
       id="hero"
-      data-motion={active && !motionPaused ? "active" : "paused"}
-      data-motion-paused={motionPaused}
+      data-motion={active ? "active" : "paused"}
       data-awakened={awakened ? "true" : "false"}
       className="hero-gothic hero-cinematic hero-guardian royal-hero relative flex min-h-[100svh] flex-col justify-center gap-6 overflow-hidden bg-background pb-36 pt-24 sm:gap-8 sm:pb-24"
     >
-      <GuardianScene heroRef={heroRef} stageRef={emblemStageRef} paused={motionPaused} />
+      <GuardianScene heroRef={heroRef} stageRef={emblemStageRef} />
 
       <div className="royal-hero-masthead relative z-10 flex flex-col items-center px-5 text-center animate-fade-up">
         <p className="guardian-institution text-[0.6rem] font-medium uppercase tracking-[0.5em] text-accent">
@@ -116,32 +124,10 @@ export function Hero() {
             className={`hero-emblem-stage is-static-art relative flex shrink-0 items-center justify-center ${artLoaded ? "is-art-loaded" : ""}`}
           >
             <div className="hero-guardian-art">
-              <span className="guardian-awakening-halo" aria-hidden="true" />
-              <div className="royal-avatar-float">
-                <img
-                  src={closedEyesAvatar}
-                  srcSet={`${closedEyesAvatarSmall} 384w, ${closedEyesAvatarMedium} 768w, ${closedEyesAvatar} 1254w`}
-                  sizes="(max-width: 767px) 75vw, (max-width: 1280px) 44vw, 576px"
-                  alt=""
-                  width={1254}
-                  height={1254}
-                  decoding="async"
-                  aria-hidden="true"
-                  className="hero-emblem-poster hero-avatar-frame hero-avatar-closed absolute inset-0 h-full w-full object-contain"
-                />
-                <img
-                  src={partyAvatar}
-                  srcSet={`${partyAvatarSmall} 384w, ${partyAvatarMedium} 768w, ${partyAvatarLarge} 1024w, ${partyAvatar} 1254w`}
-                  sizes="(max-width: 767px) 75vw, (max-width: 1280px) 44vw, 576px"
-                  alt="CEREBREXIA crowned-brain avatar"
-                  width={1254}
-                  height={1254}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="hero-emblem-poster hero-avatar-frame hero-avatar-open absolute inset-0 h-full w-full object-contain"
-                />
-                {artSource && <AvatarAwakening source={artSource} />}
-              </div>
+              <RoyalAvatar
+                paused={overlayOpen || !active || !awakened}
+                onArtLoad={() => setArtLoaded(true)}
+              />
             </div>
           </div>
         </div>
@@ -195,16 +181,6 @@ export function Hero() {
           <div className="royal-hero-countdown mt-8 w-full max-w-4xl">
             <Countdown />
           </div>
-          <button
-            type="button"
-            className="hero-motion-control"
-            onClick={() => setMotionPaused((paused) => !paused)}
-            aria-pressed={motionPaused}
-            aria-label={motionPaused ? "Play homepage animations" : "Pause homepage animations"}
-          >
-            {motionPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-            {motionPaused ? "Play animation" : "Pause animation"}
-          </button>
         </div>
       </div>
 

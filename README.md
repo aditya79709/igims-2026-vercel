@@ -37,6 +37,28 @@ npm run test:browser
 The production app is linked to Vercel project `published-cerebrexia-2026` and
 uses `https://www.cognitoresources.in.net`.
 
+### Automatic releases
+
+The source of truth is [aditya79709/igims-2026-vercel](https://github.com/aditya79709/igims-2026-vercel).
+Vercel automatically builds pushes to `main` and publishes a successful build
+to the existing live domain. This works from any authenticated computer or
+editor that pushes to this same repository. A failed build is not published.
+
+```sh
+git pull --ff-only origin main
+# Edit and verify the intended changes, then stage only those files.
+git add <changed-files>
+git commit -m "Describe the update"
+git push origin main
+```
+
+GitHub receives the commit first; Vercel then builds and deploys it. They do not
+update at the exact same instant. Other local clones still need to pull the
+new commit. Direct Vercel CLI uploads do not write changes back to GitHub, so
+use this Git workflow for releases. Keep credentials in private environment
+files or Vercel settings, never in a commit. Database records are not moved or
+overwritten by this source synchronisation.
+
 The controlled backend is Supabase project `yjlcqepuhhqxafuykbbz`. Authenticated
 delegate profiles are stored in `public.profiles`, and Delegate Registrations
 are stored in `public.registrations`. Row-level security limits delegates to
