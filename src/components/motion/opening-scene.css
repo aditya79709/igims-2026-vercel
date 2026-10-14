@@ -1,5 +1,6 @@
 .awakening-entrance {
   --entrance-duration: 3.2s;
+  --entrance-handoff: 480ms;
   --entrance-tempo: 0.4705882353; /* Original 6.8s choreography, tied to the progress clock. */
   position: fixed;
   inset: 0;
@@ -15,12 +16,14 @@
   color: #f5f0e9;
   background: #090a0e;
   isolation: isolate;
+  transition: opacity var(--entrance-handoff) linear;
 }
 .awakening-entrance::backdrop {
-  background: #090a0e;
+  /* The dialog owns the dark surface. An opaque backdrop would prevent the
+     homepage beneath it from appearing until the last frame. */
+  background: transparent;
 }
-.awakening-entrance-room,
-.awakening-entrance-canvas {
+.awakening-entrance-room {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -30,8 +33,27 @@
 .awakening-entrance-room {
   background-size: cover;
   background-position: center;
-  opacity: 0.32;
-  mask-image: radial-gradient(ellipse, #000 15%, transparent 80%);
+  opacity: 0.78;
+  transform: translateX(-2%) scale(1.12);
+}
+.awakening-entrance-cloud-front {
+  z-index: 2;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  opacity: 0.42;
+  mask-image: linear-gradient(#000, transparent 34%, transparent 66%, #000);
+}
+.awakening-entrance-fire {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.awakening-entrance:has(.awakening-entrance-fire[data-fire="native"]) .awakening-entrance-ignition {
+  visibility: hidden;
 }
 .awakening-entrance-content {
   --entrance-portrait-size: min(340px, 34svh, 54vw);
@@ -42,6 +64,8 @@
   justify-content: center;
   flex-direction: column;
   padding: max(24px, env(safe-area-inset-top)) 20px max(90px, env(safe-area-inset-bottom));
+  /* Clear the outgoing artwork before the homepage portrait appears. Their
+     different responsive positions must never produce double-image ghosts. */
 }
 .awakening-entrance-kicker {
   position: absolute;
@@ -108,7 +132,7 @@
   line-height: 1.1;
   margin: 8px 0 14px;
   letter-spacing: 0.04em;
-  background: linear-gradient(110deg, #ffe6b5, #f3ca83 35%, #fff0db 55%, #ff9d9b);
+  background: linear-gradient(110deg, #ffe6b5, #f3ca83 35%, #fff0db 70%, #c78962);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -119,29 +143,25 @@
   color: #c5b6af;
   letter-spacing: 0.1em;
 }
-.awakening-entrance-canvas {
-  z-index: 2;
-}
 .awakening-entrance-ignition {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   top: 50%;
   left: 50%;
-  width: min(44vw, 38svh);
+  width: min(62vw, 52svh);
   aspect-ratio: 1;
   pointer-events: none;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    transparent 43%,
-    #c84a2533 54%,
-    #ffd09a88 59%,
-    transparent 67%
+    transparent 34%,
+    #671b1570 47%,
+    #bf4228b0 56%,
+    #edac5de0 60%,
+    #7f251560 65%,
+    transparent 72%
   );
-  animation: entrance-ignition var(--entrance-duration) linear both;
-}
-.awakening-entrance[data-scene-ready="true"] .awakening-entrance-ignition {
-  visibility: hidden;
+  opacity: 0;
 }
 .awakening-entrance-sequence-label > span:first-child {
   min-height: 20px;
@@ -157,6 +177,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  transition: opacity 140ms ease-out;
 }
 .awakening-entrance-controls > span {
   font-size: 12px;
@@ -229,6 +250,18 @@
   outline: 2px solid #f3ca83;
   outline-offset: 4px;
 }
+.awakening-entrance[data-playing="true"] .awakening-entrance-room {
+  animation: entrance-room var(--entrance-duration) linear both;
+}
+.awakening-entrance[data-playing="true"] .awakening-entrance-cloud-front {
+  animation-name: entrance-cloud-front;
+}
+.awakening-entrance[data-playing="true"] .awakening-entrance-content {
+  animation: entrance-content-life var(--entrance-duration) linear both;
+}
+.awakening-entrance[data-playing="true"] .awakening-entrance-ignition {
+  animation: entrance-ignition var(--entrance-duration) linear both;
+}
 .awakening-entrance[data-playing="true"] .awakening-entrance-portrait {
   animation: entrance-portrait calc(1.8s * var(--entrance-tempo)) cubic-bezier(0.16, 1, 0.3, 1)
     forwards;
@@ -249,8 +282,20 @@
   animation: entrance-radiance var(--entrance-duration) ease-in-out both;
 }
 .awakening-entrance[data-leaving="true"] {
-  animation: entrance-handoff 150ms ease-in-out forwards;
-  pointer-events: none;
+  opacity: 0;
+}
+.awakening-entrance[data-leaving="true"] .awakening-entrance-controls {
+  opacity: 0;
+}
+@keyframes entrance-content-life {
+  0%,
+  77% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
 }
 @keyframes entrance-portrait {
   to {
@@ -281,20 +326,66 @@
     opacity: 0.18;
   }
 }
-@keyframes entrance-handoff {
+@keyframes entrance-room {
   to {
-    opacity: 0;
+    transform: translateX(2%) scale(1.07);
+  }
+}
+@keyframes entrance-cloud-front {
+  from {
+    transform: translate(2%, -1%) scale(1.05);
+  }
+  to {
+    transform: translate(-3%, 1%) scale(1.12);
   }
 }
 @keyframes entrance-ignition {
-  from {
+  0% {
     opacity: 0.8;
-    transform: translate(-50%, -50%) scale(0.16);
+    transform: translate(-50%, -50%) scale(0.08);
   }
-  to {
+  22% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  65% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(3.5);
+  }
+  80%,
+  100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(7);
+    transform: translate(-50%, -50%) scale(5);
   }
+}
+
+/* Static server-rendered content remains readable. Only an actual opening
+   hides the four hero groups; the reveal uses compositor-only transitions,
+   independent of the paused ambient-animation clock. */
+main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-masthead,
+main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-portrait,
+main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-copy,
+main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-decision {
+  transition:
+    opacity 360ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+main.royal-home.home-premium #hero[data-opening-phase="playing"] .royal-hero-masthead,
+main.royal-home.home-premium #hero[data-opening-phase="playing"] .royal-hero-portrait,
+main.royal-home.home-premium #hero[data-opening-phase="playing"] .royal-hero-copy,
+main.royal-home.home-premium #hero[data-opening-phase="playing"] .royal-hero-decision {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
+main.royal-home.home-premium #hero[data-opening-phase="revealing"] .royal-hero-portrait {
+  transition-delay: 40ms;
+}
+main.royal-home.home-premium #hero[data-opening-phase="revealing"] .royal-hero-copy {
+  transition-delay: 80ms;
+}
+main.royal-home.home-premium #hero[data-opening-phase="revealing"] .royal-hero-decision {
+  transition-delay: 120ms;
 }
 @media (max-width: 767px) {
   .awakening-entrance-content {
@@ -343,6 +434,14 @@
 @media (prefers-reduced-motion: reduce) {
   .awakening-entrance {
     display: none;
+  }
+  main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-masthead,
+  main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-portrait,
+  main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-copy,
+  main.royal-home.home-premium #hero[data-opening-phase] .royal-hero-decision {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 @media (forced-colors: active) {

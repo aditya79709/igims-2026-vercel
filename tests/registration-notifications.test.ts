@@ -1084,13 +1084,30 @@ test("registration welcome runs only from intentional links and always offers an
   assert.match(routeSource, /<RegistrationBatArrival \/>/);
   assert.match(batSource, /<dialog[\s\S]{0,200}aria-labelledby="bat-welcome-title"/);
   assert.match(batSource, /registration-bat-silhouette\.png/);
-  assert.match(batSource, /onCancel=\{\(\) => onFinish\(\)\}/);
-  assert.match(batSource, /onClick=\{onFinish\}[\s\S]{0,40}Skip intro/);
-  assert.match(batSource, /setTimeout\(finish, 4_800\)/);
+  assert.match(
+    batSource,
+    /onCancel=\{\(event\) => \{[\s\S]{0,100}event\.preventDefault\(\);[\s\S]{0,40}finish\(\)/,
+  );
+  assert.match(batSource, /onClick=\{finish\}[\s\S]{0,40}Skip intro/);
+  assert.match(batSource, /setTimeout\(finish, REGISTRATION_STORM_DURATION_MS\)/);
+  assert.match(batSource, /"--ink-begin": `\$\{begin\}s`/);
+  assert.match(batSource, /offsetPath: `path\("\$\{path\}"\)`/);
+  assert.match(batSource, /if \(reduced\.matches \|\| document\.hidden\)/);
   assert.match(batSource, /clearTimeout\(timer\)/);
   assert.match(batSource, /dialog\.close\(\)/);
+  assert.match(batSource, /if \(finishedRef\.current\) return/);
+  assert.match(batSource, /registrationWriting\.map/);
+  assert.match(
+    batSource,
+    /id="bat-welcome-ink"\s+gradientUnits="userSpaceOnUse"/,
+    "Horizontal pen strokes need a shared gradient coordinate system",
+  );
+  assert.doesNotMatch(batSource, /<text\b|bat-welcome-glyph/);
+  assert.match(batSource, /fest\.dateDisplay/);
+  assert.match(batSource, /import\.meta\.env\.DEV && new URLSearchParams/);
   assert.match(batSource, /prefers-reduced-motion: reduce/);
-  assert.match(batSource, /Welcome to[\s\S]*CEREBREXIA[\s\S]*Your story begins here/);
+  assert.match(batSource, /Welcome to the world of CEREBREXIA\./);
+  assert.doesNotMatch(batSource, /bat-welcome-avatar|cerebrexia-avatar-royal/);
   assert.match(launchSource, /cerebrexia-registration-launch-origin/);
   assert.match(launchSource, /closest<HTMLAnchorElement>\("a\[href\]"\)/);
   assert.match(launchSource, /url\.origin !== window\.location\.origin/);

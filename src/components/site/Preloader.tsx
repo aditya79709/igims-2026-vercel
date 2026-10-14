@@ -1,120 +1,136 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import avatar from "@/assets/cerebrexia-avatar-royal-1024.png";
-import avatarFull from "@/assets/cerebrexia-avatar-royal.png";
-import closedEyes from "@/assets/cerebrexia-avatar-eyes-closed.png";
+import avatar from "@/assets/cerebrexia-avatar-royal-384.png";
+import avatarLarge from "@/assets/cerebrexia-avatar-royal-768.png";
+import closedEyes from "@/assets/cerebrexia-avatar-eyes-closed-384.png";
+import closedEyesLarge from "@/assets/cerebrexia-avatar-eyes-closed-768.png";
 import clouds from "@/assets/guardian-black-clouds.webp";
 import { fest } from "@/data/festData";
-import { LoadingOrb } from "@/components/ui/loading-orb";
+import { createFireUnveil } from "@/components/motion/opening-fire";
+import {
+  OPENING_DURATION_MS,
+  OPENING_HANDOFF_MS,
+  OPENING_REVEAL_AT_MS,
+  openingProgress,
+  type OpeningPhase,
+} from "@/components/motion/opening-timeline";
 import "@/components/motion/opening-scene.css";
 
 const SEEN_KEY = "cerebrexia:entrance-seen";
-const OPENING_DURATION = 3_200;
 
 /** Presentation only. Never owns account, registration or payment state. */
-export function Preloader() {
+export function Preloader({ onPhaseChange }: { onPhaseChange?: (phase: OpeningPhase) => void }) {
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const [resourcesPending, setResourcesPending] = useState(true);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fireRef = useRef<HTMLCanvasElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const progressFillRef = useRef<HTMLSpanElement>(null);
   const progressMeterRef = useRef<HTMLDivElement>(null);
-  const dismiss = useCallback(() => setVisible(false), []);
+  const decisionRef = useRef<boolean | null>(null);
+  const dismiss = useCallback(() => {
+    setVisible(false);
+    onPhaseChange?.("ready");
+  }, [onPhaseChange]);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
-    const preview =
-      import.meta.env.DEV && new URLSearchParams(location.search).get("entrance") === "preview";
-    try {
-      if (!preview && sessionStorage.getItem(SEEN_KEY)) return;
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      // A blocked storage API must never prevent entry to the website.
+    // StrictMode replays effect setup in local development. Remember this
+    // mount's decision so our own seen-key write cannot unlock the hero early.
+    if (decisionRef.current === null) {
+      decisionRef.current = false;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) {
+        const preview =
+          import.meta.env.DEV && new URLSearchParams(location.search).get("entrance") === "preview";
+        try {
+          decisionRef.current = preview || !sessionStorage.getItem(SEEN_KEY);
+          if (decisionRef.current) sessionStorage.setItem(SEEN_KEY, "1");
+        } catch {
+          // Blocked storage must never prevent entry or break the decision.
+          decisionRef.current = true;
+        }
+      }
     }
-    setVisible(true);
-  }, []);
+    onPhaseChange?.(decisionRef.current ? "playing" : "ready");
+    if (decisionRef.current) setVisible(true);
+  }, [onPhaseChange]);
 
   useEffect(() => {
-    if (!visible || !dialogRef.current || !canvasRef.current) return;
+    if (!visible || !dialogRef.current) return;
     const dialog = dialogRef.current;
-    const canvas = canvasRef.current;
     const previousFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     let cancelled = false;
-    let dispose: (() => void) | undefined;
     let frame = 0;
     let lastProgress = -1;
-    let handoff = 0;
-    const startedAt = performance.now();
+    let revealing = false;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const skipForMotion = () => {
       if (reduced.matches) dismiss();
     };
     document.body.style.overflow = "hidden";
-    dialog.style.setProperty("--entrance-duration", `${OPENING_DURATION}ms`);
-    dialog.style.setProperty("--entrance-tempo", String(OPENING_DURATION / 6_800));
+    dialog.style.setProperty("--entrance-duration", `${OPENING_DURATION_MS}ms`);
+    dialog.style.setProperty("--entrance-handoff", `${OPENING_HANDOFF_MS}ms`);
+    dialog.style.setProperty("--entrance-tempo", String(OPENING_DURATION_MS / 6_800));
     dialog.showModal();
+    const fire = fireRef.current ? createFireUnveil(fireRef.current) : null;
     skipRef.current?.focus({ preventScroll: true });
+    const startedAt = performance.now();
     reduced.addEventListener("change", skipForMotion);
-    // One clock includes effect loading: visitors never wait, then wait again.
+    // Fire is selected before the clock starts. Cloud motion, the veil and
+    // progress stay on one timeline, without a late scene-readiness switch.
     setPlaying(true);
-    setResourcesPending(true);
     const progressAnimation = progressFillRef.current?.animate(
       [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-      { duration: OPENING_DURATION, easing: "linear", fill: "forwards" },
+      { duration: OPENING_DURATION_MS, easing: "linear", fill: "forwards" },
     );
     const tick = (now: number) => {
       if (cancelled) return;
       const elapsed = now - startedAt;
-      const fraction = Math.min(1, elapsed / OPENING_DURATION);
-      const value = Math.floor(fraction * 100);
+      const fraction = Math.min(1, elapsed / OPENING_DURATION_MS);
+      fire?.draw(fraction);
+      const value = openingProgress(elapsed);
       if (!progressAnimation && progressFillRef.current)
         progressFillRef.current.style.transform = `scaleX(${fraction})`;
       if (value !== lastProgress) {
         lastProgress = value;
-        if (progressRef.current) progressRef.current.textContent = String(value).padStart(2, "0");
+        // Mutate the existing text node instead of replacing children and
+        // waking every homepage dialog/overlay MutationObserver each frame.
+        if (progressRef.current?.firstChild)
+          progressRef.current.firstChild.nodeValue = String(value).padStart(2, "0");
         progressMeterRef.current?.setAttribute("aria-valuenow", String(value));
       }
-      if (elapsed >= OPENING_DURATION) {
+      if (!revealing && elapsed >= OPENING_REVEAL_AT_MS) {
+        revealing = true;
         setLeaving(true);
-        handoff = window.setTimeout(dismiss, 150);
-      } else {
+        onPhaseChange?.("revealing");
+      }
+      if (elapsed >= OPENING_DURATION_MS) dismiss();
+      else {
         frame = requestAnimationFrame(tick);
       }
     };
     frame = requestAnimationFrame(tick);
-    // Even a blocked chunk, image or GPU cannot strand a visitor.
-    const failSafe = window.setTimeout(dismiss, OPENING_DURATION + 400);
-    import("@/components/motion/opening-scene")
-      .then(async (module) => {
-        if (cancelled) return;
-        dispose = await module.createOpeningScene(canvas, startedAt, OPENING_DURATION, () => {
-          // Normal completion is owned by the progress clock; a graphics failure can skip it.
-          if (performance.now() - startedAt < OPENING_DURATION) dismiss();
-        });
-        if (cancelled) dispose();
-        else setResourcesPending(false);
-      })
-      .catch(() => {
-        if (!cancelled) dismiss();
-      });
+    // Hidden tabs, blocked images or a suspended frame loop never trap entry.
+    const failSafe = window.setTimeout(dismiss, OPENING_DURATION_MS + 200);
+    const onVisibility = () => {
+      if (document.hidden) dismiss();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       cancelled = true;
       clearTimeout(failSafe);
-      clearTimeout(handoff);
       cancelAnimationFrame(frame);
       progressAnimation?.cancel();
-      dispose?.();
+      fire?.dispose();
+      document.removeEventListener("visibilitychange", onVisibility);
       reduced.removeEventListener("change", skipForMotion);
       if (dialog.open) dialog.close();
       document.body.style.overflow = previousOverflow;
       if (previousFocus?.isConnected && previousFocus !== document.body)
         previousFocus.focus({ preventScroll: true });
     };
-  }, [visible, dismiss]);
+  }, [visible, dismiss, onPhaseChange]);
 
   if (!visible) return null;
   return (
@@ -123,7 +139,6 @@ export function Preloader() {
       className="site-preloader awakening-entrance"
       data-playing={playing}
       data-leaving={leaving}
-      data-scene-ready={!resourcesPending}
       aria-labelledby="awakening-title"
       onCancel={(event) => {
         event.preventDefault();
@@ -141,8 +156,8 @@ export function Preloader() {
           <span className="awakening-entrance-rays" aria-hidden="true" />
           <img
             src={avatar}
-            srcSet={`${avatar} 1024w, ${avatarFull} 1254w`}
-            sizes="(max-width: 767px) 52vw, 360px"
+            srcSet={`${avatar} 384w, ${avatarLarge} 768w`}
+            sizes="(max-width: 767px) 52vw, 340px"
             width={1254}
             height={1254}
             alt="CEREBREXIA crowned-brain avatar"
@@ -152,18 +167,24 @@ export function Preloader() {
           <img
             className="awakening-entrance-eyes"
             src={closedEyes}
+            srcSet={`${closedEyes} 384w, ${closedEyesLarge} 768w`}
+            sizes="(max-width: 767px) 52vw, 340px"
             width={1254}
             height={1254}
             alt=""
             aria-hidden="true"
+            decoding="async"
           />
           <img
             className="awakening-entrance-jewels"
             src={avatar}
-            width={1024}
-            height={1024}
+            srcSet={`${avatar} 384w, ${avatarLarge} 768w`}
+            sizes="(max-width: 767px) 52vw, 340px"
+            width={768}
+            height={768}
             alt=""
             aria-hidden="true"
+            decoding="async"
           />
         </div>
         <div className="awakening-entrance-copy">
@@ -173,14 +194,17 @@ export function Preloader() {
           <span>{fest.dateDisplay}</span>
         </div>
       </div>
-      <canvas ref={canvasRef} className="awakening-entrance-canvas" aria-hidden="true" />
       <span className="awakening-entrance-ignition" aria-hidden="true" />
+      <canvas ref={fireRef} className="awakening-entrance-fire" aria-hidden="true" />
+      <div
+        className="awakening-entrance-room awakening-entrance-cloud-front"
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${clouds})` }}
+      />
       <div className="awakening-entrance-controls">
         <div className="awakening-entrance-sequence">
           <div className="awakening-entrance-sequence-label">
-            <span className="inline-flex items-center gap-1.5">
-              {resourcesPending ? <LoadingOrb /> : null}Your festival awaits
-            </span>
+            <span>Your festival awaits</span>
             <span className="awakening-entrance-number" aria-hidden="true">
               <span ref={progressRef}>00</span>
               <small> / 100</small>

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { GuardianScene } from "@/components/motion/GuardianScene";
 import { RoyalAvatar } from "@/components/motion/RoyalAvatar";
+import type { OpeningPhase } from "@/components/motion/opening-timeline";
 import "@/components/motion/festival-cinematics.css";
 import "@/components/motion/royal-home.css";
 import "@/components/motion/guardian-awakening.css";
@@ -11,7 +12,7 @@ import "@/components/motion/guardian-awakening.css";
 import { Countdown } from "@/components/site/Countdown";
 import { additionalCtas, fest, heroActivities } from "@/data/festData";
 
-export function Hero() {
+export function Hero({ openingPhase = "ready" }: { openingPhase?: OpeningPhase }) {
   const [active, setActive] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(true);
   const [artLoaded, setArtLoaded] = useState(false);
@@ -55,21 +56,8 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    if (!active || !artLoaded || awakened) return;
-    let timer = 0;
-    const startAfterEntrance = () => {
-      if (document.querySelector(".site-preloader")) return;
-      observer.disconnect();
-      timer = window.setTimeout(() => setAwakened(true), 120);
-    };
-    const observer = new MutationObserver(startAfterEntrance);
-    observer.observe(document.body, { childList: true, subtree: true });
-    startAfterEntrance();
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
-    };
-  }, [active, artLoaded, awakened]);
+    if (active && artLoaded && !awakened && openingPhase === "ready") setAwakened(true);
+  }, [active, artLoaded, awakened, openingPhase]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -95,13 +83,18 @@ export function Hero() {
     <section
       ref={heroRef}
       id="hero"
-      data-motion={active ? "active" : "paused"}
+      data-opening-phase={openingPhase}
+      data-motion={active && !overlayOpen && openingPhase === "ready" ? "active" : "paused"}
       data-awakened={awakened ? "true" : "false"}
       className="hero-gothic hero-cinematic hero-guardian royal-hero relative flex min-h-[100svh] flex-col justify-center gap-6 overflow-hidden bg-background pb-36 pt-24 sm:gap-8 sm:pb-24"
     >
-      <GuardianScene heroRef={heroRef} stageRef={emblemStageRef} />
+      <GuardianScene
+        heroRef={heroRef}
+        stageRef={emblemStageRef}
+        paused={openingPhase !== "ready" || overlayOpen}
+      />
 
-      <div className="royal-hero-masthead relative z-10 flex flex-col items-center px-5 text-center animate-fade-up">
+      <div className="royal-hero-masthead relative z-10 flex flex-col items-center px-5 text-center">
         <p className="guardian-institution text-[0.6rem] font-medium uppercase tracking-[0.5em] text-accent">
           {fest.institution} presents
         </p>
@@ -125,6 +118,7 @@ export function Hero() {
           >
             <div className="hero-guardian-art">
               <RoyalAvatar
+                enabled={openingPhase === "ready"}
                 paused={overlayOpen || !active || !awakened}
                 onArtLoad={() => setArtLoaded(true)}
               />

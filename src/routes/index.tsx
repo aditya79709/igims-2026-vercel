@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import type { OpeningPhase } from "@/components/motion/opening-timeline";
 
 import { Navbar } from "@/components/site/Navbar";
 import { Preloader } from "@/components/site/Preloader";
@@ -37,13 +39,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [openingPhase, setOpeningPhase] = useState<OpeningPhase>("pending");
   return (
     <>
-      <Preloader />
+      <Preloader onPhaseChange={setOpeningPhase} />
       <Navbar />
       <main className="royal-home home-premium">
         {/* Beat 1 — the emblem appears */}
-        <Hero />
+        <Hero openingPhase={openingPhase} />
         <nav className="home-chapter-guide" aria-label="Explore CEREBREXIA homepage">
           <div className="home-chapter-guide-inner">
             <p className="home-chapter-guide-label">Find your way in</p>

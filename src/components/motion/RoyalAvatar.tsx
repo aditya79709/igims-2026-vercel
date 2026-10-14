@@ -7,6 +7,7 @@ type RoyalAvatarController = {
 };
 
 type Props = {
+  enabled?: boolean;
   assetBase?: string;
   paused?: boolean;
   onArtLoad?: () => void;
@@ -28,7 +29,12 @@ type AvatarModule = {
 };
 
 /** Interactive portrait. Animation settings never appear as customer controls. */
-export function RoyalAvatar({ assetBase = "/royal-avatar/", paused = false, onArtLoad }: Props) {
+export function RoyalAvatar({
+  assetBase = "/royal-avatar/",
+  enabled = true,
+  paused = false,
+  onArtLoad,
+}: Props) {
   const holder = useRef<HTMLDivElement>(null);
   const image = useRef<HTMLImageElement>(null);
   const controller = useRef<RoyalAvatarController | null>(null);
@@ -41,7 +47,7 @@ export function RoyalAvatar({ assetBase = "/royal-avatar/", paused = false, onAr
 
   useEffect(() => {
     const element = holder.current;
-    if (!element) return;
+    if (!element || !enabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let canceled = false;
     let instance: RoyalAvatarController | undefined;
     setReady(false);
@@ -76,13 +82,21 @@ export function RoyalAvatar({ assetBase = "/royal-avatar/", paused = false, onAr
       controller.current = instance;
       setReady(true);
     }
-    void mount();
+    // Keep the crisp poster throughout the opening and let the compositor
+    // finish the handoff before importing/compiling the interactive portrait.
+    let idle = 0;
+    let timer = 0;
+    if (typeof window.requestIdleCallback === "function")
+      idle = window.requestIdleCallback(() => void mount(), { timeout: 700 });
+    else timer = window.setTimeout(() => void mount(), 120);
     return () => {
       canceled = true;
+      if (idle) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
       controller.current = null;
       instance?.dispose();
     };
-  }, [directory]);
+  }, [directory, enabled]);
 
   useEffect(() => {
     if (paused) controller.current?.pause();
