@@ -86,7 +86,7 @@ export function AccountManager({
             <Users size={16} /> Account directory
           </p>
           <h2 id="accounts-heading" className="mt-2 font-display text-3xl text-foreground">
-            Signed-in accounts
+            Website accounts
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             Everyone with a website account appears here, even without a booking. Signing in is not

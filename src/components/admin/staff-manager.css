@@ -251,6 +251,7 @@
 }
 .staff-attendance-summary {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   align-items: center;
   border: 1px solid #3b8061;
@@ -261,6 +262,29 @@
 .staff-attendance-summary > strong {
   font-size: 36px;
   color: #8fe0b5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.staff-attendance-summary > span {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.staff-access-dialog {
+  max-height: calc(100dvh - 32px);
+  max-width: min(28rem, calc(100vw - 32px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.staff-access-dialog h2 {
+  padding-right: 44px;
+}
+.staff-secret strong {
+  overflow-wrap: anywhere;
+}
+.staff-access-dialog > button {
+  min-width: 44px;
+  min-height: 44px;
 }
 .staff-pagination {
   display: flex;

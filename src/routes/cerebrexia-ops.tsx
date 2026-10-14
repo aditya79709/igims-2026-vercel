@@ -45,6 +45,11 @@ import { AdminPagination } from "@/components/admin/AdminPagination";
 import { AdminOverviewAnalytics } from "@/components/admin/AdminOverviewAnalytics";
 import { AuditRecord } from "@/components/admin/AuditRecord";
 import { auditSearchQuery, auditTarget } from "@/components/admin/audit-presentation";
+import { canEnableMessage, messageDisplayStatus } from "@/components/admin/message-presentation";
+import {
+  localOperationsMessages,
+  localOperationsRegistrations,
+} from "@/components/admin/local-operations-fixtures";
 import { csvCell } from "@/lib/admin-records";
 import "@/components/admin/operations-workspace.css";
 import {
@@ -215,21 +220,8 @@ function createAdminPreviewData(): AdminData {
       },
       analyticsUnavailableReason: null,
     },
-    registrations: [],
-    announcements: [
-      {
-        id: "10000000-0000-4000-8000-000000000001",
-        message: "Registration operations are ready for the next delegate intake.",
-        tone: "success",
-        link_label: null,
-        link_url: null,
-        starts_at: yesterday,
-        ends_at: null,
-        is_active: true,
-        created_at: yesterday,
-        updated_at: yesterday,
-      },
-    ],
+    registrations: localOperationsRegistrations(now.toISOString()),
+    announcements: localOperationsMessages(now.getTime()),
     auditLog: [
       {
         id: "20000000-0000-4000-8000-000000000001",
@@ -907,7 +899,7 @@ function OverviewDashboard({
   onNavigate: (section: AdminSection) => void;
   onViewRegistration: (row: Registration) => void;
 }) {
-  const activeAnnouncement = announcements.find((item) => item.is_active);
+  const activeAnnouncement = announcements.find((item) => messageDisplayStatus(item) === "Live");
 
   return (
     <div className="mt-6 space-y-6">
@@ -1044,7 +1036,9 @@ function OverviewDashboard({
                 </p>
               </>
             ) : (
-              <p className="mt-3 text-sm text-muted-foreground">No active website announcement.</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                No website message is currently within its publication window.
+              </p>
             )}
           </section>
         </div>
@@ -1287,15 +1281,21 @@ function RegistrationManager({
         ))}
       </div>
 
-      <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-border bg-card xl:block">
-        <table className="w-full min-w-[1180px] text-left text-sm">
+      <p className="ops-scroll-hint hidden xl:block">
+        Select a delegate to view the full record. Scroll horizontally if needed.
+      </p>
+      <div
+        className="ops-registration-table mt-4 hidden overflow-x-auto rounded-2xl border border-border bg-card xl:block"
+        tabIndex={0}
+        role="region"
+        aria-label="Registration records table"
+      >
+        <table className="w-full min-w-[1000px] text-left text-sm">
           <thead className="border-b border-border bg-secondary/40 text-[0.56rem] uppercase tracking-[0.16em] text-muted-foreground">
             <tr>
               <th className="px-4 py-3">Delegate</th>
-              <th className="px-4 py-3">Participant</th>
               <th className="px-4 py-3">Contact</th>
-              <th className="px-4 py-3">Registration</th>
-              <th className="px-4 py-3">Profile</th>
+              <th className="px-4 py-3">Booking</th>
               <th className="px-4 py-3">Payment</th>
               <th className="px-4 py-3">Submitted</th>
               <th className="px-4 py-3">Actions</th>
@@ -2559,6 +2559,7 @@ function RegistrationDashboard({ data, onSignOut }: { data: AdminData; onSignOut
   const [onlineApprovalTarget, setOnlineApprovalTarget] = useState<Registration | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Registration | null>(null);
   const [deleting, setDeleting] = useState(false);
+
   const [notice, setNotice] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [lastRefreshedAt, setLastRefreshedAt] = useState(() => new Date());
@@ -2849,7 +2850,7 @@ function RegistrationDashboard({ data, onSignOut }: { data: AdminData; onSignOut
       />
 
       {previewMode ? (
-        <p className="mt-5 rounded-xl border border-sky-500/30 bg-sky-500/5 px-4 py-3 text-sm leading-relaxed text-foreground">
+        <p className="ops-preview-notice mt-5 rounded-xl border border-sky-500/30 bg-sky-500/5 px-4 py-3 text-sm leading-relaxed text-foreground">
           <strong>Local design preview.</strong> All records shown here are synthetic. Mutations and
           production data access remain disabled in this preview.
         </p>
@@ -3105,7 +3106,7 @@ function SystemHealthDashboard({
             Notification queue
           </p>
           <h3 className="mt-2 font-display text-2xl text-foreground">Delivery snapshot</h3>
-          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-2">
             <OverviewFact
               label={health.delivery.pendingIncludesProcessing ? "Pending + processing" : "Pending"}
               value={String(health.delivery.pending)}
@@ -3403,6 +3404,7 @@ function AnnouncementManager({
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Announcement | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [visibleMessages, setVisibleMessages] = useState(6);
 
   async function publish(event: React.FormEvent) {
     event.preventDefault();
@@ -3435,7 +3437,7 @@ function AnnouncementManager({
       setLinkLabel("");
       setLinkUrl("");
       setExpiresAt("");
-      onNotice("The website announcement is now live.");
+      onNotice(`Website message saved. Status: ${messageDisplayStatus(result.announcement)}.`);
     } catch {
       onNotice("The website announcement could not be published.");
     } finally {
@@ -3446,6 +3448,12 @@ function AnnouncementManager({
   async function toggle(item: Announcement) {
     if (previewMode) {
       onNotice("Local preview only. Website message changes are disabled.");
+      return;
+    }
+    if (!item.is_active && !canEnableMessage(item)) {
+      onNotice(
+        "This message is outside its publication window. Publish a new message with a current schedule.",
+      );
       return;
     }
     onNotice("");
@@ -3467,9 +3475,7 @@ function AnnouncementManager({
         ),
       );
       onAudit(result.auditEntry);
-      onNotice(
-        result.announcement.is_active ? "The announcement is live." : "The announcement is paused.",
-      );
+      onNotice(`Website message saved. Status: ${messageDisplayStatus(result.announcement)}.`);
     } catch {
       onNotice("The message status could not be confirmed. Refresh before trying again.");
     }
@@ -3517,7 +3523,7 @@ function AnnouncementManager({
               Publish an announcement
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              The newest active message appears securely across the public website.
+              A message appears publicly only when enabled and within its publication window.
             </p>
           </div>
         </div>
@@ -3596,13 +3602,13 @@ function AnnouncementManager({
         </form>
 
         <div className="mt-5 grid gap-3 lg:grid-cols-2">
-          {announcements.slice(0, 6).map((item) => (
+          {announcements.slice(0, visibleMessages).map((item) => (
             <article key={item.id} className="rounded-xl border border-border bg-background/55 p-4">
               <div className="flex items-start justify-between gap-3">
                 <span
-                  className={`rounded-full border px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${item.is_active ? "border-emerald-500/35 text-emerald-500" : "border-border text-muted-foreground"}`}
+                  className={`rounded-full border px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${messageDisplayStatus(item) === "Live" ? "border-emerald-500/35 text-emerald-500" : "border-border text-muted-foreground"}`}
                 >
-                  {item.is_active ? "Live" : "Inactive"}
+                  {messageDisplayStatus(item)}
                 </span>
                 <span className="text-[0.58rem] uppercase tracking-[0.14em] text-muted-foreground">
                   {item.tone}
@@ -3619,7 +3625,7 @@ function AnnouncementManager({
                   onClick={() => void toggle(item)}
                   className="min-h-10 rounded-lg border border-border px-3 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-foreground"
                 >
-                  {item.is_active ? "Pause" : "Make live"}
+                  {item.is_active ? "Pause" : "Enable message"}
                 </button>
                 <button
                   type="button"
@@ -3637,6 +3643,23 @@ function AnnouncementManager({
             </p>
           ) : null}
         </div>
+        {announcements.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+            <p>
+              Showing {Math.min(visibleMessages, announcements.length)} of {announcements.length}{" "}
+              recently loaded messages.
+            </p>
+            {visibleMessages < announcements.length && (
+              <button
+                type="button"
+                className="rounded-lg border border-border px-4 py-2 text-foreground"
+                onClick={() => setVisibleMessages((count) => count + 6)}
+              >
+                Show more messages
+              </button>
+            )}
+          </div>
+        )}
       </section>
       {deleteTarget ? (
         <ConfirmationDialog
@@ -3667,14 +3690,12 @@ function RegistrationTableRow({
         <button
           type="button"
           onClick={() => onView(row)}
-          className="font-mono text-xs text-primary underline-offset-4 hover:underline"
+          className="w-full text-left text-xs underline-offset-4 hover:underline"
         >
-          {row.delegate_id}
+          <span className="block font-mono text-primary">{row.delegate_id}</span>
+          <strong className="mt-2 block text-foreground">{row.full_name}</strong>
+          <span className="mt-1 block text-xs text-muted-foreground">{row.college}</span>
         </button>
-      </td>
-      <td className="px-4 py-4">
-        <strong className="block text-foreground">{row.full_name}</strong>
-        <span className="mt-1 block text-xs text-muted-foreground">{row.college}</span>
       </td>
       <td className="px-4 py-4 text-xs">
         <a className="block text-accent hover:underline" href={`mailto:${row.email}`}>
@@ -3698,16 +3719,17 @@ function RegistrationTableRow({
             Promo: {row.promo_code}
           </>
         ) : null}
-      </td>
-      <td className="max-w-sm px-4 py-4 text-xs leading-relaxed text-muted-foreground">
-        <ProfileSummary row={row} />
+        <details className="ops-row-details">
+          <summary>View profile</summary>
+          <div>
+            <ProfileSummary row={row} />
+          </div>
+        </details>
       </td>
       <td className="px-4 py-4">
-        <PaymentSummary row={row} updating={updating} onMarkPaid={onMarkPaid} />
+        <PaymentSummary row={row} updating={updating} onMarkPaid={onMarkPaid} compact />
       </td>
-      <td className="whitespace-nowrap px-4 py-4 text-xs text-muted-foreground">
-        {formatDate(row.created_at)}
-      </td>
+      <td className="px-4 py-4 text-xs text-muted-foreground">{formatDate(row.created_at)}</td>
       <td className="px-4 py-4">
         <RecordActions row={row} onDelete={onDelete} onView={onView} compact />
       </td>
@@ -3717,7 +3739,7 @@ function RegistrationTableRow({
 
 function RegistrationCard({ row, updating, onMarkPaid, onDelete, onView }: RegistrationViewProps) {
   return (
-    <article className="rounded-xl border border-border bg-card p-5">
+    <article className="ops-registration-card rounded-xl border border-border bg-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-mono text-xs text-primary">{row.delegate_id}</p>
@@ -3808,34 +3830,27 @@ function PaymentSummary({
   row,
   updating,
   onMarkPaid,
+  compact = false,
 }: {
   row: Registration;
   updating: boolean;
   onMarkPaid: (row: Registration) => void;
+  compact?: boolean;
 }) {
   const subtotal = registrationSubtotal(row.amount_due, row.discount_amount);
   const demo = row.payment_status === "test_paid" && row.payment_method === "not_required";
-  return (
+  const details = (
     <>
-      <span className="block text-[0.58rem] uppercase tracking-[0.15em] text-muted-foreground">
-        {paymentMethodLabel(row.payment_method, row.payment_status, row.amount_due)}
-      </span>
-      <PaymentBadge status={row.payment_status} demo={demo} />
-      {demo ? (
-        <span className="mt-2 block text-[0.58rem] font-bold uppercase tracking-[0.13em] text-amber-400">
-          Demo pass · do not admit
-        </span>
-      ) : null}
       <dl className="mt-2 space-y-1 text-xs">
-        <div className="flex justify-between gap-3 text-muted-foreground">
+        <div className="ops-price-line text-muted-foreground">
           <dt>Original subtotal</dt>
           <dd>{formatMoney(subtotal)}</dd>
         </div>
-        <div className="flex justify-between gap-3 text-muted-foreground">
+        <div className="ops-price-line text-muted-foreground">
           <dt>Discount</dt>
           <dd>−{formatMoney(row.discount_amount)}</dd>
         </div>
-        <div className="flex justify-between gap-3 font-semibold text-accent">
+        <div className="ops-price-line font-semibold text-accent">
           <dt>Final amount</dt>
           <dd>{formatMoney(row.amount_due)}</dd>
         </div>
@@ -3848,6 +3863,30 @@ function PaymentSummary({
             : (row.razorpay_payment_id ?? row.razorpay_order_id ?? "Not available")}
         </span>
       </div>
+    </>
+  );
+  return (
+    <>
+      <span className="block text-[0.58rem] uppercase tracking-[0.15em] text-muted-foreground">
+        {paymentMethodLabel(row.payment_method, row.payment_status, row.amount_due)}
+      </span>
+      <PaymentBadge status={row.payment_status} demo={demo} />
+      {demo ? (
+        <span className="mt-2 block text-[0.58rem] font-bold uppercase tracking-[0.13em] text-amber-400">
+          Demo pass · do not admit
+        </span>
+      ) : null}
+      {compact ? (
+        <>
+          <p className="mt-3 font-semibold text-accent">{formatMoney(row.amount_due)}</p>
+          <details className="ops-row-details">
+            <summary>Payment details</summary>
+            <div>{details}</div>
+          </details>
+        </>
+      ) : (
+        details
+      )}
       {row.payment_method === "cash" && row.payment_status === "pending" ? (
         <button
           type="button"
@@ -3935,6 +3974,39 @@ function RecordActions({
   );
 }
 
+// Keep keyboard navigation inside the topmost operational dialog.
+function handleDialogKey(event: KeyboardEvent, anchor: HTMLElement | null, onEscape: () => void) {
+  const dialog = anchor?.closest<HTMLElement>(".ops-dialog");
+  const dialogs = Array.from(document.querySelectorAll<HTMLElement>(".ops-dialog"));
+  const top = dialogs
+    .sort(
+      (a, b) =>
+        Number(getComputedStyle(a.parentElement!).zIndex) -
+        Number(getComputedStyle(b.parentElement!).zIndex),
+    )
+    .at(-1);
+  if (!dialog || dialog !== top) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    onEscape();
+  }
+  if (event.key !== "Tab") return;
+  const controls = Array.from(
+    dialog.querySelectorAll<HTMLElement>(
+      'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((node) => node.getClientRects().length > 0);
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
+}
+
 function RegistrationDetailDialog({
   registration,
   notifications,
@@ -3965,7 +4037,7 @@ function RegistrationDetailDialog({
     const previouslyFocused = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      handleDialogKey(event, closeButtonRef.current, onClose);
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -3984,12 +4056,12 @@ function RegistrationDetailDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-background/85 p-0 backdrop-blur-sm sm:items-center sm:p-5">
+    <div className="ops-dialog-overlay fixed inset-0 z-[90] flex items-center justify-center bg-background/85 px-4 backdrop-blur-sm">
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="registration-detail-title"
-        className="max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-t-3xl border border-border bg-card shadow-2xl sm:rounded-3xl"
+        className="ops-dialog ops-dialog--wide w-full rounded-2xl border border-border bg-card shadow-2xl"
       >
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-card/95 p-5 backdrop-blur sm:p-6">
           <div className="min-w-0">
@@ -4185,7 +4257,8 @@ function RegistrationDetailDialog({
                 ))}
                 {!notifications.length ? (
                   <p className="text-xs leading-relaxed text-muted-foreground">
-                    No delivery jobs are attached to this registration yet.
+                    No jobs for this registration appear in the recently loaded email queue. Search
+                    Email deliveries for older jobs.
                   </p>
                 ) : null}
               </div>
@@ -4269,9 +4342,7 @@ function DetailPrice({
   total?: boolean;
 }) {
   return (
-    <div
-      className={`flex items-center justify-between gap-4 ${total ? "border-t border-border pt-3" : ""}`}
-    >
+    <div className={`ops-price-line ${total ? "border-t border-border pt-3" : ""}`}>
       <dt className={total ? "font-semibold text-foreground" : "text-muted-foreground"}>{label}</dt>
       <dd className={total ? "font-display text-2xl text-accent" : "text-foreground"}>
         {negative && value ? "−" : ""}
@@ -4328,7 +4399,9 @@ function OnlinePaymentApprovalDialog({
     const previouslyFocused = document.activeElement as HTMLElement | null;
     paymentInputRef.current?.focus();
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && !saving) onCancel();
+      handleDialogKey(event, paymentInputRef.current, () => {
+        if (!saving) onCancel();
+      });
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -4344,12 +4417,12 @@ function OnlinePaymentApprovalDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-background/90 px-4 backdrop-blur-sm">
+    <div className="ops-dialog-overlay fixed inset-0 z-[120] flex items-center justify-center bg-background/90 px-4 backdrop-blur-sm">
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="online-payment-approval-title"
-        className="max-h-[94vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-emerald-500/30 bg-card p-6 shadow-2xl sm:p-7"
+        className="ops-dialog w-full rounded-2xl border border-emerald-500/30 bg-card p-6 shadow-2xl sm:p-7"
       >
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
           <ShieldCheck size={21} />
@@ -4509,7 +4582,9 @@ function ConfirmationDialog({
     const previouslyFocused = document.activeElement as HTMLElement | null;
     cancelButtonRef.current?.focus();
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && !busy) onCancel();
+      handleDialogKey(event, cancelButtonRef.current, () => {
+        if (!busy) onCancel();
+      });
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -4519,12 +4594,12 @@ function ConfirmationDialog({
   }, [busy, onCancel]);
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-background/88 px-4 backdrop-blur-sm">
+    <div className="ops-dialog-overlay fixed inset-0 z-[110] flex items-center justify-center bg-background/88 px-4 backdrop-blur-sm">
       <section
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirmation-dialog-title"
-        className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl"
+        className="ops-dialog w-full rounded-2xl border border-border bg-card p-6 shadow-2xl"
       >
         <span
           className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${
@@ -4587,7 +4662,9 @@ function DeleteRegistrationDialog({
     cancelButtonRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" && !deleting) onCancel();
+      handleDialogKey(event, cancelButtonRef.current, () => {
+        if (!deleting) onCancel();
+      });
     }
 
     document.addEventListener("keydown", handleKeyDown);
@@ -4599,7 +4676,7 @@ function DeleteRegistrationDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-background/85 px-4 backdrop-blur-sm"
+      className="ops-dialog-overlay fixed inset-0 z-[100] flex items-center justify-center bg-background/85 px-4 backdrop-blur-sm"
       role="presentation"
     >
       <section
@@ -4607,7 +4684,7 @@ function DeleteRegistrationDialog({
         aria-modal="true"
         aria-labelledby="delete-title"
         aria-describedby="delete-description"
-        className="w-full max-w-lg rounded-2xl border border-primary/45 bg-card p-6 shadow-2xl"
+        className="ops-dialog w-full rounded-2xl border border-primary/45 bg-card p-6 shadow-2xl"
       >
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Trash2 size={20} />

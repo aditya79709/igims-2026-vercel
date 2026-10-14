@@ -2,6 +2,8 @@ import { useId } from "react";
 import { Users, CircleDollarSign, TicketCheck, UserCheck } from "lucide-react";
 import {
   CartesianGrid,
+  Bar,
+  BarChart,
   Legend,
   Line,
   LineChart,
@@ -13,6 +15,10 @@ import {
 import type { AdminOverview } from "@/lib/admin-records";
 
 const number = new Intl.NumberFormat("en-IN");
+const axisNumber = new Intl.NumberFormat("en-IN", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
 const money = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -121,7 +127,7 @@ export function AdminOverviewAnalytics({ overview }: { overview: AdminOverview }
                 <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <LineChart
                     data={analytics.daily}
-                    margin={{ top: 12, right: 12, bottom: 4, left: -18 }}
+                    margin={{ top: 12, right: 12, bottom: 4, left: 0 }}
                     accessibilityLayer
                   >
                     <CartesianGrid stroke="#ffffff14" vertical={false} />
@@ -135,6 +141,8 @@ export function AdminOverviewAnalytics({ overview }: { overview: AdminOverview }
                       fontSize={12}
                     />
                     <YAxis
+                      width={60}
+                      tickFormatter={(value) => axisNumber.format(Number(value))}
                       allowDecimals={false}
                       stroke="#a9a5af"
                       tickLine={false}
@@ -142,6 +150,7 @@ export function AdminOverviewAnalytics({ overview }: { overview: AdminOverview }
                       fontSize={12}
                     />
                     <Tooltip
+                      formatter={(value, name) => [number.format(Number(value)), name]}
                       labelFormatter={(label) => dayLabel(String(label))}
                       contentStyle={{
                         background: "#19191f",
@@ -253,6 +262,81 @@ export function AdminOverviewAnalytics({ overview }: { overview: AdminOverview }
             stay attached to the booking.
           </p>
         </section>
+        {analytics && (
+          <section
+            className="ops-report-panel ops-revenue-panel"
+            aria-label="Daily recorded revenue"
+          >
+            <div className="ops-report-heading">
+              <div>
+                <p className="ops-eyebrow">Recorded payments</p>
+                <h3>Revenue over the last 30 days</h3>
+              </div>
+              <span className="ops-period">INR · IST</span>
+            </div>
+            <p className="ops-report-summary">
+              Grouped by confirmation date, not bank settlement. Exact values remain in View daily
+              figures.
+            </p>
+            <div
+              className="ops-trend-chart"
+              role="img"
+              aria-label="Daily recorded revenue in rupees. Exact values are in View daily figures above."
+            >
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                <BarChart
+                  data={analytics.daily}
+                  margin={{ top: 12, right: 12, bottom: 4, left: 0 }}
+                  accessibilityLayer
+                >
+                  <CartesianGrid stroke="#ffffff14" vertical={false} />
+                  <XAxis
+                    dataKey="date"
+                    tickFormatter={dayLabel}
+                    minTickGap={45}
+                    stroke="#a9a5af"
+                    tickLine={false}
+                    axisLine={false}
+                    fontSize={12}
+                  />
+                  <YAxis
+                    width={72}
+                    tickFormatter={(value) => `₹${axisNumber.format(Number(value))}`}
+                    stroke="#a9a5af"
+                    tickLine={false}
+                    axisLine={false}
+                    fontSize={12}
+                  />
+                  <Tooltip
+                    labelFormatter={(label) => dayLabel(String(label))}
+                    formatter={(value) => [money.format(Number(value)), "Recorded revenue"]}
+                    contentStyle={{
+                      background: "#19191f",
+                      border: "1px solid #ffffff25",
+                      borderRadius: 12,
+                      color: "#f5f2ed",
+                      fontSize: 13,
+                    }}
+                  />
+                  <Bar
+                    name="Recorded revenue"
+                    dataKey="revenue"
+                    fill="#d6bc86"
+                    radius={[3, 3, 0, 0]}
+                    maxBarSize={24}
+                    isAnimationActive={false}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            {analytics.undatedPaidRegistrations > 0 && (
+              <p className="ops-report-footnote">
+                {number.format(analytics.undatedPaidRegistrations)} paid bookings lack a
+                confirmation timestamp and cannot appear in this daily chart.
+              </p>
+            )}
+          </section>
+        )}
       </div>
 
       <details className="ops-definitions ops-data-details">

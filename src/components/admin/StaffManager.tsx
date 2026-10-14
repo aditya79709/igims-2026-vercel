@@ -662,7 +662,7 @@ export function StaffManager({ previewMode }: { previewMode: boolean }) {
           if (!open) setSecret(null);
         }}
       >
-        <DialogContent className="max-w-md">
+        <DialogContent className="staff-access-dialog max-w-md">
           <DialogHeader>
             <DialogTitle>Team login ready</DialogTitle>
             <DialogDescription>
