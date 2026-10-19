@@ -1,10 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Ticket } from "lucide-react";
 
 import { Archive2025Spotlight } from "@/components/site/Archive2025Spotlight";
 import { PageShell } from "@/components/site/PageShell";
 import { ProNightLineup } from "@/components/site/ProNightLineup";
 import { fest, pronites } from "@/data/festData";
 import { programmeImage } from "@/lib/programme-imagery";
+import "@/components/site/edition-events.css";
 
 const stage2025 = programmeImage("archive-stage");
 
@@ -29,6 +31,8 @@ export const Route = createFileRoute("/pronites")({
 function PronitesPage() {
   return (
     <PageShell
+      edition
+      className="edition-pronites"
       eyebrow="Pronites"
       title={pronites.heading}
       description={pronites.description}
@@ -37,7 +41,7 @@ function PronitesPage() {
           <img
             src={stage2025.src}
             srcSet={stage2025.srcSet}
-            sizes="(max-width: 767px) 100vw, 44vw"
+            sizes="(max-width: 767px) 100vw, 58vw"
             alt="The illuminated CEREBREXIA 2025 stage and fireworks at IGIMS Patna"
             width={1036}
             height={1382}
@@ -49,10 +53,15 @@ function PronitesPage() {
       editorial
     >
       <div id="overview" className="scroll-mt-28 space-y-10 lg:space-y-14">
-        <p className="rounded-xl border border-accent/40 bg-accent/5 px-6 py-5 text-sm leading-relaxed text-foreground">
-          Opening Night, Star Night and Pro Night are included with a confirmed Three-Day Delegate
-          Pass, subject to venue capacity and security verification.
-        </p>
+        <aside className="edition-night-admission">
+          <Ticket aria-hidden="true" />
+          <div>
+            <h2>One pass. Three evenings.</h2>
+            <p>Opening Night, Star Night and Pro Night are included with a confirmed Three-Day Delegate
+            Pass, subject to venue capacity and security verification.</p>
+          </div>
+          <Link to="/register">View Delegate Pass <ArrowRight aria-hidden="true" /></Link>
+        </aside>
 
         <section
           id="lineup-2026"
@@ -61,14 +70,14 @@ function PronitesPage() {
         >
           <div className="gilded-rule" />
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-primary">
+            <p className="edition-night-eyebrow">
               The next chapter · 2026
             </p>
             <h2
               id="lineup-2026-heading"
               className="mt-3 font-display text-4xl text-foreground sm:text-5xl"
             >
-              Three nights. Three expected voices.
+              Your nights at CEREBREXIA.
             </h2>
             <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-muted-foreground">
               The expected artist names are shown as text while promotional portraits remain

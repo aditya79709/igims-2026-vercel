@@ -10,7 +10,7 @@ const pillarImage: typeof programmeWorlds = {
   Informals: programmeWorlds.Informal,
 };
 
-export function Pillars() {
+export function Pillars({ cinematic = false }: { cinematic?: boolean }) {
   return (
     <section
       id="pillars"
@@ -56,7 +56,9 @@ export function Pillars() {
                   alt={pillarImage[p.title].alt}
                   loading="lazy"
                   decoding="async"
-                  sizes="(max-width: 359px) 100vw, (max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw"
+                  sizes={cinematic
+                    ? `(max-width: 539px) 100vw, (max-width: 1023px) ${i === 0 || i === 3 ? 100 : 50}vw, (max-width: 1280px) ${i === 1 || i === 2 ? 25 : 50}vw, ${i === 1 || i === 2 ? 320 : 640}px`
+                    : "(max-width: 359px) 100vw, (max-width: 639px) 50vw, (max-width: 1023px) 50vw, 33vw"}
                   width={1024}
                   height={640}
                   className="h-full w-full object-cover transition duration-[900ms] group-hover:scale-[1.055]"

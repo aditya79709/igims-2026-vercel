@@ -3,6 +3,7 @@ import { RegistrationCelebration } from "@/components/registration/RegistrationC
 import { passCanDisplayQr, passWalletKey } from "@/lib/pass-presentation";
 import "@/components/auth/pass-wallet.css";
 import localPassPreviewCss from "@/components/auth/local-pass-preview.css?url";
+import walletPartnerCss from "@/components/site/edition-wallet-partners.css?url";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import {
@@ -69,6 +70,7 @@ export const Route = createFileRoute("/profile")({
     links: [
       { rel: "canonical", href: "https://www.cognitoresources.in.net/profile" },
       ...(import.meta.env.DEV ? [{ rel: "stylesheet", href: localPassPreviewCss }] : []),
+      { rel: "stylesheet", href: walletPartnerCss },
     ],
   }),
   component: ProfilePage,
@@ -85,8 +87,9 @@ function ProfilePage() {
 
   return (
     <PageShell
-      className={import.meta.env.DEV ? "pass-wallet-page local-pass-preview" : "pass-wallet-page"}
-      eyebrow="Your secure account"
+      edition
+      className={`pass-wallet-page edition-wallet-page ${import.meta.env.DEV ? "local-pass-preview" : ""}`}
+      eyebrow="CEREBREXIA 2026 · Your account"
       title="My Pass"
       description="Your festival wallet. One place for your passes, entry QR and registration details."
       editorial
@@ -94,7 +97,20 @@ function ProfilePage() {
       {account.status === "loading" ? (
         <AccountLoading />
       ) : account.status === "signed-out" || account.status === "error" ? (
-        <GoogleSignInCard account={account} returnTo="/profile" />
+        <div className="edition-wallet-entry">
+          <aside className="edition-wallet-guide" aria-labelledby="wallet-guide-heading">
+            <span className="edition-wallet-guide-label"><TicketCheck size={20} aria-hidden="true" /> Your festival wallet</span>
+            <h2 id="wallet-guide-heading">Ready when<br />you arrive.</h2>
+            <p>Find your registration, check your access and keep your entry QR close at hand.</p>
+            <ol>
+              <li><span>01</span><div><strong>Choose your pass</strong><p>Each registration has its own details and status.</p></div></li>
+              <li><span>02</span><div><strong>Check your access</strong><p>See the Delegate Pass and events included in your registration.</p></div></li>
+              <li><span>03</span><div><strong>Present your QR</strong><p>Once confirmed, enlarge your QR at the gate and carry a valid ID.</p></div></li>
+            </ol>
+            <Link to="/register" className="edition-wallet-register">Need a pass? Register here <ArrowRight size={16} aria-hidden="true" /></Link>
+          </aside>
+          <GoogleSignInCard className="edition-wallet-signin" account={account} returnTo="/profile" />
+        </div>
       ) : account.user ? (
         <>
           <ProfileCompletionDialog
@@ -260,7 +276,8 @@ function ProfileDesignPreview() {
   }, []);
   return (
     <PageShell
-      className={import.meta.env.DEV ? "pass-wallet-page local-pass-preview" : "pass-wallet-page"}
+      edition
+      className={`pass-wallet-page edition-wallet-page ${import.meta.env.DEV ? "local-pass-preview" : ""}`}
       eyebrow="Your personal pass wallet"
       title="My Pass"
       description="Your festival, all in one place. Keep your QR ready and the rest is yours to experience."
@@ -294,6 +311,10 @@ function ProfileDesignPreview() {
         imageUrl={null}
       />
       <section id="ticket-wallet" className="pass-wallet-section">
+        <div className="edition-wallet-section-heading">
+          <div><p>Pass collection</p><h2>Your registrations</h2></div>
+          <p>Select a pass to see its details.</p>
+        </div>
         <PassWallet registrations={profilePreviewRegistrations} onRefresh={async () => undefined} />
       </section>
     </PageShell>
@@ -347,11 +368,10 @@ function PassWallet({
         <div className="profile-ticket-index-header flex items-center justify-between gap-3 px-2 pb-3 pt-1">
           <div>
             <p className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              Your passes
+              Choose a pass
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              {registrations.length} registration{registrations.length === 1 ? "" : "s"} · choose
-              below
+              {registrations.length} registration{registrations.length === 1 ? "" : "s"}. View one at a time.
             </p>
           </div>
           <TicketCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -379,6 +399,10 @@ function PassWallet({
                 onClick={() => {
                   setSelectedKey(key);
                   setShowAll(false);
+                  const details = document.getElementById("pass-details");
+                  if (window.innerWidth > 900 && details && details.getBoundingClientRect().top < 100) {
+                    details.scrollIntoView({ block: "start", behavior: "instant" });
+                  }
                 }}
                 data-status={registration.paymentStatus}
                 className={`profile-ticket-item rounded-xl border p-4 text-left transition ${
@@ -398,7 +422,7 @@ function PassWallet({
                   ) : null}
                   {active ? <span className="profile-ticket-selected">Selected</span> : null}
                 </div>
-                <p className="mt-2 line-clamp-2 text-sm font-semibold leading-relaxed text-foreground">
+                <p className="mt-2 text-sm font-semibold leading-relaxed text-foreground">
                   {registration.registrationType}
                 </p>
                 <p className="mt-2 font-mono text-[0.68rem] text-primary">
@@ -421,7 +445,7 @@ function PassWallet({
       </aside>
 
       <div id="pass-details" className="profile-ticket-stage min-w-0 space-y-6">
-        <p className="profile-ticket-selection" role="status">
+        <p className="profile-ticket-selection" role="status" aria-live="polite">
           {showAll
             ? `Showing all ${registrations.length} tickets`
             : `Showing pass ${registrations.length - registrations.indexOf(selected)} of ${registrations.length}`}
@@ -439,7 +463,7 @@ function PassWallet({
             <div className="profile-selected-ticket-bar flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
               <div>
                 <p className="text-[0.52rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  Basic registration · BR
+                  Registration details
                 </p>
                 <p className="mt-1 text-sm font-semibold text-foreground">
                   {registration.registrationType}

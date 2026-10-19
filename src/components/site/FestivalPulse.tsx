@@ -16,7 +16,7 @@ const moments = [
   },
 ] as const;
 
-export function FestivalPulse() {
+export function FestivalPulse({ cinematic = false }: { cinematic?: boolean }) {
   return (
     <section className="festival-pulse" aria-labelledby="festival-pulse-title">
       <div className="festival-pulse-inner">
@@ -38,7 +38,9 @@ export function FestivalPulse() {
               <img
                 src={moment.src}
                 srcSet={moment.srcSet}
-                sizes="(max-width: 639px) 50vw, 33vw"
+                sizes={cinematic
+                  ? `(max-width: 1023px) ${index === 0 ? 100 : 50}vw, (max-width: 1280px) 50vw, 640px`
+                  : "(max-width: 639px) 50vw, 33vw"}
                 alt={moment.alt}
                 loading="lazy"
                 decoding="async"

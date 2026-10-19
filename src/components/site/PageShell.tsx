@@ -10,6 +10,7 @@ export function PageShell({
   mastheadVisual,
   children,
   editorial = false,
+  edition = false,
   className = "",
 }: {
   eyebrow?: string;
@@ -18,11 +19,30 @@ export function PageShell({
   mastheadVisual?: ReactNode;
   children?: ReactNode;
   editorial?: boolean;
+  edition?: boolean;
   className?: string;
 }) {
+  const mastheadCopy = (
+    <>
+      {eyebrow && (
+        <p className="festival-page-eyebrow text-[0.65rem] uppercase tracking-[0.35em] text-primary">
+          {eyebrow}
+        </p>
+      )}
+      <h1 className="festival-page-title mt-4 font-display text-5xl tracking-wide text-foreground sm:text-6xl">
+        {title}
+      </h1>
+      {description && (
+        <p className="festival-page-description mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+      )}
+    </>
+  );
+
   return (
     <div
-      className={`festival-page-shell flex min-h-screen flex-col ${editorial ? "festival-page-shell--editorial" : ""} ${className}`}
+      className={`festival-page-shell flex min-h-screen flex-col ${edition ? "edition-page" : ""} ${editorial ? "festival-page-shell--editorial" : ""} ${className}`}
     >
       <Navbar />
       <main className="flex-1">
@@ -32,19 +52,7 @@ export function PageShell({
           <div
             className={`festival-page-masthead-inner mx-auto max-w-7xl animate-fade-up ${mastheadVisual ? "festival-page-masthead-inner--with-visual" : ""}`}
           >
-            {eyebrow && (
-              <p className="festival-page-eyebrow text-[0.65rem] uppercase tracking-[0.35em] text-primary">
-                {eyebrow}
-              </p>
-            )}
-            <h1 className="festival-page-title mt-4 font-display text-5xl tracking-wide text-foreground sm:text-6xl">
-              {title}
-            </h1>
-            {description && (
-              <p className="festival-page-description mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {description}
-              </p>
-            )}
+            {edition ? <div className="edition-masthead-copy">{mastheadCopy}</div> : mastheadCopy}
             {mastheadVisual && (
               <div className="festival-page-masthead-visual">{mastheadVisual}</div>
             )}

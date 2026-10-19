@@ -214,25 +214,25 @@ export function Sponsors() {
     <section id="sponsors" className="partnership-page relative overflow-hidden bg-[#070606] pb-24">
       <div className="partnership-hero-shell relative mx-auto max-w-[92rem] px-3 sm:px-5 lg:px-8">
         <div className="partnership-hero relative min-h-[42rem] overflow-hidden rounded-[1.5rem] border border-white/10 sm:min-h-[48rem] sm:rounded-[2rem] lg:min-h-[51rem]">
+          <figure className="edition-partner-hero-image">
           <img
             src={partnerStage.src}
             srcSet={partnerStage.srcSet}
             sizes="100vw"
-            alt={documentedVisibility.alt}
+            alt="The illuminated CEREBREXIA 2025 main stage at IGIMS Patna"
             decoding="async"
             width={1800}
             height={1200}
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover object-[54%_center]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,4,4,0.98)_0%,rgba(5,4,4,0.84)_43%,rgba(5,4,4,0.16)_78%,rgba(5,4,4,0.38)_100%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,5,5,0.2)_0%,rgba(6,5,5,0.1)_52%,rgba(6,5,5,0.95)_100%)]" />
-          <div className="partnership-hero-grain absolute inset-0 opacity-55" />
+            <figcaption><span>From the festival archive</span><strong>CEREBREXIA 2025 · IGIMS Patna</strong></figcaption>
+          </figure>
 
-          <div className="relative z-10 flex min-h-[42rem] flex-col justify-between p-5 sm:min-h-[48rem] sm:p-9 lg:min-h-[51rem] lg:p-14">
+          <div className="edition-partner-hero-copy relative z-10 flex min-h-[42rem] flex-col justify-between p-5 sm:min-h-[48rem] sm:p-9 lg:min-h-[51rem] lg:p-14">
             <div className="flex flex-wrap items-center justify-between gap-3 text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-white/65">
               <span className="inline-flex items-center gap-2">
-                <CircleDot size={13} className="text-[#d8b878]" /> Partnership platform
+                <CircleDot size={13} className="text-[#d8b878]" /> Partnerships
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-black/30 px-3 py-2 backdrop-blur-sm">
                 CEREBREXIA 2026 · IGIMS Patna
@@ -248,12 +248,12 @@ export function Sponsors() {
                 className="max-w-4xl font-display text-[clamp(3.35rem,8.2vw,8.4rem)] leading-[0.78] tracking-[-0.035em] text-[#f3efe8]"
               >
                 Partner with
-                <span className="block pl-[0.18em] italic text-[#d8b878]">CEREBREXIA.</span>
+                <span className="edition-partner-wordmark block text-[#d8b878]">CEREBREXIA.</span>
               </h1>
               <p className="mt-8 max-w-2xl text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
-                Build meaningful engagement with a dynamic medical-student community through
-                thoughtfully designed live experiences, programme associations and documented
-                festival storytelling.
+                Be part of the annual festival at IGIMS Patna. Explore campus experiences,
+                programme partnerships and stories that connect your organisation with a
+                medical-student community.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
@@ -271,7 +271,7 @@ export function Sponsors() {
               </div>
             </div>
 
-            <div className="absolute inset-x-5 bottom-5 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:inset-x-9 sm:bottom-8 sm:grid-cols-3 lg:inset-x-14">
+            <div className="edition-partner-hero-facts absolute inset-x-5 bottom-5 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:inset-x-9 sm:bottom-8 sm:grid-cols-3 lg:inset-x-14">
               <div className="bg-black/65 px-4 py-4 backdrop-blur-md sm:px-5">
                 <span className="flex items-center gap-2 text-[0.56rem] uppercase tracking-[0.2em] text-white/45">
                   <MapPin size={13} className="text-[#d8b878]" /> Institution
@@ -302,6 +302,12 @@ export function Sponsors() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
+        <nav className="edition-partner-jump" aria-label="Partnership page sections">
+          <a href="#partnership-opportunity-heading">Why partner <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#rewind-partnership-heading">Festival archive <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#possibilities-heading">Partnership formats <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#sponsor-enquiry">Make an enquiry <ArrowRight size={15} aria-hidden="true" /></a>
+        </nav>
         <section className="py-24 sm:py-32" aria-labelledby="partnership-opportunity-heading">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <header className="reveal-on-scroll lg:sticky lg:top-28 lg:self-start">
@@ -312,11 +318,11 @@ export function Sponsors() {
                 id="partnership-opportunity-heading"
                 className="mt-5 max-w-xl font-display text-5xl leading-[0.92] tracking-[-0.02em] text-[#f3efe8] sm:text-6xl"
               >
-                A campus platform with more than one conversation.
+                A shared stage for medicine and culture.
               </h2>
               <p className="mt-6 max-w-lg text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
                 CEREBREXIA brings academic life, live culture, sport and creativity together at
-                IGIMS Patna. Partnerships are developed for relevance—not added as decoration.
+                IGIMS Patna. Find a programme and audience that suit your organisation.
               </p>
             </header>
 
@@ -365,7 +371,7 @@ export function Sponsors() {
           <header className="reveal-on-scroll flex flex-col gap-7 border-t border-white/10 pt-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="partnership-kicker text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-[#d8b878]">
-                Evidence, not placeholders
+                The festival in photographs
               </p>
               <h2
                 id="rewind-partnership-heading"
@@ -375,8 +381,8 @@ export function Sponsors() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-7 text-white/50">
-              Original photographs from the CEREBREXIA archive—presented with factual captions and
-              without reconstructed scenes.
+              On stage, in the crowd and on the ground. Original photographs from
+              the CEREBREXIA 2025 archive.
             </p>
           </header>
 
@@ -397,7 +403,7 @@ export function Sponsors() {
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_38%,rgba(5,4,4,0.94)_100%)]" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <span className="text-[0.55rem] font-semibold uppercase tracking-[0.21em] text-[#d8b878]">
-                    {shot.label} · {shot.filename}
+                    {shot.label} · 2025
                   </span>
                   <p className="mt-2 max-w-xl text-xs leading-5 text-white/72 sm:text-sm">
                     {shot.caption}
@@ -513,7 +519,7 @@ export function Sponsors() {
                 </h2>
               </div>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d8b878]/25 px-4 py-2 text-[0.57rem] font-semibold uppercase tracking-[0.18em] text-[#d8b878]">
-                <ShieldCheck size={14} /> Evidence-gated
+                <ShieldCheck size={14} /> Official announcements
               </span>
             </div>
 

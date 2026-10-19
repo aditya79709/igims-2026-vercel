@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Check, Plus, Search, Ticket, X } from "lucide-react";
 
@@ -11,11 +11,11 @@ import { toggleEventBasket } from "@/lib/event-basket";
 import { eventArtwork, eventArtworkSmall } from "@/lib/event-artwork";
 import { programmeWorlds } from "@/lib/programme-imagery";
 import "@/components/site/event-basket.css";
+import "@/components/site/edition-events.css";
 import {
   eventCatalogue,
   eventCategories,
   eventParticipationFee,
-  PREMIUM_EVENT_FEE_INR,
   STANDARD_EVENT_FEE_INR,
   type CatalogueEvent,
 } from "@/data/eventCatalogue";
@@ -133,40 +133,24 @@ function EventsPage() {
     setQuery("");
   };
 
-  const handleHeroPointer = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === "touch" || !window.matchMedia("(hover: hover)").matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    event.currentTarget.style.setProperty("--events-parallax-x", x.toFixed(3));
-    event.currentTarget.style.setProperty("--events-parallax-y", y.toFixed(3));
-  };
-
-  const resetHeroPointer = (event: PointerEvent<HTMLElement>) => {
-    event.currentTarget.style.setProperty("--events-parallax-x", "0");
-    event.currentTarget.style.setProperty("--events-parallax-y", "0");
-  };
-
   return (
-    <div className={`events-universe ${showTray ? "has-registration-tray" : ""}`}>
+    <div className={`events-universe edition-events ${showTray ? "has-registration-tray" : ""}`}>
       <Navbar />
       <WhatsAppEventHelp raisedAboveTray={showTray} />
       <main>
         <section
           className="events-hero"
           aria-labelledby="events-heading"
-          onPointerMove={handleHeroPointer}
-          onPointerLeave={resetHeroPointer}
         >
           <div className="events-hero-ambient" aria-hidden="true" />
           <div className="events-hero-inner">
             <div className="events-hero-copy">
               <p className="events-kicker">
-                <span /> CEREBREXIA 2026 · THE LINE-UP
+                <span /> The 2026 programme
               </p>
               <h1 id="events-heading">
-                Almanac
-                <span>of Events</span>
+                Find your{" "}
+                <span>stage.</span>
               </h1>
               <p className="events-hero-intro">{description}</p>
               <p className="events-imagery-note">
@@ -181,7 +165,7 @@ function EventsPage() {
                 </div>
                 <div>
                   <strong>{eventCategories.length}</strong>
-                  <span>Worlds</span>
+                  <span>Categories</span>
                 </div>
                 <div>
                   <strong>03</strong>
@@ -194,7 +178,7 @@ function EventsPage() {
                   Explore the catalogue <ArrowDown aria-hidden="true" />
                 </a>
                 <Link to="/register" search={registrationSearch} className="events-text-action">
-                  View BR <ArrowRight aria-hidden="true" />
+                  Delegate registration <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -217,7 +201,7 @@ function EventsPage() {
                         ? `${eventArtworkSmall[event.id]} 480w, ${eventArtwork[event.id]} 960w`
                         : undefined
                     }
-                    sizes="(max-width: 767px) 42vw, 320px"
+                    sizes="(max-width: 767px) 44vw, 24vw"
                     alt={`Illustrative photo for ${event.name}, a ${event.category} event`}
                     width={1024}
                     height={640}
@@ -257,12 +241,10 @@ function EventsPage() {
           <div className="events-section-heading">
             <div>
               <p className="events-kicker">
-                <span /> CHOOSE YOUR WORLD
+                <span /> Browse the catalogue
               </p>
               <h2>
-                Six disciplines.
-                <br />
-                One electric programme.
+                A place for every talent.
               </h2>
             </div>
             <p>
@@ -323,7 +305,7 @@ function EventsPage() {
               )}
             </div>
             <div className="events-command-status" aria-live="polite">
-              <span>{active === "All" ? "All worlds" : active}</span>
+              <span>{active === "All" ? "All categories" : active}</span>
               <strong>
                 {filtered.length} <small>/ {eventCatalogue.length}</small>
               </strong>
@@ -396,7 +378,7 @@ function EventsPage() {
             </div>
             <div className="events-finale-copy">
               <p className="events-kicker">
-                <span /> YOUR CEREBREXIA
+                <span /> Your CEREBREXIA
               </p>
               <h2 id="events-finale-title">
                 Three days.
@@ -409,7 +391,7 @@ function EventsPage() {
                 payment.
               </p>
               <Link to="/register" search={registrationSearch} className="events-primary-action">
-                View BR <ArrowRight aria-hidden="true" />
+                Delegate registration <ArrowRight aria-hidden="true" />
               </Link>
             </div>
           </section>
@@ -436,9 +418,9 @@ function EventsPage() {
           to="/register"
           search={registrationSearch}
           tabIndex={showTray ? 0 : -1}
-          aria-label="View BR — Basic Registration"
+          aria-label="Review your registration"
         >
-          View BR <ArrowRight aria-hidden="true" />
+          Review selection <ArrowRight aria-hidden="true" />
         </Link>
       </aside>
 
@@ -458,39 +440,12 @@ function EventCard({
   selected: boolean;
   onToggle: () => void;
 }) {
-  const handlePointerMove = (pointerEvent: PointerEvent<HTMLElement>) => {
-    if (
-      pointerEvent.pointerType === "touch" ||
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ) {
-      return;
-    }
-    const rect = pointerEvent.currentTarget.getBoundingClientRect();
-    const x = (pointerEvent.clientX - rect.left) / rect.width;
-    const y = (pointerEvent.clientY - rect.top) / rect.height;
-    const style = pointerEvent.currentTarget.style;
-    style.setProperty("--card-tilt-y", `${((x - 0.5) * 4).toFixed(2)}deg`);
-    style.setProperty("--card-tilt-x", `${((0.5 - y) * 4).toFixed(2)}deg`);
-  };
-
-  const resetPointer = (pointerEvent: PointerEvent<HTMLElement>) => {
-    const style = pointerEvent.currentTarget.style;
-    style.setProperty("--card-tilt-y", "0deg");
-    style.setProperty("--card-tilt-x", "0deg");
-  };
-
   return (
-    <article
-      className="events-card"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
-      style={
-        {
-          "--card-tilt-x": "0deg",
-          "--card-tilt-y": "0deg",
-        } as CSSProperties
-      }
-    >
+    <article id={`event-${event.id}`} className="events-card" data-selected={selected} style={{ scrollMarginTop: "200px" }}>
+      <header className="events-card-heading">
+        <span className="edition-event-category">{event.category}</span>
+        <h2>{event.name}</h2>
+      </header>
       <div className="events-card-media">
         <img
           src={eventArtwork[event.id] ?? categoryImage[event.category]}
@@ -503,15 +458,13 @@ function EventCard({
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "auto"}
           decoding="async"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 599px) 100vw, (max-width: 1199px) 50vw, 33vw"
           width={1024}
           height={640}
         />
-        <span className="events-card-category">{event.category}</span>
-        <span className="events-card-price">₹{eventParticipationFee(event)}</span>
+        {selected && <span className="events-image-selected"><Check size={14} aria-hidden="true" /> In your selection</span>}
       </div>
       <div className="events-card-copy">
-        <h2>{event.name}</h2>
         <p>{event.description}</p>
         <div className="events-card-footer">
           <span>Participation fee · ₹{eventParticipationFee(event)}</span>
@@ -522,8 +475,8 @@ function EventCard({
             aria-label={`${selected ? "Remove" : "Add"} ${event.name} ${selected ? "from" : "to"} registration`}
             onClick={onToggle}
           >
-            {selected ? "Added" : "Add event"}{" "}
-            {selected ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}
+            {selected ? "Added" : "Add"}{" "}
+            <span key={String(selected)} className="events-selection-icon">{selected ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}</span>
           </button>
         </div>
       </div>

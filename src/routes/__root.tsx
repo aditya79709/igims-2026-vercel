@@ -11,6 +11,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import imageryCss from "@/components/site/festival-imagery.css?url";
+import editionCss from "@/components/site/edition.css?url";
+import cinematicCss from "@/components/site/edition-cinematic.css?url";
+import galleryCss from "@/components/site/edition-gallery.css?url";
+import mobileNavCss from "@/components/site/edition-mobile-nav.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteAnnouncement } from "@/components/site/SiteAnnouncement";
 import { MotionOrchestrator } from "@/components/site/MotionOrchestrator";
@@ -118,6 +122,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: imageryCss },
+      { rel: "stylesheet", href: editionCss },
+      { rel: "stylesheet", href: cinematicCss },
+      { rel: "stylesheet", href: galleryCss },
+      { rel: "stylesheet", href: mobileNavCss },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon-royal.png", type: "image/png" },
     ],

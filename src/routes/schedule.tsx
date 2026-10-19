@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 import { fest, schedule } from "@/data/festData";
+import visitCss from "@/components/site/edition-visit.css?url";
 
 const title = `Schedule | ${fest.name}`;
 const description = `The day-by-day timeline of ${fest.name} at ${fest.institution}.`;
@@ -19,14 +20,14 @@ export const Route = createFileRoute("/schedule")({
       { property: "og:url", content: "/schedule" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/schedule" }],
+    links: [{ rel: "canonical", href: "/schedule" }, { rel: "stylesheet", href: visitCss }],
   }),
   component: SchedulePage,
 });
 
 function SchedulePage() {
   return (
-    <div className="schedule-page flex min-h-screen flex-col">
+    <div className="schedule-page edition-schedule flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
         <section className="schedule-hero">
@@ -47,8 +48,8 @@ function SchedulePage() {
             <div className="schedule-status-card" aria-label="Schedule publication status">
               <span className="schedule-status-pulse" aria-hidden="true" />
               <span>
-                <small>Publication status</small>
-                <strong>To be announced</strong>
+                <small>Official timings</small>
+                <strong>Awaiting the programme release</strong>
               </span>
             </div>
           </div>
@@ -61,7 +62,7 @@ function SchedulePage() {
                 <span className="schedule-icon-frame" aria-hidden="true">
                   <BellRing />
                 </span>
-                <p className="schedule-kicker">Worth the wait</p>
+                <p className="schedule-kicker">Plan your three days</p>
                 <h2 id="schedule-awaiting-title">The timeline is taking shape.</h2>
                 <p>{schedule.emptyState}</p>
                 <p className="schedule-awaiting-note">
@@ -82,10 +83,10 @@ function SchedulePage() {
               <div className="schedule-day-stack" aria-label="Three-day schedule preview">
                 {["01", "02", "03"].map((day, index) => (
                   <article key={day} className="schedule-day-card">
-                    <span className="schedule-day-number">{day}</span>
+                    <span className="schedule-day-number">{18 + index}<small>December</small></span>
                     <span>
                       <small>Festival day {index + 1}</small>
-                      <strong>Programme to be announced</strong>
+                      <strong>Timings will appear here</strong>
                     </span>
                     <MapPin aria-hidden="true" />
                   </article>

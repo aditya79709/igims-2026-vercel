@@ -62,13 +62,13 @@ const utilityNavLinks = [
   {
     label: "Partner With Us",
     to: "/partner-with-us",
-    eyebrow: "Collaborate",
+    eyebrow: "For partners",
     icon: Handshake,
   },
   {
     label: "My Pass",
     to: "/profile",
-    eyebrow: "Delegate wallet",
+    eyebrow: "Your tickets",
     icon: TicketCheck,
   },
 ] as const;
@@ -414,7 +414,7 @@ export function Navbar() {
         <div className="site-mobile-menu-heading">
           <div>
             <p>CEREBREXIA 2026</p>
-            <span>Navigate the festival</span>
+            <span>Festival guide</span>
           </div>
           <span className="site-mobile-menu-date">
             <CalendarDays aria-hidden="true" />

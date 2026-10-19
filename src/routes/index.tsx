@@ -22,6 +22,9 @@ import { seo } from "@/data/festData";
 import "@/components/site/home-premium.css";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { visual?: "original" } => ({
+    visual: search.visual === "original" ? "original" : undefined,
+  }),
   head: () => ({
     meta: [
       { title: seo.title },
@@ -40,19 +43,27 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [openingPhase, setOpeningPhase] = useState<OpeningPhase>("pending");
+  const { visual } = Route.useSearch();
+  const immersive = visual !== "original";
   return (
     <>
       <Preloader onPhaseChange={setOpeningPhase} />
       <Navbar />
-      <main className="royal-home home-premium">
+      <main className={`royal-home home-premium edition-home ${immersive ? "edition-cinematic" : ""}`}>
         {/* Beat 1 — the emblem appears */}
-        <Hero openingPhase={openingPhase} />
+        <Hero openingPhase={openingPhase} immersive={immersive} />
+        {import.meta.env.DEV && (
+          <div className="edition-preview-compare">
+            <span>Local visual trial</span>
+            <a href={immersive ? "/?visual=original" : "/"}>{immersive ? "Compare previous homepage" : "Try the new visual direction"} <span aria-hidden="true">↗</span></a>
+          </div>
+        )}
         <nav className="home-chapter-guide" aria-label="Explore CEREBREXIA homepage">
           <div className="home-chapter-guide-inner">
-            <p className="home-chapter-guide-label">Find your way in</p>
+            <p className="home-chapter-guide-label">Explore the festival</p>
             <a href="#pillars">
               <span>01</span>
-              <strong>Six worlds</strong>
+              <strong>The programme</strong>
             </a>
             <a href="#events-preview">
               <span>02</span>
@@ -70,9 +81,9 @@ function Index() {
         </nav>
         {/* Discover the programme before the proof of last year's festival. */}
         <div>
-          <Pillars />
+          <Pillars cinematic={immersive} />
           <EventsPreview />
-          <FestivalPulse />
+          <FestivalPulse cinematic={immersive} />
           <Stats />
           <Rewind2025 />
         </div>

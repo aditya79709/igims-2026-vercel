@@ -17,6 +17,7 @@ import {
 import { programmeImage } from "@/lib/programme-imagery";
 import { PageShell } from "@/components/site/PageShell";
 import { accommodation, contact, fest } from "@/data/festData";
+import visitCss from "@/components/site/edition-visit.css?url";
 
 const title = `Accommodation | ${fest.name}`;
 const description = accommodation.eligibility;
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/accommodation")({
       { property: "og:url", content: "/accommodation" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/accommodation" }],
+    links: [{ rel: "canonical", href: "/accommodation" }, { rel: "stylesheet", href: visitCss }],
   }),
   component: AccommodationPage,
 });
@@ -49,6 +50,8 @@ function AccommodationPage() {
 
   return (
     <PageShell
+      edition
+      className="edition-stay"
       eyebrow="Stay on campus · CEREBREXIA 2026"
       title={accommodation.heading}
       description={accommodation.eligibility}
@@ -68,7 +71,14 @@ function AccommodationPage() {
       }
       editorial
     >
-      <section className="accommodation-feature overflow-hidden rounded-[2rem] border border-primary/25 bg-card shadow-[0_35px_100px_-70px_color-mix(in_oklab,var(--primary)_90%,transparent)]">
+      <nav className="edition-visit-nav" aria-label="Accommodation guide">
+        <span>Your stay, at a glance</span>
+        <a href="#stay-overview">Overview</a>
+        <a href="#stay-options">Stay arrangements</a>
+        <a href="#stay-readiness">Before you apply</a>
+        <a href="#stay-help">Get in touch</a>
+      </nav>
+      <section id="stay-overview" className="accommodation-feature overflow-hidden rounded-[2rem] border border-primary/25 bg-card shadow-[0_35px_100px_-70px_color-mix(in_oklab,var(--primary)_90%,transparent)]">
         <div className="relative min-h-[24rem]">
           <img
             src={accommodationRoom}
@@ -117,7 +127,7 @@ function AccommodationPage() {
         </div>
       </section>
 
-      <section className="mt-8 grid gap-5 lg:grid-cols-2">
+      <section id="stay-options" className="mt-8 grid gap-5 lg:grid-cols-2">
         {[accommodation.male, accommodation.female].map((block, index) => (
           <article
             key={block.title}
@@ -176,7 +186,7 @@ function AccommodationPage() {
         ))}
       </section>
 
-      <section className="mt-8 grid gap-5 xl:grid-cols-[0.85fr_1.15fr]">
+      <section id="stay-readiness" className="mt-8 grid gap-5 xl:grid-cols-[0.85fr_1.15fr]">
         <article className="rounded-3xl border border-border bg-card p-6 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">
             How booking will work
@@ -288,7 +298,7 @@ function AccommodationPage() {
         </ol>
       </section>
 
-      <section className="mt-8 flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <section id="stay-help" className="mt-8 flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="flex items-start gap-4">
           <Sparkles size={20} className="mt-1 shrink-0 text-primary" />
           <div>
