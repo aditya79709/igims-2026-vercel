@@ -8,6 +8,7 @@ export function PageShell({
   title,
   description,
   mastheadVisual,
+  mastheadActions,
   children,
   editorial = false,
   edition = false,
@@ -17,6 +18,7 @@ export function PageShell({
   title: string;
   description?: string;
   mastheadVisual?: ReactNode;
+  mastheadActions?: ReactNode;
   children?: ReactNode;
   editorial?: boolean;
   edition?: boolean;
@@ -37,6 +39,7 @@ export function PageShell({
           {description}
         </p>
       )}
+      {mastheadActions && <div className="festival-page-actions">{mastheadActions}</div>}
     </>
   );
 

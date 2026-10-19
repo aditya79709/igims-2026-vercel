@@ -1,6 +1,6 @@
 /* Local cinematic study: existing programme and original archive photography. */
 main.royal-home.home-premium.edition-home.edition-cinematic :is(#pillars,#events-preview) {
-  padding-block: clamp(56px,7vw,100px);
+  padding-block: var(--edition-section-space);
 }
 main.royal-home.home-premium.edition-home.edition-cinematic :is(#pillars,#events-preview)::before {
   background: none;
@@ -91,7 +91,7 @@ main.royal-home.home-premium.edition-home.edition-cinematic .home-world-card .ho
 /* A photographic spread rather than three identical thumbnail cards. */
 main.royal-home.home-premium.edition-home.edition-cinematic .festival-pulse {
   background: #191512;
-  padding-block: clamp(56px,7vw,100px);
+  padding-block: var(--edition-section-space);
 }
 main.royal-home.home-premium.edition-home.edition-cinematic .festival-pulse-intro h2 {
   font-size: clamp(44px,5vw,72px);
@@ -167,7 +167,7 @@ main.royal-home.home-premium.edition-home.edition-cinematic .home-event-ledger-r
 @media (min-width: 1024px) {
   main.royal-home.home-premium.edition-home.edition-cinematic .home-world-editorial {
     grid-template-columns: repeat(4,minmax(0,1fr));
-    grid-template-rows: repeat(2,minmax(290px,auto)) minmax(270px,auto);
+    grid-template-rows: repeat(2,minmax(260px,auto)) minmax(250px,auto);
   }
   main.royal-home.home-premium.edition-home.edition-cinematic .home-world-card {
     min-height: 0;

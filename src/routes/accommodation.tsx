@@ -55,6 +55,12 @@ function AccommodationPage() {
       eyebrow="Stay on campus · CEREBREXIA 2026"
       title={accommodation.heading}
       description={accommodation.eligibility}
+      mastheadActions={
+        <>
+          <a href="#stay-options">View stay arrangements <BedDouble size={16} aria-hidden="true" /></a>
+          <a href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`} target="_blank" rel="noreferrer">Ask about your stay <MessageCircle size={16} aria-hidden="true" /></a>
+        </>
+      }
       mastheadVisual={
         <figure className="festival-masthead-photo">
           <img
@@ -79,24 +85,13 @@ function AccommodationPage() {
         <a href="#stay-help">Get in touch</a>
       </nav>
       <section id="stay-overview" className="accommodation-feature overflow-hidden rounded-[2rem] border border-primary/25 bg-card shadow-[0_35px_100px_-70px_color-mix(in_oklab,var(--primary)_90%,transparent)]">
-        <div className="relative min-h-[24rem]">
-          <img
-            src={accommodationRoom}
-            srcSet={room.srcSet}
-            sizes="100vw"
-            width={960}
-            height={640}
-            decoding="async"
-            alt="Conceptual shared campus accommodation prepared for festival delegates"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--background)_0%,color-mix(in_oklab,var(--background)_88%,transparent)_46%,color-mix(in_oklab,var(--background)_18%,transparent)_100%)]" />
+        <div className="relative">
           <div className="relative max-w-2xl px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-background/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-primary backdrop-blur">
               <BedDouble size={14} /> Separate stay arrangements
             </span>
             <h2 className="mt-6 font-display text-4xl leading-tight text-foreground sm:text-5xl">
-              Rest securely between three unforgettable days.
+              Before you plan your stay.
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-foreground/75">
               Accommodation is planned for registered delegates who need a supervised place to stay

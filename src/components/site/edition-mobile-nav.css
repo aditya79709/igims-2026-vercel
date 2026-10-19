@@ -1,188 +1,38 @@
-/* Local mobile navigation study. Keep the existing links, focus trap and scroll behavior. */
-html body:has(main.royal-home.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-desktop-nav-link {
-  font-family: var(--font-body) !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  letter-spacing: -.01em !important;
-  text-transform: none !important;
-}
+/* Phone sizing only. The shared navbar owns type, interaction and glass material. */
 @media (max-width: 767px) {
-  html body:has(main.royal-home.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-header.liquid-navigation {
-    --navigation-font: var(--font-body);
-    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
-    padding-inline: 10px;
-
-    & .site-navbar-dock {
-      width: 100% !important;
-      min-height: 64px !important;
-      padding: 8px 10px !important;
-      border: 1px solid #c7a87955 !important;
-      border-radius: 14px !important;
-      background: #171310f5 !important;
-      box-shadow: 0 8px 24px #0005 !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      backdrop-filter: blur(12px) !important;
-      transition: background-color 180ms ease !important;
-    }
-
-    & :is(.site-navbar-dock::before,.site-navbar-dock::after,.liquid-nav-reflection,.site-navbar-brand::after) {
-      display: none !important;
-    }
-
-    & .site-navbar-brand {
-      min-width: 0 !important;
-      gap: 8px !important;
-      padding: 0 !important;
-      border: 0 !important;
-    }
-
-    & .site-navbar-logo-frame {
-      flex: 0 0 36px;
-      width: 36px !important;
-      height: 44px !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: none !important;
-      box-shadow: none !important;
-    }
-
-    & .site-navbar-logo {
-      width: 36px !important;
-      height: 44px !important;
-      filter: none !important;
-      transform: none !important;
-    }
-
-    & .site-navbar-brand .wordmark {
-      font-family: "Chakra Petch", "Work Sans", ui-sans-serif, system-ui, sans-serif !important;
-      font-size: clamp(17px, 4.8vw, 21px) !important;
-      letter-spacing: .005em !important;
-      color: var(--edition-paper) !important;
-      text-shadow: none !important;
-      transform: none !important;
-    }
-
-    & .site-navbar-edition {
-      margin-top: 3px;
-      font-size: 9px !important;
-      letter-spacing: .11em !important;
-      color: #c9b899 !important;
-    }
-
-    & .site-navbar-register { display: none !important; }
-    & .site-navbar-actions { flex: 0 0 auto; gap: 0 !important; }
-
-    & .site-menu-trigger {
-      min-width: 84px;
-      min-height: 44px;
-      gap: 8px !important;
-      padding: 8px 10px !important;
-      border: 1px solid #f1e9dc !important;
-      border-radius: 8px !important;
-      color: #251b16 !important;
-      background: var(--edition-paper) !important;
-      box-shadow: none !important;
-      transition: background-color 160ms ease, transform 160ms ease !important;
-      touch-action: manipulation;
-    }
-
-    & .site-menu-trigger[aria-expanded="true"] {
-      color: var(--edition-paper) !important;
-      background: #392b23 !important;
-      border-color: #c7a87980 !important;
-    }
-
-    & .site-menu-trigger-label {
-      color: inherit !important;
-      font-size: 13px !important;
-      font-weight: 600;
-      letter-spacing: 0 !important;
-      text-transform: none !important;
-    }
-
-    & .site-menu-trigger-icon {
-      width: 20px !important;
-      height: 20px !important;
-      color: inherit !important;
-      background: none !important;
-    }
-
-    & .site-menu-trigger-icon svg { width: 20px; height: 20px; stroke-width: 1.6; }
-
-    & .site-mobile-menu {
-      inset: calc(80px + env(safe-area-inset-top, 0px)) 10px auto !important;
-      width: calc(100% - 20px) !important;
-      max-height: calc(100dvh - 92px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-      padding: 24px 20px 18px !important;
-      border: 1px solid #c7a87945 !important;
-      border-radius: 16px !important;
-      background: #191411 !important;
-      box-shadow: 0 24px 64px #0009 !important;
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
-      overflow-y: auto;
-      overflow-x: hidden;
-      overscroll-behavior: contain;
-      scrollbar-color: #856d4c #191411;
-      scroll-padding-block: 16px;
-      transform-origin: top right;
-      transform: translateY(-8px) scale(.98);
-      transition: opacity 160ms ease, transform 240ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 240ms;
-    }
-
-    & .site-mobile-menu.is-open { transform: none; transition-delay: 0s; }
-    & .site-mobile-menu-heading { gap: 12px; padding: 0 0 20px !important; border-color: #c7a87940 !important; }
-    & .site-mobile-menu-heading > div { min-width: 0; }
-    & .site-mobile-menu-heading p { margin-bottom: 8px; font-size: 10px !important; letter-spacing: .13em !important; color: #c7a879 !important; }
-    & .site-mobile-menu-heading > div > span { font-family: var(--font-body) !important; font-size: 18px !important; font-weight: 500; color: var(--edition-paper) !important; letter-spacing: -.025em; }
-    & .site-mobile-menu-date { padding-top: 2px; font-size: 11px !important; color: #d1c3b1 !important; }
-    & .site-mobile-menu-date svg { display: none; }
-    & .site-menu-layout { grid-template-columns: minmax(0,1fr); gap: 22px; margin-top: 10px; }
-
-    & .site-mobile-menu-list > li > :is(.site-mobile-nav-link,div) {
-      min-height: 58px !important;
-      border-bottom-color: #c7a87924 !important;
-      background: transparent !important;
-    }
-
-    & .site-mobile-nav-link {
-      display: grid !important;
-      grid-template-columns: 24px minmax(0,1fr) auto;
-      gap: 12px !important;
-      min-height: 58px !important;
-      padding: 10px 6px !important;
-      border-radius: 0 !important;
-      overflow: visible;
-    }
-
-    & .site-mobile-nav-link > span:first-child { width: auto !important; font-size: 11px !important; color: #c7a879 !important; }
-    & .site-mobile-nav-link > span:nth-child(2) { font-family: var(--font-body) !important; font-size: clamp(22px, 6vw, 26px) !important; font-weight: 500 !important; letter-spacing: -.035em !important; color: var(--edition-paper) !important; }
-    & .site-mobile-nav-arrow { width: 18px; height: 18px; color: #c7a879 !important; stroke-width: 1.2; }
-    & .site-mobile-nav-link:is(.is-active,[data-status="active"]) { padding-left: 6px !important; background: #c7a8790d !important; box-shadow: -3px 0 0 #c7a879; }
-    & .site-mobile-nav-link:is(.is-active,[data-status="active"]) > span:first-child { color: var(--edition-paper) !important; }
-    & .site-mobile-nav-link:hover > span:nth-child(2) { transform: none; }
-    & .site-mobile-schedule-status { min-width: 0; padding: 5px 8px !important; font-size: 11px !important; color: #d1c3b1 !important; border: 1px solid #c7a87960; background: none; }
-    & .site-mobile-menu-list button { min-width: 44px; min-height: 44px; border: 1px solid #c7a87940; border-radius: 50%; color: #e4d6c0; }
-
-    & #mobile-pronites-menu a { border-color: #c7a87930; background: #211a16; }
-    & #mobile-pronites-menu a > span > span:first-child { font-size: 12px; letter-spacing: .02em; text-transform: none; }
-    & #mobile-pronites-menu a > span > span:last-child { font-size: 11px; color: #c7baaa; }
-    & #mobile-pronites-menu svg { color: #c7a879; }
-    & .site-menu-actions { padding: 0; border: 0; }
-    & .site-mobile-utilities { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
-    & .site-mobile-utility { display: flex !important; flex-direction: column; align-items: flex-start; gap: 10px !important; min-width: 0; padding: 14px 12px !important; border: 1px solid #c7a87938 !important; border-radius: 8px !important; background: #211a16 !important; }
-    & .site-mobile-utility-icon { width: 22px !important; height: 22px !important; color: #c7a879 !important; background: none !important; }
-    & .site-mobile-utility small { font-size: 10px !important; letter-spacing: .02em !important; color: #c7baaa !important; }
-    & .site-mobile-utility strong { font-size: 15px !important; font-weight: 500 !important; letter-spacing: -.015em !important; color: var(--edition-paper) !important; }
-    & .site-mobile-register { min-height: 54px; margin-top: 12px !important; border: 1px solid #c55044; border-radius: 8px; background: #982b29 !important; box-shadow: none !important; }
-    & .site-mobile-menu-footer { gap: 12px; margin-top: 20px; padding-top: 14px; font-size: 10px; color: #c7baaa; border-color: #c7a87930; }
-    & :is(a,button):focus-visible { outline: 2px solid #e7c996; outline-offset: 3px; }
+  html body .site-header.liquid-navigation { top: calc(8px + env(safe-area-inset-top, 0px)) !important; padding-inline: max(10px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+  html body .site-header.liquid-navigation .site-navbar-dock { min-height: 64px !important; padding: 8px 10px !important; border-radius: 14px !important; }
+  html body .site-header.liquid-navigation[data-glass-compact="true"] .site-navbar-dock { min-height: 60px !important; }
+  html body .site-header.liquid-navigation .site-navbar-brand { gap: 7px !important; }
+  html body .site-header.liquid-navigation .site-navbar-logo-frame,html body .site-header.liquid-navigation .site-navbar-logo { width: 34px !important; height: 44px !important; }
+  html body .site-header.liquid-navigation .site-navbar-logo-frame { flex-basis: 34px; }
+  html body .site-header.liquid-navigation .site-navbar-brand .wordmark { font-size: clamp(16px,4.8vw,20px) !important; }
+  html body .site-header.liquid-navigation .site-navbar-edition { font-size: 9px !important; }
+  html body .site-header.liquid-navigation .site-navbar-register { display: none !important; }
+  html body .site-header.liquid-navigation .site-menu-trigger { min-width: 80px; padding: 8px 10px !important; gap: 7px; }
+  html body .site-header.liquid-navigation .site-menu-trigger-icon svg { width: 20px; height: 20px; stroke-width: 1.7; }
+  html body .site-header.liquid-navigation .site-mobile-menu {
+    inset: calc(80px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) auto !important;
+    width: calc(100% - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important;
+    max-height: calc(100dvh - 92px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    padding: 18px !important; border-radius: 14px !important;
   }
+  html body .site-header.liquid-navigation .site-mobile-menu-heading { gap: 10px; padding-bottom: 14px !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-heading > div > span { font-size: 20px !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-heading p { font-size: 10px !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-date { font-size: 11px !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-date svg { display: none !important; }
+  html body .site-header.liquid-navigation .site-menu-layout { grid-template-columns: minmax(0,1fr); gap: 18px; margin-top: 8px; }
+  html body .site-header.liquid-navigation .site-menu-actions { padding: 0; border: 0; }
+  html body .site-header.liquid-navigation .site-mobile-utilities { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+  html body .site-header.liquid-navigation .site-mobile-utility { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 112px !important; padding: 12px !important; }
+  html body .site-header.liquid-navigation .site-mobile-utility-icon { width: 22px !important; height: 22px !important; }
+  html body .site-header.liquid-navigation .site-mobile-utility strong { font-size: 15px !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-footer { margin-top: 14px; }
 }
-
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  html body:has(main.royal-home.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-header.liquid-navigation :is(.site-mobile-menu,.site-navbar-dock,.site-menu-trigger,.site-menu-trigger-icon) {
-    transition: none !important;
-    transform: none !important;
-  }
+@media (max-width: 359px) {
+  html body .site-header.liquid-navigation .site-mobile-menu { padding: 16px !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-date { display: none !important; }
+  html body .site-header.liquid-navigation .site-mobile-menu-heading { grid-template-columns: minmax(0,1fr) auto; }
+  html body .site-header.liquid-navigation .site-menu-trigger { min-width: 74px; padding-inline: 8px !important; }
 }

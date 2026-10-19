@@ -1,4 +1,4 @@
-import { ArrowRight, BellRing, CalendarClock, MapPin } from "lucide-react";
+import { ArrowRight, CalendarClock } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Footer } from "@/components/site/Footer";
@@ -41,15 +41,14 @@ function SchedulePage() {
                 {fest.dateDisplay}
               </p>
               <p className="schedule-intro">
-                Three days across academics, culture, sport and live stages. The official day-by-day
-                programme is currently being curated.
+                Three days across academics, culture, sport and live stages at IGIMS Patna.
               </p>
             </div>
             <div className="schedule-status-card" aria-label="Schedule publication status">
               <span className="schedule-status-pulse" aria-hidden="true" />
               <span>
                 <small>Official timings</small>
-                <strong>Awaiting the programme release</strong>
+                <strong>{schedule.items.length === 0 ? schedule.emptyState : "The festival programme"}</strong>
               </span>
             </div>
           </div>
@@ -60,23 +59,20 @@ function SchedulePage() {
             <div className="schedule-shell schedule-awaiting-grid">
               <div className="schedule-awaiting-copy">
                 <span className="schedule-icon-frame" aria-hidden="true">
-                  <BellRing />
+                  <CalendarClock />
                 </span>
-                <p className="schedule-kicker">Plan your three days</p>
-                <h2 id="schedule-awaiting-title">The timeline is taking shape.</h2>
-                <p>{schedule.emptyState}</p>
-                <p className="schedule-awaiting-note">
-                  Confirmed timings, venues, category filters and add-to-calendar links will appear
-                  here as soon as the organising committee publishes the programme.
-                </p>
+                <p className="schedule-kicker">Plan your visit</p>
+                <h2 id="schedule-awaiting-title">Start with what interests you.</h2>
+                <p>Explore the events and evening programme, or check the accommodation guide before planning your stay.</p>
                 <div className="schedule-actions">
                   <Link to="/events" className="schedule-primary-action">
-                    Explore confirmed events
+                    Explore events
                     <ArrowRight aria-hidden="true" />
                   </Link>
-                  <Link to="/register" className="schedule-secondary-action">
-                    Register as a delegate
+                  <Link to="/pronites" className="schedule-secondary-action">
+                    Explore Pronites
                   </Link>
+                  <Link to="/accommodation" className="schedule-secondary-action">Accommodation guide</Link>
                 </div>
               </div>
 
@@ -86,15 +82,28 @@ function SchedulePage() {
                     <span className="schedule-day-number">{18 + index}<small>December</small></span>
                     <span>
                       <small>Festival day {index + 1}</small>
-                      <strong>Timings will appear here</strong>
+                      <strong>{["Friday", "Saturday", "Sunday"][index]}</strong>
                     </span>
-                    <MapPin aria-hidden="true" />
                   </article>
                 ))}
               </div>
             </div>
           </section>
-        ) : null}
+        ) : (
+          <section className="schedule-awaiting" aria-label="Published programme">
+            <div className="schedule-shell schedule-published-items">
+              {schedule.items.map((item) => (
+                <article key={`${item.eventId}-${item.date}-${item.startTime}`}>
+                  <p>{item.date} · {item.startTime}–{item.endTime}</p>
+                  <h2>{item.eventName}</h2>
+                  <p>{item.category} · {item.venue}</p>
+                  <p>{item.description}</p>
+                  {item.registrationLink && <a href={item.registrationLink}>Registration details <ArrowRight size={16} aria-hidden="true" /></a>}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <Footer />
     </div>

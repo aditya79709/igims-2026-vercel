@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useRouter, useRouterState } from "@tanstack/react-router";
+import { useReducedDecorativeMotion } from "@/hooks/use-decorative-motion";
 
 const REVEAL_SELECTOR = [
   "main > section",
@@ -17,11 +18,17 @@ const ROUTE_REVEAL_DURATION_MS = 290;
  * The observer only adds presentation attributes to elements that already exist.
  */
 export function MotionOrchestrator() {
+  const reduceMotion = useReducedDecorativeMotion();
   const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const transitionTimerRef = useRef<number | null>(null);
   const cleanupTimerRef = useRef<number | null>(null);
   const initialRevealPassRef = useRef(true);
+
+  useEffect(() => {
+    document.documentElement.dataset.motionPreference = reduceMotion ? "reduced" : "full";
+    if (reduceMotion) delete document.documentElement.dataset.routeMotion;
+  }, [reduceMotion]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -42,13 +49,13 @@ export function MotionOrchestrator() {
     };
 
     const unsubscribeBeforeNavigate = router.subscribe("onBeforeNavigate", (event) => {
-      if (!event.pathChanged || reducedMotion.matches || hasNativeViewTransitions) return;
+      if (!event.pathChanged || reduceMotion || reducedMotion.matches || hasNativeViewTransitions) return;
       clearTransitionTimers();
       root.dataset.routeMotion = "covering";
     });
 
     const unsubscribeRendered = router.subscribe("onRendered", (event) => {
-      if (!event.pathChanged || reducedMotion.matches || hasNativeViewTransitions) return;
+      if (!event.pathChanged || reduceMotion || reducedMotion.matches || hasNativeViewTransitions) return;
 
       transitionTimerRef.current = window.setTimeout(() => {
         root.dataset.routeMotion = "revealing";
@@ -67,11 +74,11 @@ export function MotionOrchestrator() {
       root.classList.remove("has-native-view-transitions");
       delete root.dataset.routeMotion;
     };
-  }, [router]);
+  }, [router, reduceMotion]);
 
   useEffect(() => {
     const root = document.documentElement;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let observer: IntersectionObserver | null = null;
     let activationTimer = 0;
     let firstFrame = 0;
@@ -80,9 +87,9 @@ export function MotionOrchestrator() {
     // The homepage contains lazy route chunks. Waiting through its opening
     // sequence prevents DOM presentation attributes from racing hydration.
     const activationDelay = initialRevealPassRef.current ? 2_300 : 0;
-    initialRevealPassRef.current = false;
 
     activationTimer = window.setTimeout(() => {
+      initialRevealPassRef.current = false;
       firstFrame = window.requestAnimationFrame(() => {
         secondFrame = window.requestAnimationFrame(() => {
           const candidates = Array.from(
@@ -140,8 +147,11 @@ export function MotionOrchestrator() {
       window.cancelAnimationFrame(firstFrame);
       window.cancelAnimationFrame(secondFrame);
       observer?.disconnect();
+      document.querySelectorAll<HTMLElement>(`${REVEAL_SELECTOR}`).forEach(element => {
+        if (element.dataset.motionState === "pending") element.dataset.motionState = "visible";
+      });
     };
-  }, [pathname]);
+  }, [pathname, reduceMotion]);
 
   return (
     <div className="site-route-transition" aria-hidden="true">

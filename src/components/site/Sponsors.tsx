@@ -43,7 +43,7 @@ const interestLabels: Record<(typeof sponsorInterests)[number], string> = {
   other: "Another collaboration",
 };
 
-const partnerStage = programmeImage("archive-stage");
+const partnerStage = programmeImage("archive-crowd");
 
 const budgetLabels: Record<(typeof sponsorBudgetRanges)[number], string> = {
   "under-50000": "Under ₹50,000",
@@ -219,7 +219,7 @@ export function Sponsors() {
             src={partnerStage.src}
             srcSet={partnerStage.srcSet}
             sizes="100vw"
-            alt="The illuminated CEREBREXIA 2025 main stage at IGIMS Patna"
+            alt="The CEREBREXIA 2025 audience facing the illuminated stage at IGIMS Patna"
             decoding="async"
             width={1800}
             height={1200}
@@ -260,7 +260,7 @@ export function Sponsors() {
                   href={`mailto:${contact.email}?subject=CEREBREXIA%202026%20Partnership%20Deck%20Request`}
                   className="partnership-primary-action inline-flex min-h-13 items-center justify-between gap-5 rounded-full bg-[#f3efe8] px-6 text-[0.62rem] font-bold uppercase tracking-[0.17em] text-[#16090b] transition hover:bg-[#d8b878]"
                 >
-                  Request partnership deck <FileText size={16} />
+                  Request deck by email <FileText size={16} />
                 </a>
                 <a
                   href="#sponsor-enquiry"
@@ -303,11 +303,37 @@ export function Sponsors() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <nav className="edition-partner-jump" aria-label="Partnership page sections">
-          <a href="#partnership-opportunity-heading">Why partner <ArrowRight size={15} aria-hidden="true" /></a>
-          <a href="#rewind-partnership-heading">Festival archive <ArrowRight size={15} aria-hidden="true" /></a>
           <a href="#possibilities-heading">Partnership formats <ArrowRight size={15} aria-hidden="true" /></a>
           <a href="#sponsor-enquiry">Make an enquiry <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#partnership-opportunity-heading">Why partner <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#rewind-partnership-heading">Festival archive <ArrowRight size={15} aria-hidden="true" /></a>
         </nav>
+        <section className="pb-24 sm:pb-32" aria-labelledby="possibilities-heading">
+          <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+            <header className="reveal-on-scroll lg:sticky lg:top-28 lg:self-start">
+              <p className="partnership-kicker text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-[#d8b878]">
+                Partnership possibilities
+              </p>
+              <h2 id="possibilities-heading" className="mt-5 font-display text-5xl leading-[0.92] tracking-[-0.02em] text-[#f3efe8] sm:text-6xl">
+                Start with the objective. Build the right format.
+              </h2>
+              <p className="mt-6 max-w-md text-sm leading-7 text-white/48">
+                These are conversation formats, not fixed commercial promises. Scope, permissions
+                and deliverables are confirmed individually.
+              </p>
+              <a href="#sponsor-enquiry" className="mt-6 inline-flex min-h-11 items-center gap-3 text-sm text-[#d8b878]">Discuss a partnership <ArrowRight size={16} aria-hidden="true" /></a>
+            </header>
+            <div className="border-t border-white/12">
+              {partnershipPossibilities.map((possibility, index) => (
+                <article key={possibility.title} className="partnership-possibility-row group grid gap-3 border-b border-white/10 py-6 sm:grid-cols-[3rem_0.8fr_1.2fr] sm:items-start sm:gap-6">
+                  <span className="font-mono text-[0.58rem] tracking-[0.18em] text-[#d8b878]/55">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="text-xl normal-case tracking-normal text-[#f3efe8] transition group-hover:text-[#d8b878]">{possibility.title}</h3>
+                  <p className="text-sm leading-6 text-white/45">{possibility.copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section className="py-24 sm:py-32" aria-labelledby="partnership-opportunity-heading">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <header className="reveal-on-scroll lg:sticky lg:top-28 lg:self-start">
@@ -463,43 +489,6 @@ export function Sponsors() {
                   formally confirmed partnership category.
                 </p>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="pb-24 sm:pb-32" aria-labelledby="possibilities-heading">
-          <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-            <header className="reveal-on-scroll lg:sticky lg:top-28 lg:self-start">
-              <p className="partnership-kicker text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-[#d8b878]">
-                Partnership possibilities
-              </p>
-              <h2
-                id="possibilities-heading"
-                className="mt-5 font-display text-5xl leading-[0.92] tracking-[-0.02em] text-[#f3efe8] sm:text-6xl"
-              >
-                Start with the objective. Build the right format.
-              </h2>
-              <p className="mt-6 max-w-md text-sm leading-7 text-white/48">
-                These are conversation formats, not fixed commercial promises. Scope, permissions
-                and deliverables are confirmed individually.
-              </p>
-            </header>
-
-            <div className="border-t border-white/12">
-              {partnershipPossibilities.map((possibility, index) => (
-                <article
-                  key={possibility.title}
-                  className="partnership-possibility-row group grid gap-3 border-b border-white/10 py-6 sm:grid-cols-[3rem_0.8fr_1.2fr] sm:items-start sm:gap-6"
-                >
-                  <span className="font-mono text-[0.58rem] tracking-[0.18em] text-[#d8b878]/55">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-xl normal-case tracking-normal text-[#f3efe8] transition group-hover:text-[#d8b878]">
-                    {possibility.title}
-                  </h3>
-                  <p className="text-sm leading-6 text-white/45">{possibility.copy}</p>
-                </article>
-              ))}
             </div>
           </div>
         </section>

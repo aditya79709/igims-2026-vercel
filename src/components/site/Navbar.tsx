@@ -81,15 +81,56 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [pronitesOpen, setPronitesOpen] = useState(false);
+  const [desktopPronitesOpen, setDesktopPronitesOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const desktopPronitesRef = useRef<HTMLLIElement>(null);
+  const desktopPronitesButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.navigationHidden = String(hidden && !open && !pronitesOpen);
+    setOpen(false);
+    setPronitesOpen(false);
+    setDesktopPronitesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onBreakpoint = () => {
+      if (desktop.matches) {
+        setOpen(false);
+        setPronitesOpen(false);
+      } else setDesktopPronitesOpen(false);
+    };
+    desktop.addEventListener("change", onBreakpoint);
+    return () => desktop.removeEventListener("change", onBreakpoint);
+  }, []);
+
+  useEffect(() => {
+    if (!desktopPronitesOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!desktopPronitesRef.current?.contains(event.target as Node)) setDesktopPronitesOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setDesktopPronitesOpen(false);
+      desktopPronitesButtonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [desktopPronitesOpen]);
+
+  useEffect(() => {
+    document.documentElement.dataset.navigationHidden = String(hidden && !open && !pronitesOpen && !desktopPronitesOpen);
     return () => {
       delete document.documentElement.dataset.navigationHidden;
     };
-  }, [hidden, open, pronitesOpen]);
+  }, [hidden, open, pronitesOpen, desktopPronitesOpen]);
 
   useEffect(() => {
     document.addEventListener("click", captureRegistrationLaunch, true);
@@ -114,7 +155,7 @@ export function Navbar() {
       const focused = document.activeElement;
       const keyboardInNav =
         !!focused && !!headerRef.current?.contains(focused) && focused.matches(":focus-visible");
-      if (open || pronitesOpen || keyboardInNav) {
+      if (open || pronitesOpen || desktopPronitesOpen || keyboardInNav) {
         next.hidden = false;
         next.anchor = Math.max(0, Math.min(window.scrollY, maxY));
       }
@@ -152,7 +193,7 @@ export function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, [open, pronitesOpen, pathname]);
+  }, [open, pronitesOpen, desktopPronitesOpen, pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -162,6 +203,22 @@ export function Navbar() {
 
     const panel = mobileMenuRef.current;
     const menuButton = menuButtonRef.current;
+    const background: Array<{ element: HTMLElement; inert: boolean }> = [];
+    const makeInert = (element: HTMLElement) => {
+      background.push({ element, inert: element.inert });
+      element.inert = true;
+    };
+    const dock = headerRef.current?.querySelector<HTMLElement>(".site-navbar-dock");
+    if (dock) makeInert(dock);
+    // Inert siblings at each level, never an ancestor of the active dialog.
+    let branch: HTMLElement | null = headerRef.current;
+    while (branch?.parentElement) {
+      for (const sibling of Array.from(branch.parentElement.children)) {
+        if (sibling !== branch && sibling instanceof HTMLElement && !sibling.matches("script,style,link")) makeInert(sibling);
+      }
+      if (branch.parentElement === document.body) break;
+      branch = branch.parentElement;
+    }
     const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
     const focusFirstControl = window.requestAnimationFrame(() => {
       panel?.querySelector<HTMLElement>(focusableSelector)?.focus();
@@ -183,7 +240,10 @@ export function Navbar() {
 
       const first = controls[0];
       const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      if (!panel.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -197,7 +257,9 @@ export function Navbar() {
       window.cancelAnimationFrame(focusFirstControl);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
-      menuButton?.focus();
+      background.forEach(({ element, inert }) => { element.inert = inert; });
+      const returnTarget = window.matchMedia("(min-width: 1280px)").matches ? brandRef.current : menuButton;
+      returnTarget?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -213,7 +275,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      data-scroll-hidden={hidden && !open && !pronitesOpen}
+      data-scroll-hidden={hidden && !open && !pronitesOpen && !desktopPronitesOpen}
       data-glass-compact={compact && !open}
       data-menu-open={open}
       className={`site-header liquid-navigation fixed inset-x-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
@@ -226,6 +288,7 @@ export function Navbar() {
       >
         <span className="liquid-nav-reflection" aria-hidden="true" />
         <Link
+          ref={brandRef}
           to="/"
           resetScroll
           aria-label="Go to CEREBREXIA home"
@@ -263,24 +326,39 @@ export function Navbar() {
             {primaryNavLinks.map((link, index) =>
               link.to === "/pronites" ? (
                 <li
+                  ref={desktopPronitesRef}
                   key={link.to}
                   className="group/pronites nav-item-in relative"
                   style={{ animationDelay: `${index * 60}ms` }}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node)) setDesktopPronitesOpen(false);
+                  }}
                 >
+                  <div className="site-pronites-trigger-row">
                   <Link
                     to={link.to}
                     activeProps={{ className: "is-active" }}
                     className="nav-link site-desktop-nav-link inline-flex items-center gap-1.5 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted-foreground hover:text-primary"
-                    aria-haspopup="true"
                   >
                     <span>{link.label}</span>
+                  </Link>
+                  <button
+                    ref={desktopPronitesButtonRef}
+                    type="button"
+                    aria-label="Show Pronites sections"
+                    aria-expanded={desktopPronitesOpen}
+                    aria-controls="desktop-pronites-menu"
+                    className="site-pronites-toggle"
+                    onClick={() => setDesktopPronitesOpen((value) => !value)}
+                  >
                     <ChevronDown
-                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover/pronites:rotate-180 group-focus-within/pronites:rotate-180"
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${desktopPronitesOpen ? "rotate-180" : ""}`}
                       aria-hidden="true"
                     />
-                  </Link>
+                  </button>
+                  </div>
 
-                  <div className="pointer-events-none invisible absolute left-1/2 top-full w-[23rem] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-[translate,opacity] duration-200 group-hover/pronites:pointer-events-auto group-hover/pronites:visible group-hover/pronites:translate-y-0 group-hover/pronites:opacity-100 group-focus-within/pronites:pointer-events-auto group-focus-within/pronites:visible group-focus-within/pronites:translate-y-0 group-focus-within/pronites:opacity-100">
+                  <div id="desktop-pronites-menu" hidden={!desktopPronitesOpen} className="site-pronites-dropdown absolute left-1/2 top-full w-[23rem] -translate-x-1/2 pt-3">
                     <div className="site-pronites-panel overflow-hidden border border-border bg-background/95 p-2 shadow-[0_30px_80px_-25px_rgba(0,0,0,0.9)] backdrop-blur-xl">
                       <div className="border-b border-border px-4 py-3">
                         <p className="text-[0.55rem] uppercase tracking-[0.28em] text-accent">
@@ -298,6 +376,7 @@ export function Navbar() {
                               key={item.hash}
                               to="/pronites"
                               hash={item.hash}
+                              onClick={() => setDesktopPronitesOpen(false)}
                               className={`group/item flex items-center gap-3 px-3 py-3 transition-colors hover:bg-primary/10 ${
                                 item.hash === "cerebrexia-2025" ? "mt-1 border-t border-border" : ""
                               }`}
@@ -382,7 +461,7 @@ export function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-site-menu"
             onClick={() => {
@@ -400,6 +479,8 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+
+      {open && <button type="button" tabIndex={-1} aria-hidden="true" className="site-menu-backdrop" onClick={closeMobileMenu} />}
 
       <div
         ref={mobileMenuRef}
@@ -420,6 +501,7 @@ export function Navbar() {
             <CalendarDays aria-hidden="true" />
             18–20 Dec
           </span>
+          <button type="button" className="site-menu-close" aria-label="Close menu" onClick={closeMobileMenu}><X aria-hidden="true" /></button>
         </div>
         <div className="site-menu-layout">
           <ul className="site-mobile-menu-list">
@@ -550,7 +632,6 @@ export function Navbar() {
         </div>
         <div className="site-mobile-menu-footer">
           <span>IGIMS Patna</span>
-          <span>Three days · One campus</span>
         </div>
       </div>
     </header>

@@ -8,6 +8,9 @@
   --edition-gold: #c7a879;
   --edition-accent-text: #d0b483;
   --edition-line: rgba(241,233,220,.18);
+  --edition-content: 82rem;
+  --edition-gutter: clamp(20px,3vw,40px);
+  --edition-section-space: clamp(40px,5vw,64px);
 }
 :is(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) {
   --background: #100e0e;
@@ -32,25 +35,10 @@
   outline: 2px solid #e7c996; outline-offset: 5px;
 }
 
-/* A quiet, flat navigation bar gives the actual artwork more room. */
-body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-header {
-  padding: 0; background: #100e0ef5; border-bottom: 1px solid var(--edition-line);
-}
-html body:has(main.royal-home.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page,.edition-wallet-page) .site-header.liquid-navigation .site-navbar-dock {
-  width: 100%; max-width: 1440px; min-height: 76px; padding: 12px clamp(20px,3.5vw,56px);
-  border: 0 !important; border-radius: 0 !important; background: #100e0ef5 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-}
-body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) :is(.site-navbar-dock::before,.site-navbar-dock::after,.liquid-nav-reflection) { display: none; }
-body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-navbar-logo-frame { width: 42px; height: 48px; border: 0; border-radius: 0; background: none; box-shadow: none; }
-html body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page,.edition-wallet-page) .site-header.liquid-navigation .site-navbar-register { border-radius: 2px !important; background: #982b29 !important; color: #fff6eb; border: 1px solid #bd4b45; box-shadow: none !important; }
-body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-menu-trigger { border-radius: 2px; box-shadow: none; min-height: 44px; }
-body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-navbar-brand-wordmark { color: #f1e9dc; text-shadow: none; }
-body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-mobile-menu { background: #100e0e; }
-
 /* The hero reads as a festival poster: name, portrait, invitation, practical details. */
-main.royal-home.home-premium.edition-home { --home-ink: #100e0e; --home-paper: #f1e9dc; --home-muted: #bcb3a9; --home-gold: #c7a879; --home-crimson: #bd302d; --home-line: rgba(241,233,220,.18); }
+main.royal-home.home-premium.edition-home { --home-ink: #100e0e; --home-paper: #f1e9dc; --home-muted: #bcb3a9; --home-gold: #c7a879; --home-crimson: #bd302d; --home-line: rgba(241,233,220,.18); overflow-x: clip; }
 main.royal-home.home-premium.edition-home #hero { padding-top: 104px; background: #100e0e; }
-main.royal-home.home-premium.edition-home #hero .royal-hero-masthead { display: grid; grid-template-columns: 1fr 1fr; max-width: 1440px; padding: 0 clamp(20px,3.5vw,56px); margin: auto; text-align: left; }
+main.royal-home.home-premium.edition-home #hero .royal-hero-masthead { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: var(--edition-content); padding: 0 var(--edition-gutter); margin: auto; text-align: left; }
 main.royal-home.home-premium.edition-home #hero .guardian-institution { font-size: 11px; letter-spacing: .18em; color: #d2c2aa; }
 main.royal-home.home-premium.edition-home #hero .guardian-dateline { justify-self: end; color: #d2c2aa; font-size: 11px; letter-spacing: .12em; }
 main.royal-home.home-premium.edition-home #hero .hero-guardian-heading {
@@ -63,7 +51,7 @@ main.royal-home.home-premium.edition-home #hero .hero-guardian-heading::after { 
 main.royal-home.home-premium.edition-home #hero .hero-guardian-heading::before { opacity: .17; transform: translateY(.16em) scaleY(.75); color: #aa3e2d; }
 main.royal-home.home-premium.edition-home #hero .royal-hero-grid {
   grid-template-columns: minmax(200px,1fr) minmax(280px,440px) minmax(180px,.82fr);
-  max-width: 1440px; gap: 28px; padding: 12px clamp(20px,3.5vw,56px) 12px;
+  max-width: var(--edition-content); gap: 28px; padding: 12px var(--edition-gutter) 12px;
 }
 main.royal-home.home-premium.edition-home #hero .hero-emblem-stage { max-width: 440px; }
 main.royal-home.home-premium.edition-home #hero .royal-hero-copy { padding-block: 24px; }
@@ -73,7 +61,7 @@ main.royal-home.home-premium.edition-home .hero-activity-line { margin-top: 20px
 main.royal-home.home-premium.edition-home .hero-activity-prefix { font-size: 12px; letter-spacing: 0; text-transform: none; color: #bcb3a9; }
 main.royal-home.home-premium.edition-home .hero-activity-words { height: 36px; }
 main.royal-home.home-premium.edition-home .hero-activity-word { font: 400 28px/1.15 var(--font-display); color: #e5caa0; }
-main.royal-home.home-premium.edition-home .royal-hero-description { font-size: 13px; line-height: 1.75; max-width: 33ch; }
+main.royal-home.home-premium.edition-home .royal-hero-description { font-size: 15px; line-height: 1.7; max-width: 35ch; }
 main.royal-home.home-premium.edition-home .royal-hero-actions { margin-top: 22px; gap: 10px; max-width: 320px; }
 main.royal-home.home-premium.edition-home .royal-hero-action { min-height: 48px; padding: 13px 18px; border-radius: 2px; font-size: 12px; box-shadow: none; transition: background-color 180ms, transform 180ms; }
 main.royal-home.home-premium.edition-home .royal-hero-action-primary { background: #a42d29; border: 1px solid #cb4b40; color: #fff6eb; }
@@ -97,16 +85,17 @@ main.royal-home.home-premium.edition-home #hero .guardian-environment-shade { ba
 main.royal-home.home-premium.edition-home #hero .guardian-ambient-clouds { display: block; opacity: .28; background: url("../../assets/festival-imagery/royal-veil-1672.webp") center/cover; filter: grayscale(.6); mix-blend-mode: screen; animation: edition-cloud-drift 24s ease-in-out infinite alternate; }
 main.royal-home.home-premium.edition-home #hero[data-motion="paused"] .guardian-ambient-clouds { animation-play-state: paused; }
 @keyframes edition-cloud-drift { from { transform: translate3d(-1%,1%,0) scale(1.03); } to { transform: translate3d(2%,-1%,0) scale(1.09); } }
-main.royal-home.home-premium.edition-home .hero-practical-links { max-width: 1328px; padding-block: 20px; margin: 4px 3.5vw 0; justify-content: space-between; font-size: 12px; }
+main.royal-home.home-premium.edition-home .hero-practical-links { width: calc(100% - 2 * var(--edition-gutter)); max-width: calc(var(--edition-content) - 2 * var(--edition-gutter)); padding-block: 16px; margin: 4px auto 0; justify-content: space-between; font-size: 13px; }
 main.royal-home.home-premium.edition-home .hero-practical-links a { min-height: 44px; }
 
 /* Full-width photographs and modest rules replace piled glass frames. */
-main.royal-home.home-premium.edition-home .home-chapter-guide { background: #e8dfd0; color: #261a16; border: 0; }
-main.royal-home.home-premium.edition-home .home-chapter-guide-inner { padding: 8px 3.5vw; min-height: 68px; }
-main.royal-home.home-premium.edition-home .home-chapter-guide a { color: #261a16; min-height: 44px; border-color: #261a1633; }
-main.royal-home.home-premium.edition-home .home-chapter-guide strong { color: #261a16; }
-main.royal-home.home-premium.edition-home .home-chapter-guide :is(p,span) { color: #685544; }
-main.royal-home.home-premium.edition-home .home-section { padding-top: 76px; padding-bottom: 76px; background: #100e0e; }
+main.royal-home.home-premium.edition-home .home-chapter-guide { background: #151112; color: var(--edition-paper); border-block: 1px solid var(--edition-line); }
+main.royal-home.home-premium.edition-home .home-chapter-guide-inner { max-width: var(--edition-content); padding: 8px var(--edition-gutter); min-height: 68px; }
+main.royal-home.home-premium.edition-home .home-chapter-guide a { color: var(--edition-paper); min-height: 44px; border-color: var(--edition-line); }
+main.royal-home.home-premium.edition-home .home-chapter-guide strong { color: var(--edition-paper); }
+main.royal-home.home-premium.edition-home .home-chapter-guide :is(p,span) { color: var(--edition-gold); }
+main.royal-home.home-premium.edition-home .home-chapter-guide a:hover strong { color: #e4c692; }
+main.royal-home.home-premium.edition-home .home-section { padding-block: var(--edition-section-space); background: #100e0e; }
 main.royal-home.home-premium.edition-home :is(.home-section-orbit,.home-section-glow,.home-chapter-watermark) { display: none; }
 main.royal-home.home-premium.edition-home .home-section-header { grid-template-columns: 1.15fr 1fr; align-items: end; }
 main.royal-home.home-premium.edition-home .home-section-kicker { color: #c7a879; font-size: 12px; letter-spacing: .1em; text-transform: none; }
@@ -155,20 +144,27 @@ main.royal-home.home-premium.edition-home #rewind { padding-block: 64px; }
 main.royal-home.home-premium.edition-home :is(#about,#faq,#contact) { padding-block: 64px; }
 
 /* Shared internal-page typography and photo layout. */
-.edition-page.festival-page-shell .festival-page-masthead { padding: 140px clamp(20px,4vw,64px) 52px; background: #100e0e; }
-.edition-page.festival-page-shell .festival-page-masthead-inner { max-width: 1312px; }
-.edition-page.festival-page-shell .festival-page-masthead-inner--with-visual { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px 64px; align-items: center; }
+.edition-page.festival-page-shell .festival-page-masthead { padding: 120px 0 40px; background: #100e0e; }
+.edition-page.festival-page-shell .festival-page-masthead-inner { max-width: var(--edition-content); padding-inline: var(--edition-gutter); }
+.edition-page.festival-page-shell .festival-page-masthead-inner--with-visual { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px 48px; align-items: center; }
 .edition-page .edition-masthead-copy { min-width: 0; }
 .edition-page.festival-page-shell .festival-page-eyebrow { color: #c7a879; font-size: 12px; line-height: 1.6; text-transform: none; letter-spacing: .08em; }
 .edition-page.festival-page-shell .festival-page-title { max-width: 12ch; margin-top: 16px; font: 400 clamp(52px,6vw,88px)/.98 var(--font-display); letter-spacing: -.035em; color: #f1e9dc; text-transform: none; }
 .edition-page.festival-page-shell .festival-page-description { margin-top: 12px; font-size: 15px; line-height: 1.8; color: #bcb3a9; max-width: 48ch; }
-.edition-page.festival-page-shell .festival-page-masthead-visual { grid-column: 2; grid-row: 1; align-self: stretch; }
-.edition-page.festival-page-shell .festival-page-masthead-visual .festival-masthead-photo { margin: 0; min-height: 340px; height: 100%; border-radius: 2px; border: 1px solid var(--edition-line); padding: 0; box-shadow: none; }
+.edition-page.festival-page-shell .festival-page-masthead-visual { grid-column: 2; grid-row: 1; align-self: stretch; min-width: 0; overflow: hidden; }
+.edition-page.festival-page-shell .festival-page-masthead-visual .festival-masthead-photo { width: 100%; min-width: 0; aspect-ratio: auto; margin: 0; min-height: 280px; height: 100%; border-radius: 8px; border: 1px solid var(--edition-line); padding: 0; box-shadow: none; }
 .edition-page.festival-page-shell .festival-masthead-photo img { height: 100%; object-fit: cover; }
-.edition-page.festival-page-shell .festival-masthead-photo figcaption { color: #f1e9dc; font-size: 11px; line-height: 1.6; }
-.edition-page.festival-page-shell .festival-page-content { max-width: 1312px; padding-top: 44px; padding-bottom: 72px; }
+.edition-page.festival-page-shell .festival-masthead-photo figcaption { color: #f1e9dc; font-size: 12px; line-height: 1.6; }
+.edition-page.festival-page-shell .festival-page-content { width: 100%; max-width: var(--edition-content); padding: 32px var(--edition-gutter) 64px; }
+.festival-page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.festival-page-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 16px; border: 1px solid var(--edition-line); border-radius: 6px; font-size: 14px; color: var(--edition-paper); }
+.festival-page-actions a:first-child { background: #982b29; border-color: #bd4b45; color: #fff6eb; }
 body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-footer { background: #100e0e; border-color: var(--edition-line); }
 body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-footer-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; letter-spacing: 0; text-transform: none; color: #bcb3a9; }
+.site-footer :is(.site-footer-inner,.site-footer-meta) { width: 100%; max-width: var(--edition-content); padding-inline: var(--edition-gutter); }
+.edition-policy .policy-reader { max-width: 72ch; }
+.edition-policy .policy-reader > section:first-child { padding-top: 0; }
+.edition-policy .policy-reader h2 { font-size: 30px; line-height: 1.2; }
 
 @media (min-width: 1600px) {
   main.royal-home.home-premium.edition-home #hero .royal-hero-grid { grid-template-columns: 1fr 540px .82fr; }
@@ -186,7 +182,6 @@ body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-
   main.royal-home.home-premium.edition-home .festival-pulse-frame { height: 290px; }
 }
 @media (max-width: 767px) {
-  body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-partner-page) .site-navbar-dock { min-height: 68px; padding: 10px 20px; }
   main.royal-home.home-premium.edition-home #hero { padding-top: 98px; }
   main.royal-home.home-premium.edition-home #hero .royal-hero-masthead { gap: 10px; padding-inline: 16px; text-align: center; }
   main.royal-home.home-premium.edition-home #hero .guardian-institution { grid-column: 1 / -1; font-size: 10px; letter-spacing: .15em; }
@@ -245,12 +240,12 @@ body:has(.edition-home,.edition-page,.edition-events,.edition-schedule,.edition-
   main.royal-home.home-premium.edition-home .festival-pulse-frame figcaption strong { font-size: 28px; }
   main.royal-home.home-premium.edition-home .home-stats-grid { display: grid; grid-template-columns: 1fr 1fr; }
   main.royal-home.home-premium.edition-home .home-stat-card { padding: 18px; }
-  .edition-page.festival-page-shell .festival-page-masthead { padding: 112px 20px 32px; }
+  .edition-page.festival-page-shell .festival-page-masthead { padding: 108px 0 28px; }
   .edition-page.festival-page-shell .festival-page-masthead-inner--with-visual { display: block; }
-  .edition-page.festival-page-shell .festival-page-title { font-size: 56px; margin-top: 16px; }
-  .edition-page.festival-page-shell .festival-page-description { font-size: 14px; margin-top: 20px; }
-  .edition-page.festival-page-shell .festival-page-masthead-visual { margin-top: 28px; }
-  .edition-page.festival-page-shell .festival-masthead-photo { height: 300px; min-height: 0; }
+  .edition-page.festival-page-shell .festival-page-title { font-size: clamp(44px,12vw,56px); margin-top: 12px; }
+  .edition-page.festival-page-shell .festival-page-description { font-size: 15px; margin-top: 16px; }
+  .edition-page.festival-page-shell .festival-page-masthead-visual { margin-top: 24px; }
+  .edition-page.festival-page-shell .festival-page-masthead-visual .festival-masthead-photo { height: 220px; min-height: 0; }
   .edition-page.festival-page-shell .festival-page-content { padding-top: 32px; }
 }
 @media (max-width: 359px) {

@@ -16,7 +16,7 @@ export function Footer({ immersive = false }: { immersive?: boolean }) {
         </div>
       )}
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[1fr_auto]">
+      <div className="site-footer-inner relative mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[1fr_auto]">
         <div>
           <div className="flex items-center gap-3">
             <img
@@ -31,7 +31,7 @@ export function Footer({ immersive = false }: { immersive?: boolean }) {
             <div>
               <p className="font-display text-3xl tracking-wide text-foreground">{fest.name}</p>
               {immersive && (
-                <p className="mt-1 text-[0.52rem] uppercase tracking-[0.3em] text-accent">
+                <p className="mt-1 text-xs text-accent">
                   IGIMS Patna · December 18–20, 2026
                 </p>
               )}
@@ -42,7 +42,7 @@ export function Footer({ immersive = false }: { immersive?: boolean }) {
           </p>
           <a
             href={`mailto:${contact.email}`}
-            className="mt-4 inline-block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent"
+            className="mt-4 inline-flex min-h-11 items-center break-all text-sm text-accent"
           >
             {contact.email}
           </a>
@@ -62,7 +62,7 @@ export function Footer({ immersive = false }: { immersive?: boolean }) {
         </ul>
       </div>
 
-      <div className="relative mx-auto mt-10 flex max-w-7xl flex-col justify-between gap-3 border-t border-border px-5 pt-6 text-[0.58rem] uppercase tracking-[0.2em] text-muted-foreground sm:flex-row">
+      <div className="site-footer-meta relative mx-auto mt-10 flex max-w-7xl flex-col justify-between gap-3 border-t border-border px-5 pt-6 text-xs leading-6 text-muted-foreground sm:flex-row">
         <span>
           © {fest.name} · {fest.institution} · {fest.institutionLocation}
         </span>

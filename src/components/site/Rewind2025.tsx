@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { archive2025, archive2025Artists, archive2025Shots } from "@/data/archive2025";
+import { useReducedDecorativeMotion } from "@/hooks/use-decorative-motion";
 
 const CURATED_FRAME_INDEXES = [2, 22, 3, 17, 7, 16, 30, 33, 38, 10] as const;
 const ATMOSPHERE_FRAME_INDEXES = [22, 2, 21] as const;
@@ -31,9 +32,13 @@ function indexedFrame(index: number): IndexedFrame {
 }
 
 export function Rewind2025() {
+  const reduceMotion = useReducedDecorativeMotion();
   const [expanded, setExpanded] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [filmActive, setFilmActive] = useState(false);
+  const [loadedFrame, setLoadedFrame] = useState<number | null>(null);
+  const [failedFrame, setFailedFrame] = useState<number | null>(null);
+  const lightboxOpen = lightbox !== null;
   const sectionRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -70,13 +75,13 @@ export function Rewind2025() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateMotionPreference = () => {
-      if (reducedMotion.matches) setFilmActive(false);
+      if (reducedMotion.matches || reduceMotion) setFilmActive(false);
     };
     updateMotionPreference();
     reducedMotion.addEventListener("change", updateMotionPreference);
 
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      if (!reducedMotion.matches) setFilmActive(true);
+    if (reduceMotion || reducedMotion.matches || !("IntersectionObserver" in window)) {
+      if (!reduceMotion && !reducedMotion.matches) setFilmActive(true);
       return () => reducedMotion.removeEventListener("change", updateMotionPreference);
     }
 
@@ -90,10 +95,10 @@ export function Rewind2025() {
       observer.disconnect();
       reducedMotion.removeEventListener("change", updateMotionPreference);
     };
-  }, []);
+  }, [reduceMotion]);
 
   useEffect(() => {
-    if (lightbox === null) return;
+    if (!lightboxOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
@@ -122,14 +127,15 @@ export function Rewind2025() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    window.requestAnimationFrame(() => closeButtonRef.current?.focus());
+    const frame = window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      window.cancelAnimationFrame(frame);
       document.body.style.overflow = previousOverflow;
       returnFocusRef.current?.focus();
     };
-  }, [lightbox, close, step]);
+  }, [lightboxOpen, close, step]);
 
   return (
     <section
@@ -476,8 +482,24 @@ export function Rewind2025() {
             </button>
 
             <figure>
-              <img src={archive2025Shots[lightbox].url} alt={archive2025Shots[lightbox].alt} />
-              <figcaption>
+              <div className="rewind-lightbox-image" aria-busy={loadedFrame !== lightbox && failedFrame !== lightbox}>
+                <img
+                  key={lightbox}
+                  src={archive2025Shots[lightbox].url}
+                  alt={archive2025Shots[lightbox].alt}
+                  decoding="async"
+                  onLoad={() => { setLoadedFrame(lightbox); setFailedFrame(null); }}
+                  onError={() => setFailedFrame(lightbox)}
+                />
+                {loadedFrame !== lightbox && failedFrame !== lightbox && <p className="rewind-lightbox-status" role="status">Loading photograph…</p>}
+                {failedFrame === lightbox && (
+                  <div className="rewind-lightbox-status" role="status">
+                    <p>This photograph could not load.</p>
+                    <button type="button" onClick={() => step(1)}>Try the next photograph <ChevronRight size={16} aria-hidden="true" /></button>
+                  </div>
+                )}
+              </div>
+              <figcaption aria-live="polite" aria-atomic="true">
                 <span>CEREBREXIA 2025 · original archive</span>
                 <span>
                   {String(lightbox + 1).padStart(2, "0")} / {archive2025Shots.length}

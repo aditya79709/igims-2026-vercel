@@ -1,0 +1,30 @@
+.events-experience { min-width: 0; width: 100%; color: #f1e9dc; }
+.events-experience-stage { position: relative; isolation: isolate; height: clamp(235px, 24vw, 310px); margin: 12px 20px 0 0; perspective: 1100px; }
+.events-experience-card { position: absolute; inset: 0; overflow: hidden; border: 1px solid #c7a87966; border-radius: 5px; background: #24191b; opacity: 0; pointer-events: none; transform: translate3d(calc(var(--scene-slot) * 14px), calc(var(--scene-slot) * -8px), calc(var(--scene-slot) * -34px)) rotateY(calc(var(--scene-slot) * -5deg)) rotateZ(calc(var(--scene-slot) * 2deg)); transform-origin: 90% 50%; transition: transform 420ms cubic-bezier(.22,1,.36,1), opacity 300ms ease; }
+.events-experience-card[data-visible="true"] { opacity: 1; }
+.events-experience-card[data-front="true"] { z-index: 3; box-shadow: 0 18px 35px #0005; }
+.events-experience-card:not([data-front="true"]) { filter: brightness(.6); }
+.events-experience-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.events-experience-card::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent,#130d12e6); }
+.events-experience-category { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 6px 10px; border: 1px solid #f1e9dc55; border-radius: 3px; background: #130d12d9; font-size: 12px; }
+.events-experience-explore { position: absolute; z-index: 4; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; width: 100%; padding: 20px; text-align: left; color: #f1e9dc; background: transparent; border: 0; border-radius: 5px; cursor: pointer; font-size: 14px; }
+.events-experience-explore svg { width: 21px; height: 21px; flex-shrink: 0; transition: translate 200ms ease; }
+.events-experience-explore:hover svg { translate: 3px 0; }
+.events-experience-controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.events-experience-controls > button { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #c7a87955; border-radius: 50%; background: #21181a; color: #f1e9dc; transition: background-color 180ms ease; }
+.events-experience-controls > button:hover { background: #42262b; }
+.events-experience-controls svg { width: 17px; height: 17px; }
+.events-experience-controls p { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; font-size: 14px; }
+.events-experience-controls p > span:last-child { color: #c7a879; font-size: 11px; font-variant-numeric: tabular-nums; }
+.events-experience-dots { display: flex; gap: 5px; }
+.events-experience-dots i { width: 4px; height: 4px; border-radius: 50%; background: #77695d; }
+.events-experience-dots i[data-active="true"] { width: 13px; border-radius: 4px; background: #c7a879; }
+.events-experience-note { margin-top: 9px; color: #bcb3a9; font-size: 12px; line-height: 1.5; }
+.events-experience :is(button):focus-visible { outline: 2px solid #e4c692; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .events-experience-stage { height: 164px; margin-right: 18px; }
+  .events-experience-controls { margin-top: 10px; gap: 10px; }
+  .events-experience-explore { padding: 14px; }
+  .events-experience-category { top: 12px; left: 12px; padding: 4px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .events-experience-card, .events-experience button, .events-experience svg { transition: none; } }

@@ -47,10 +47,10 @@ export function RoyalAvatar({
 
   useEffect(() => {
     const element = holder.current;
+    setReady(false);
     if (!element || !enabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let canceled = false;
     let instance: RoyalAvatarController | undefined;
-    setReady(false);
     if (image.current?.complete && image.current.naturalWidth > 0) onArtLoadRef.current?.();
     async function mount() {
       try {
@@ -115,7 +115,9 @@ export function RoyalAvatar({
     >
       <img
         ref={image}
-        src={`${directory}royal-open.png`}
+        src={`${directory}royal-open-720.webp`}
+        srcSet={`${directory}royal-open-480.webp 480w, ${directory}royal-open-720.webp 720w, ${directory}royal-open-1080.webp 1080w`}
+        sizes="(max-width: 767px) 290px, (max-width: 1100px) 44vw, (max-height: 820px) 360px, 500px"
         alt={ready ? "" : "CEREBREXIA crowned-brain avatar"}
         aria-hidden={ready || undefined}
         width={1254}
@@ -124,6 +126,12 @@ export function RoyalAvatar({
         decoding="async"
         className="hero-avatar-frame"
         onLoad={() => onArtLoadRef.current?.()}
+        onError={(event) => {
+          const fallback = `${directory}royal-open.png`;
+          if (event.currentTarget.getAttribute("src") === fallback) return;
+          event.currentTarget.removeAttribute("srcset");
+          event.currentTarget.src = fallback;
+        }}
         style={{
           position: "absolute",
           inset: 0,

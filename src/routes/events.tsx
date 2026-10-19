@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Check, Plus, Search, Ticket, X } from "lucide-react";
+import { ArrowRight, Check, Plus, Search, X } from "lucide-react";
 
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 import { WhatsAppEventHelp } from "@/components/site/WhatsAppFab";
+import { EventsExperience } from "@/components/site/EventsExperience";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { fest } from "@/data/festData";
 import { useEventBasket } from "@/hooks/use-event-basket";
 import { toggleEventBasket } from "@/lib/event-basket";
 import { eventArtwork, eventArtworkSmall } from "@/lib/event-artwork";
-import { programmeWorlds } from "@/lib/programme-imagery";
 import "@/components/site/event-basket.css";
 import "@/components/site/edition-events.css";
 import {
@@ -36,29 +37,6 @@ const categoryImage: Record<string, string> = {
   Sports: catSports,
 };
 
-// Dedicated artwork for the six category portals. Keep this separate from the
-// catalogue fallback imagery so this visual refresh cannot alter event data or
-// the images attached to individual event cards.
-const categoryPortalImage: typeof programmeWorlds = {
-  Academic: programmeWorlds.Academic,
-  Art: programmeWorlds.Art,
-  Cultural: programmeWorlds.Cultural,
-  Informal: programmeWorlds.Informal,
-  Literary: programmeWorlds.Literary,
-  Sports: programmeWorlds.Sports,
-};
-
-const heroEventIds = [
-  "clinical-quiz",
-  "flamenco-group-dancing",
-  "football",
-  "chitraganga-painting",
-] as const;
-
-const heroEvents = heroEventIds
-  .map((id) => eventCatalogue.find((event) => event.id === id))
-  .filter((event): event is CatalogueEvent => Boolean(event));
-
 const description = `${eventCatalogue.length} competitions across academics, culture, art, sports, literary and informal categories at ${fest.name}.`;
 const title = `Events | ${fest.name}`;
 
@@ -83,6 +61,9 @@ function EventsPage() {
   const [selectionNotice, setSelectionNotice] = useState("");
   const [active, setActive] = useState<string>("All");
   const [query, setQuery] = useState("");
+  const [detailEvent, setDetailEvent] = useState<CatalogueEvent | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const detailTrigger = useRef<HTMLButtonElement | null>(null);
   const [catalogueStarted, setCatalogueStarted] = useState(false);
   const catalogueRef = useRef<HTMLDivElement>(null);
   const selectedIds = useMemo(() => new Set(basket.ids), [basket.ids]);
@@ -97,6 +78,12 @@ function EventsPage() {
     setSelectionNotice(
       `${event.name} ${updated.ids.includes(event.id) ? "added to" : "removed from"} your registration.`,
     );
+  };
+  const openDetails = (event: CatalogueEvent, trigger: HTMLButtonElement) => {
+    detailTrigger.current = trigger;
+    setSelectionNotice("");
+    setDetailEvent(event);
+    setDetailsOpen(true);
   };
 
   const filtered = useMemo(() => {
@@ -136,7 +123,6 @@ function EventsPage() {
   return (
     <div className={`events-universe edition-events ${showTray ? "has-registration-tray" : ""}`}>
       <Navbar />
-      <WhatsAppEventHelp raisedAboveTray={showTray} />
       <main>
         <section
           className="events-hero"
@@ -153,142 +139,17 @@ function EventsPage() {
                 <span>stage.</span>
               </h1>
               <p className="events-hero-intro">{description}</p>
-              <p className="events-imagery-note">
-                Programme photos are illustrative. The labelled 2025 archive shows the real
-                festival.
-              </p>
-
-              <div className="events-hero-index" role="group" aria-label="Festival event index">
-                <div>
-                  <strong>{eventCatalogue.length}</strong>
-                  <span>Events</span>
-                </div>
-                <div>
-                  <strong>{eventCategories.length}</strong>
-                  <span>Categories</span>
-                </div>
-                <div>
-                  <strong>03</strong>
-                  <span>Days</span>
-                </div>
-              </div>
-
               <div className="events-hero-actions">
-                <a href="#event-catalogue" className="events-primary-action">
-                  Explore the catalogue <ArrowDown aria-hidden="true" />
-                </a>
                 <Link to="/register" search={registrationSearch} className="events-text-action">
-                  Delegate registration <ArrowRight aria-hidden="true" />
+                  View Delegate Pass <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </div>
-
-            <div
-              className="events-hero-montage"
-              role="group"
-              aria-label="A selection of CEREBREXIA events"
-            >
-              <div className="events-orbit" aria-hidden="true" />
-              {heroEvents.map((event, index) => (
-                <figure
-                  key={event.id}
-                  className={`events-hero-frame events-hero-frame-${index + 1}`}
-                >
-                  <img
-                    src={eventArtwork[event.id] ?? categoryImage[event.category]}
-                    srcSet={
-                      eventArtworkSmall[event.id]
-                        ? `${eventArtworkSmall[event.id]} 480w, ${eventArtwork[event.id]} 960w`
-                        : undefined
-                    }
-                    sizes="(max-width: 767px) 44vw, 24vw"
-                    alt={`Illustrative photo for ${event.name}, a ${event.category} event`}
-                    width={1024}
-                    height={640}
-                    decoding="async"
-                    fetchPriority={index === 0 ? "high" : "auto"}
-                  />
-                  <figcaption>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <span>{event.name}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-
-          <div className="events-pass-ribbon">
-            <div className="events-pass-ribbon-inner">
-              <div className="events-pass-mark" aria-hidden="true">
-                <Ticket />
-              </div>
-              <div>
-                <p>Build your festival</p>
-                <h2>Delegate Pass + the events you choose</h2>
-              </div>
-              <p className="events-pass-explainer">
-                The three-day Delegate Pass and competition or workshop participation fees are shown
-                separately before payment.
-              </p>
-              <Link to="/register" search={registrationSearch}>
-                View Delegate Pass <ArrowRight aria-hidden="true" />
-              </Link>
-            </div>
+            <EventsExperience />
           </div>
         </section>
 
-        <section className="events-catalogue-shell" id="event-catalogue">
-          <div className="events-section-heading">
-            <div>
-              <p className="events-kicker">
-                <span /> Browse the catalogue
-              </p>
-              <h2>
-                A place for every talent.
-              </h2>
-            </div>
-            <p>
-              Move through every published category, then add the competitions and workshops that
-              match your CEREBREXIA experience.
-            </p>
-          </div>
-
-          <div className="events-category-rail" role="group" aria-label="Filter events by category">
-            {eventCategories.map((category, index) => {
-              const isActive = active === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActive(category)}
-                  aria-pressed={isActive}
-                  data-category={category.toLowerCase()}
-                  className={`events-category-portal ${isActive ? "is-active" : ""}`}
-                >
-                  <img
-                    src={categoryPortalImage[category].src}
-                    srcSet={categoryPortalImage[category].srcSet}
-                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 17vw"
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    width={768}
-                    height={512}
-                  />
-                  <span className="events-category-shade" />
-                  <span className="events-category-index">0{index + 1}</span>
-                  <span className="events-category-copy">
-                    <strong>{category}</strong>
-                    <span>{counts[category] ?? 0} events</span>
-                    {categoryPortalImage[category].archive && <small>2025 archive</small>}
-                  </span>
-                  <ArrowRight className="events-category-arrow" aria-hidden="true" />
-                </button>
-              );
-            })}
-          </div>
-
+        <section className="events-catalogue-shell" id="event-catalogue" aria-label="Browse events">
           <div className="events-command-bar" role="search">
             <div className="events-search-field">
               <Search aria-hidden="true" />
@@ -318,6 +179,23 @@ function EventsPage() {
             )}
           </div>
 
+          <div className="events-catalogue-tools">
+          <div className="events-category-filters" role="group" aria-label="Filter events by category">
+            {["All", ...eventCategories].map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActive(category)}
+                aria-pressed={active === category}
+                className={active === category ? "is-active" : ""}
+              >
+                {category} <span>{counts[category]}</span>
+              </button>
+            ))}
+          </div>
+          </div>
+          <p className="events-pass-note">The three-day Delegate Pass and event participation fees are reviewed separately before payment.</p>
+
           <div
             ref={catalogueRef}
             className="events-results"
@@ -343,7 +221,7 @@ function EventsPage() {
                 </button>
               </div>
             ) : (
-              <div className="events-card-grid">
+              <div key={`${active}:${query}`} className="events-card-grid">
                 {filtered.map((event, index) => (
                   <EventCard
                     key={event.id}
@@ -351,6 +229,8 @@ function EventsPage() {
                     eager={index < 3}
                     selected={selectedIds.has(event.id)}
                     onToggle={() => toggleEvent(event)}
+                    onDetails={(trigger) => openDetails(event, trigger)}
+                    revealIndex={index}
                   />
                 ))}
               </div>
@@ -398,6 +278,48 @@ function EventsPage() {
         </section>
       </main>
 
+      <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
+        <DialogContent
+          className="events-detail-dialog"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            detailTrigger.current?.focus();
+          }}
+        >
+          {detailEvent && (
+            <>
+              <img
+                className="events-detail-photo"
+                src={eventArtwork[detailEvent.id] ?? categoryImage[detailEvent.category]}
+                alt={`Illustrative photo for ${detailEvent.name}`}
+                width={1024}
+                height={640}
+                decoding="async"
+              />
+              <div className="events-detail-body">
+                <p className="events-detail-category">{detailEvent.category} · Programme illustration</p>
+                <DialogTitle>{detailEvent.name}</DialogTitle>
+                <DialogDescription>{detailEvent.description}</DialogDescription>
+                <dl className="events-detail-facts">
+                  <div><dt>Registration window</dt><dd>{detailEvent.regWindow}</dd></div>
+                  <div><dt>Participation fee</dt><dd>₹{eventParticipationFee(detailEvent)}</dd></div>
+                </dl>
+                <button
+                  type="button"
+                  className="events-detail-add"
+                  aria-pressed={selectedIds.has(detailEvent.id)}
+                  onClick={() => toggleEvent(detailEvent)}
+                >
+                  {selectedIds.has(detailEvent.id) ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}
+                  {selectedIds.has(detailEvent.id) ? "Added to registration" : "Add to registration"}
+                </button>
+                <p className="events-detail-feedback" role="status">{selectionNotice}</p>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
       <aside
         className={`events-registration-tray ${showTray ? "is-visible" : ""}`}
         aria-hidden={!showTray}
@@ -424,6 +346,7 @@ function EventsPage() {
         </Link>
       </aside>
 
+      <WhatsAppEventHelp raisedAboveTray={showTray} />
       <Footer />
     </div>
   );
@@ -434,19 +357,37 @@ function EventCard({
   eager,
   selected,
   onToggle,
+  onDetails,
+  revealIndex,
 }: {
   event: CatalogueEvent;
   eager: boolean;
   selected: boolean;
   onToggle: () => void;
+  onDetails: (trigger: HTMLButtonElement) => void;
+  revealIndex: number;
 }) {
   return (
-    <article id={`event-${event.id}`} className="events-card" data-selected={selected} style={{ scrollMarginTop: "200px" }}>
+    <article
+      id={`event-${event.id}`}
+      className={`events-card ${revealIndex < 6 ? "events-card-reveal" : ""}`}
+      data-selected={selected}
+      style={{ scrollMarginTop: "160px", animationDelay: `${Math.min(revealIndex, 5) * 25}ms` }}
+    >
       <header className="events-card-heading">
         <span className="edition-event-category">{event.category}</span>
-        <h2>{event.name}</h2>
+        <h2>
+          <button type="button" onClick={(click) => onDetails(click.currentTarget)}>
+            {event.name}<ArrowRight aria-hidden="true" />
+          </button>
+        </h2>
       </header>
-      <div className="events-card-media">
+      <button
+        type="button"
+        className="events-card-media"
+        aria-label={`View details for ${event.name}`}
+        onClick={(click) => onDetails(click.currentTarget)}
+      >
         <img
           src={eventArtwork[event.id] ?? categoryImage[event.category]}
           srcSet={
@@ -463,7 +404,7 @@ function EventCard({
           height={640}
         />
         {selected && <span className="events-image-selected"><Check size={14} aria-hidden="true" /> In your selection</span>}
-      </div>
+      </button>
       <div className="events-card-copy">
         <p>{event.description}</p>
         <div className="events-card-footer">

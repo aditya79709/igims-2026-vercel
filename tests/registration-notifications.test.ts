@@ -1053,7 +1053,7 @@ test("Pronites leads with three photo-neutral expected 2026 artists before the d
   for (const id of ["opening-night", "star-night", "pro-night"]) {
     assert.match(revealSource, new RegExp(`id: "${id}"`));
   }
-  assert.match(revealSource, /blur-\[7px\]/);
+  assert.doesNotMatch(revealSource, /<img\b/);
   for (const artist of ["Akhil Sachdeva", "Asees Kaur", "Darshan Raval"]) {
     assert.match(revealSource, new RegExp(`artist: "${artist}"`));
   }
@@ -1062,7 +1062,7 @@ test("Pronites leads with three photo-neutral expected 2026 artists before the d
   }
   assert.match(revealSource, /supportingAct: "DJ Night"/);
   assert.match(revealSource, /Expected artist/);
-  assert.match(revealSource, /alt=""[\s\S]{0,80}aria-hidden="true"/);
+  assert.match(routeSource, /Expected artists are provisional/);
   assert.match(archiveSource, /const featuredArtist = archive2025Artists\[0\]/);
   assert.match(archiveSource, /Final-night headliner|featuredArtist\.billing/);
   assert.match(archiveSource, /md:left-1\/2/);

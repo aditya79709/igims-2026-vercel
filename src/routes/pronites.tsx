@@ -52,7 +52,7 @@ function PronitesPage() {
       }
       editorial
     >
-      <div id="overview" className="scroll-mt-28 space-y-10 lg:space-y-14">
+      <div id="overview" className="scroll-mt-28 space-y-8 lg:space-y-10">
         <aside className="edition-night-admission">
           <Ticket aria-hidden="true" />
           <div>
@@ -65,11 +65,10 @@ function PronitesPage() {
 
         <section
           id="lineup-2026"
-          className="scroll-mt-28 space-y-8"
+          className="edition-night-section scroll-mt-28 space-y-6"
           aria-labelledby="lineup-2026-heading"
         >
-          <div className="gilded-rule" />
-          <div>
+          <div className="edition-night-heading">
             <p className="edition-night-eyebrow">
               The next chapter · 2026
             </p>
@@ -79,11 +78,7 @@ function PronitesPage() {
             >
               Your nights at CEREBREXIA.
             </h2>
-            <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-muted-foreground">
-              The expected artist names are shown as text while promotional portraits remain
-              withheld. Final artwork, billing and appearance details will follow the official
-              committee reveal.
-            </p>
+            <p className="edition-night-status">Expected artists are provisional. Final appearances and details will be confirmed by the organising committee.</p>
           </div>
 
           <ProNightLineup />

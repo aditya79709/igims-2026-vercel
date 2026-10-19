@@ -11,8 +11,10 @@ import "@/components/motion/guardian-awakening.css";
 
 import { Countdown } from "@/components/site/Countdown";
 import { additionalCtas, fest, heroActivities } from "@/data/festData";
+import { useReducedDecorativeMotion } from "@/hooks/use-decorative-motion";
 
 export function Hero({ openingPhase = "ready", immersive = false }: { openingPhase?: OpeningPhase; immersive?: boolean }) {
+  const reduceMotion = useReducedDecorativeMotion();
   const [active, setActive] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(true);
   const [artLoaded, setArtLoaded] = useState(false);
@@ -87,7 +89,7 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const sync = () => {
-      const run = active && !overlayOpen && openingPhase === "ready" && !document.hidden && !reduced.matches && !connection?.saveData;
+      const run = active && !overlayOpen && openingPhase === "ready" && !document.hidden && !reduceMotion && !reduced.matches && !connection?.saveData;
       const video = stormVideoRef.current;
       if (!run) video?.pause();
       else if (!stormSource) setStormSource(true);
@@ -99,14 +101,14 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
       reduced.removeEventListener("change", sync);
       stormVideoRef.current?.pause();
     };
-  }, [active, overlayOpen, openingPhase, immersive, stormSource]);
+  }, [active, overlayOpen, openingPhase, immersive, stormSource, reduceMotion]);
 
   return (
     <section
       ref={heroRef}
       id="hero"
       data-opening-phase={openingPhase}
-      data-motion={active && !overlayOpen && openingPhase === "ready" ? "active" : "paused"}
+      data-motion={active && !reduceMotion && !overlayOpen && openingPhase === "ready" ? "active" : "paused"}
       data-awakened={awakened ? "true" : "false"}
       className="hero-gothic hero-cinematic hero-guardian royal-hero relative flex min-h-[100svh] flex-col justify-center gap-6 overflow-hidden bg-background pb-36 pt-24 sm:gap-8 sm:pb-24"
     >
@@ -128,7 +130,7 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
       <GuardianScene
         heroRef={heroRef}
         stageRef={emblemStageRef}
-        paused={openingPhase !== "ready" || overlayOpen}
+        paused={openingPhase !== "ready" || overlayOpen || reduceMotion}
       />
 
       <div className="royal-hero-masthead relative z-10 flex flex-col items-center px-5 text-center">
@@ -175,8 +177,8 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
           >
             <div className="hero-guardian-art">
               <RoyalAvatar
-                enabled={openingPhase === "ready"}
-                paused={overlayOpen || !active || !awakened}
+                enabled={openingPhase === "ready" && !reduceMotion}
+                paused={overlayOpen || !active || !awakened || reduceMotion}
                 onArtLoad={() => setArtLoaded(true)}
               />
             </div>

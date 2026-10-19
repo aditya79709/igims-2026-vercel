@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import partnerHero from "@/assets/festival-imagery/archive-stage-960.webp";
+import partnerHero from "@/assets/festival-imagery/archive-crowd-960.webp";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 import { Sponsors } from "@/components/site/Sponsors";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/partner-with-us")({
       { property: "og:image", content: partnerHero },
       {
         property: "og:image:alt",
-        content: "CEREBREXIA 2025 illuminated main stage at IGIMS Patna",
+        content: "CEREBREXIA 2025 audience and illuminated stage at IGIMS Patna",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: partnerHero },
