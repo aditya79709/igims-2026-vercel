@@ -89,6 +89,16 @@ export function Navbar() {
   const desktopPronitesButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const header = headerRef.current;
+    // SVG backdrop filters are not interoperable. Other engines retain native glass.
+    const chromium = /(?:Chrome|Chromium|Edg)\//.test(navigator.userAgent) && !/(?:iPhone|iPad|iPod)/.test(navigator.userAgent);
+    if (header && chromium && CSS.supports("backdrop-filter", 'url("#cerebrexia-nav-liquid-prism")')) {
+      header.dataset.glassRefraction = "active";
+    }
+    return () => { if (header) delete header.dataset.glassRefraction; };
+  }, []);
+
+  useEffect(() => {
     setOpen(false);
     setPronitesOpen(false);
     setDesktopPronitesOpen(false);
@@ -208,8 +218,8 @@ export function Navbar() {
       background.push({ element, inert: element.inert });
       element.inert = true;
     };
-    const dock = headerRef.current?.querySelector<HTMLElement>(".site-navbar-dock");
-    if (dock) makeInert(dock);
+    // Keep the single top Close control interactive while isolating the rest of the page.
+    headerRef.current?.querySelectorAll<HTMLElement>(".site-navbar-brand, .site-desktop-command, .site-navbar-register").forEach(makeInert);
     // Inert siblings at each level, never an ancestor of the active dialog.
     let branch: HTMLElement | null = headerRef.current;
     while (branch?.parentElement) {
@@ -232,15 +242,16 @@ export function Navbar() {
         return;
       }
 
-      if (event.key !== "Tab" || !panel) return;
-      const controls = Array.from(panel.querySelectorAll<HTMLElement>(focusableSelector)).filter(
-        (control) => control.offsetParent !== null,
+      const dialog = headerRef.current;
+      if (event.key !== "Tab" || !dialog) return;
+      const controls = Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+        (control) => control.tabIndex >= 0 && control.offsetParent !== null && !control.closest("[inert]"),
       );
       if (controls.length === 0) return;
 
       const first = controls[0];
       const last = controls[controls.length - 1];
-      if (!panel.contains(document.activeElement)) {
+      if (!dialog.contains(document.activeElement)) {
         event.preventDefault();
         first.focus();
       } else if (event.shiftKey && document.activeElement === first) {
@@ -275,11 +286,24 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
+      role={open ? "dialog" : undefined}
+      aria-modal={open ? true : undefined}
+      aria-label={open ? "Site navigation" : undefined}
       data-scroll-hidden={hidden && !open && !pronitesOpen && !desktopPronitesOpen}
       data-glass-compact={compact && !open}
       data-menu-open={open}
       className={`site-header liquid-navigation fixed inset-x-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
     >
+      {/* Adapted from Web Squadron, Apple Liquid Glass Code 1: https://learn.websquadron.co.uk/codes/#apple-liquid-glass */}
+      <svg width="0" height="0" aria-hidden="true" focusable="false" className="liquid-nav-filters">
+        <defs>
+          <filter id="cerebrexia-nav-liquid-prism" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="turbulence" />
+            <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
+            <feDisplacementMap in="SourceGraphic" in2="softMap" scale="64" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
       <nav
         aria-label="Main navigation"
         className={`site-navbar-dock relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 ${
@@ -485,9 +509,8 @@ export function Navbar() {
       <div
         ref={mobileMenuRef}
         id="mobile-site-menu"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Site navigation"
+        role="navigation"
+        aria-label="Festival guide"
         aria-hidden={!open}
         inert={!open}
         className={`site-mobile-menu xl:hidden ${open ? "is-open" : "is-closed"}`}
@@ -501,7 +524,6 @@ export function Navbar() {
             <CalendarDays aria-hidden="true" />
             18–20 Dec
           </span>
-          <button type="button" className="site-menu-close" aria-label="Close menu" onClick={closeMobileMenu}><X aria-hidden="true" /></button>
         </div>
         <div className="site-menu-layout">
           <ul className="site-mobile-menu-list">
