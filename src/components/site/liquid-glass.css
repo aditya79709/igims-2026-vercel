@@ -35,7 +35,7 @@ html body .liquid-navigation .liquid-nav-reflection {
 /* Local contrast backing leaves the empty glass transparent, even over bright photos. */
 html body .liquid-navigation :is(.site-navbar-brand-copy,.site-desktop-command) {
   border-radius: 7px;
-  background: rgb(9 9 9 / 32%);
+  background: rgb(9 9 9 / 64%);
   box-shadow: 0 0 10px 5px rgb(9 9 9 / 24%);
 }
 /* The shared wordmark utility has a red bloom; keep that outside the clear navbar. */
@@ -45,11 +45,11 @@ html body .liquid-navigation .site-navbar-brand .wordmark {
   filter: none;
 }
 html body .liquid-navigation .site-menu-trigger {
-  background: rgb(9 9 9 / 40%) !important;
+  background: rgb(9 9 9 / 64%) !important;
   box-shadow: inset 0 1px 0 #ffffff1a !important;
 }
 @media (hover: hover) and (pointer: fine) {
-  html body .liquid-navigation .site-menu-trigger:hover { background: rgb(9 9 9 / 52%) !important; }
+  html body .liquid-navigation .site-menu-trigger:hover { background: rgb(9 9 9 / 72%) !important; }
 }
 html body .liquid-navigation :is(.site-mobile-menu,.site-pronites-panel) {
   border-color: rgb(255 255 255 / 28%);

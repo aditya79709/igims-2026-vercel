@@ -5,12 +5,10 @@ import {
   ChevronDown,
   Handshake,
   History,
-  Menu,
   Mic2,
   Music2,
   Sparkles,
   TicketCheck,
-  X,
 } from "lucide-react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { nextNavigationScroll, type NavigationScrollState } from "@/lib/navigation-scroll";
@@ -80,9 +78,11 @@ export function Navbar() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
+  const [menuInstant, setMenuInstant] = useState(false);
   const [pronitesOpen, setPronitesOpen] = useState(false);
   const [desktopPronitesOpen, setDesktopPronitesOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const keyboardMenuActivationRef = useRef(false);
   const brandRef = useRef<HTMLAnchorElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const desktopPronitesRef = useRef<HTMLLIElement>(null);
@@ -237,6 +237,7 @@ export function Navbar() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        setMenuInstant(true);
         setPronitesOpen(false);
         setOpen(false);
         return;
@@ -274,9 +275,19 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (open || !pronitesOpen) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finishReducedExit = () => { if (reduced.matches) setPronitesOpen(false); };
+    finishReducedExit();
+    reduced.addEventListener("change", finishReducedExit);
+    return () => reduced.removeEventListener("change", finishReducedExit);
+  }, [open, pronitesOpen]);
+
   const closeMobileMenu = () => {
+    setMenuInstant(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motionPreference === "reduced") setPronitesOpen(false);
     setOpen(false);
-    setPronitesOpen(false);
   };
 
   const closeMobileMenuAfterNavigation = () => {
@@ -290,17 +301,18 @@ export function Navbar() {
       aria-modal={open ? true : undefined}
       aria-label={open ? "Site navigation" : undefined}
       data-scroll-hidden={hidden && !open && !pronitesOpen && !desktopPronitesOpen}
-      data-glass-compact={compact && !open}
+      data-glass-compact={compact}
       data-menu-open={open}
+      data-menu-instant={menuInstant}
       className={`site-header liquid-navigation fixed inset-x-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
     >
       {/* Adapted from Web Squadron, Apple Liquid Glass Code 1: https://learn.websquadron.co.uk/codes/#apple-liquid-glass */}
       <svg width="0" height="0" aria-hidden="true" focusable="false" className="liquid-nav-filters">
         <defs>
-          <filter id="cerebrexia-nav-liquid-prism" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+          <filter id="cerebrexia-nav-liquid-prism" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
             <feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="turbulence" />
             <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
-            <feDisplacementMap in="SourceGraphic" in2="softMap" scale="64" xChannelSelector="R" yChannelSelector="G" />
+            <feDisplacementMap in="SourceGraphic" in2="softMap" scale="200" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
       </svg>
@@ -488,23 +500,31 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-site-menu"
+            onPointerDown={() => { keyboardMenuActivationRef.current = false; }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") keyboardMenuActivationRef.current = true;
+            }}
             onClick={() => {
-              if (open) setPronitesOpen(false);
+              setMenuInstant(keyboardMenuActivationRef.current);
+              if (keyboardMenuActivationRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPronitesOpen(false);
+              keyboardMenuActivationRef.current = false;
               setOpen(!open);
             }}
             className="site-menu-trigger inline-flex items-center justify-center text-foreground transition-transform duration-300 active:scale-95 xl:hidden"
           >
             <span className="site-menu-trigger-label">{open ? "Close" : "Menu"}</span>
-            <span
-              className={`site-menu-trigger-icon block transition-transform duration-300 ${open ? "rotate-90" : "rotate-0"}`}
-            >
-              {open ? <X size={22} /> : <Menu size={22} />}
+            <span className="site-menu-trigger-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                <line className="site-menu-icon-line" x1="4" y1="6" x2="20" y2="6" />
+                <line className="site-menu-icon-line" x1="4" y1="12" x2="20" y2="12" />
+                <line className="site-menu-icon-line" x1="4" y1="18" x2="20" y2="18" />
+              </svg>
             </span>
           </button>
         </div>
       </nav>
 
-      {open && <button type="button" tabIndex={-1} aria-hidden="true" className="site-menu-backdrop" onClick={closeMobileMenu} />}
+      <button type="button" tabIndex={-1} aria-hidden="true" inert={!open} className="site-menu-backdrop" onClick={closeMobileMenu} />
 
       <div
         ref={mobileMenuRef}
@@ -513,6 +533,9 @@ export function Navbar() {
         aria-label="Festival guide"
         aria-hidden={!open}
         inert={!open}
+        onTransitionEnd={(event) => {
+          if (!open && event.target === event.currentTarget && event.propertyName === "transform") setPronitesOpen(false);
+        }}
         className={`site-mobile-menu xl:hidden ${open ? "is-open" : "is-closed"}`}
       >
         <div className="site-mobile-menu-heading">
@@ -528,7 +551,7 @@ export function Navbar() {
         <div className="site-menu-layout">
           <ul className="site-mobile-menu-list">
             {primaryNavLinks.map((link, index) => (
-              <li key={link.to} className="animate-menu-row">
+              <li key={link.to} className="site-mobile-menu-item">
                 {link.to === "/pronites" ? (
                   <div className="border-y border-border/70 py-1">
                     <div className="flex items-center justify-between gap-3">
@@ -540,7 +563,7 @@ export function Navbar() {
                         className="site-mobile-nav-link nav-link inline-flex py-2.5 text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary"
                       >
                         <span>0{index + 1}</span>
-                        <span>{link.label}</span>
+                        <span className="site-mobile-nav-mask"><span className="site-mobile-nav-label">{link.label}</span></span>
                       </Link>
                       <button
                         type="button"
@@ -594,7 +617,7 @@ export function Navbar() {
                     className="site-mobile-nav-link nav-link inline-flex py-2.5 text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary"
                   >
                     <span>0{index + 1}</span>
-                    <span>{link.label}</span>
+                    <span className="site-mobile-nav-mask"><span className="site-mobile-nav-label">{link.label}</span></span>
                     {link.to === "/schedule" && (
                       <span
                         className="site-mobile-schedule-status"
@@ -613,7 +636,7 @@ export function Navbar() {
           </ul>
           <div className="site-menu-actions">
             <div
-              className="site-mobile-utilities animate-menu-row"
+              className="site-mobile-utilities"
               role="group"
               aria-label="Delegate and partnership actions"
             >
@@ -627,7 +650,7 @@ export function Navbar() {
                     to={link.to}
                     onClick={closeMobileMenuAfterNavigation}
                     activeProps={{ className: "is-active" }}
-                    className={`site-mobile-utility ${isPass ? "site-mobile-utility-pass" : ""} ${isPartner ? "site-mobile-utility-partner" : ""}`}
+                    className={`site-mobile-utility animate-menu-row ${isPass ? "site-mobile-utility-pass" : ""} ${isPartner ? "site-mobile-utility-partner" : ""}`}
                   >
                     <span className="site-mobile-utility-icon" aria-hidden="true">
                       <Icon />
