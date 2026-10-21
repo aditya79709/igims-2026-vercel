@@ -19,6 +19,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteAnnouncement } from "@/components/site/SiteAnnouncement";
 import { MotionOrchestrator } from "@/components/site/MotionOrchestrator";
 import { getActiveSiteAnnouncements } from "@/lib/announcement.functions";
+import { openingBootstrap } from "@/components/motion/opening-bootstrap";
 
 function NotFoundComponent() {
   return (
@@ -139,8 +140,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: openingBootstrap }} />
         <HeadContent />
       </head>
       <body>

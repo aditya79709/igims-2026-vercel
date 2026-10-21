@@ -24,6 +24,8 @@ type AvatarModule = {
       breeze: number;
       shine: number;
       look: "natural";
+      images: HTMLImageElement[];
+      paused: boolean;
     },
   ): Promise<RoyalAvatarController>;
 };
@@ -51,12 +53,25 @@ export function RoyalAvatar({
     if (!element || !enabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let canceled = false;
     let instance: RoyalAvatarController | undefined;
+    delete element.dataset.avatarPrepared;
     if (image.current?.complete && image.current.naturalWidth > 0) onArtLoadRef.current?.();
     async function mount() {
       try {
         const base = new URL(directory, document.baseURI);
-        const moduleUrl = new URL("royal-avatar.js?v=interactive-live-20261010", base).href;
-        const module = (await import(/* @vite-ignore */ moduleUrl)) as AvatarModule;
+        const moduleUrl = new URL("royal-avatar.js?v=opening-preparation-20261021", base).href;
+        // Fetch/decode full-quality textures alongside the module graph, rather
+        // than waiting for both Three.js chunks before discovering the images.
+        const imagesReady = Promise.all(["royal-open.png", "royal-closed.png"].map(async name => {
+          const image = new Image();
+          image.decoding = "async";
+          image.fetchPriority = "low";
+          image.src = new URL(name, base).href;
+          await image.decode();
+          return image;
+        }));
+        const [module, images] = await Promise.all([
+          import(/* @vite-ignore */ moduleUrl) as Promise<AvatarModule>, imagesReady,
+        ]);
         if (canceled) return;
         instance = await module.mountRoyalAvatar(element!, {
           assetBase: base.href,
@@ -67,6 +82,8 @@ export function RoyalAvatar({
           breeze: 0.65, // Breeze strength: 65% (the requested "bridge" setting).
           shine: 1, // Crown brilliance: 100%.
           look: "natural",
+          images,
+          paused: pausedRef.current,
         });
         if (canceled) {
           instance.dispose();
@@ -78,12 +95,16 @@ export function RoyalAvatar({
         instance?.dispose();
         // Keep the original portrait visible if WebGL or asset loading fails.
         return;
+      } finally {
+        if (!canceled) {
+          element!.dataset.avatarPrepared = "true";
+          document.dispatchEvent(new Event("cerebrexia:portrait-prepared"));
+        }
       }
       controller.current = instance;
       setReady(true);
     }
-    // Keep the crisp poster throughout the opening and let the compositor
-    // finish the handoff before importing/compiling the interactive portrait.
+    // Preparation may overlap the intro; playback still obeys its handoff.
     let idle = 0;
     let timer = 0;
     if (typeof window.requestIdleCallback === "function")

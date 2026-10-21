@@ -57,7 +57,8 @@ test("homepage motion and interactive rendering share the explicit opening bound
     new URL("../src/components/motion/RoyalAvatar.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(hero, /enabled=\{openingPhase === "ready" && !reduceMotion\}/);
+  assert.match(hero, /enabled=\{openingPhase !== "pending" && !reduceMotion\}/);
+  assert.match(hero, /paused=\{openingPhase !== "ready"/);
   assert.match(hero, /data-motion=\{active && !reduceMotion && !overlayOpen && openingPhase === "ready"/);
   assert.match(avatar, /!element \|\| !enabled \|\| matchMedia/);
   assert.match(avatar, /cancelIdleCallback/);

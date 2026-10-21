@@ -26,7 +26,9 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
   const emblemStageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const sync = () =>
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
       setOverlayOpen(
         Boolean(
           document.querySelector(
@@ -34,7 +36,10 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
           ),
         ),
       );
-    const observer = new MutationObserver(sync);
+    };
+    const observer = new MutationObserver(() => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    });
     observer.observe(document.body, {
       childList: true,
       subtree: true,
@@ -42,7 +47,7 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
       attributeFilter: ["class", "open", "data-state"],
     });
     sync();
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
 
   useEffect(() => {
@@ -91,6 +96,8 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
     const sync = () => {
       const run = active && !overlayOpen && openingPhase === "ready" && !document.hidden && !reduceMotion && !reduced.matches && !connection?.saveData;
       const video = stormVideoRef.current;
+      if (active && openingPhase !== "pending" && !reduceMotion && !reduced.matches && !connection?.saveData && !stormSource)
+        setStormSource(true);
       if (!run) video?.pause();
       else if (!stormSource) setStormSource(true);
       else void video?.play().catch(() => { /* The poster remains if autoplay is unavailable. */ });
@@ -119,7 +126,7 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
             ref={stormVideoRef}
             className="edition-storm-video"
             src={stormSource ? "/media/storm-clouds-loop.mp4" : undefined}
-            muted loop playsInline preload="none" disablePictureInPicture
+            muted loop playsInline preload={stormSource ? "auto" : "none"} disablePictureInPicture
             onPlaying={() => setStormPlaying(true)}
             onError={() => setStormPlaying(false)}
             tabIndex={-1}
@@ -177,8 +184,8 @@ export function Hero({ openingPhase = "ready", immersive = false }: { openingPha
           >
             <div className="hero-guardian-art">
               <RoyalAvatar
-                enabled={openingPhase === "ready" && !reduceMotion}
-                paused={overlayOpen || !active || !awakened || reduceMotion}
+                enabled={openingPhase !== "pending" && !reduceMotion}
+                paused={openingPhase !== "ready" || overlayOpen || !active || !awakened || reduceMotion}
                 onArtLoad={() => setArtLoaded(true)}
               />
             </div>

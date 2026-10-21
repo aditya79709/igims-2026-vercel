@@ -1,3 +1,10 @@
+/* The same intro surface covers first paint, before React takes ownership. */
+html[data-opening-boot="pending"] .awakening-entrance:not([open]) {
+  display: block;
+}
+html[data-opening-boot="pending"] {
+  overflow: hidden;
+}
 .awakening-entrance {
   --entrance-duration: 3.2s;
   --entrance-handoff: 480ms;

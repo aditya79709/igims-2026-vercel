@@ -134,7 +134,7 @@ export async function mountRoyalAvatar(holder, options={}){
   const loader=new THREE.TextureLoader();
   let open,closed;
   try{
-    [open,closed]=await Promise.all([
+    [open,closed]=options.images ? options.images.map(image=>{const texture=new THREE.Texture(image);texture.needsUpdate=true;return texture;}) : await Promise.all([
       loader.loadAsync(new URL(options.openUrl || 'royal-open.png',imageBase).href),
       loader.loadAsync(new URL(options.closedUrl || 'royal-closed.png',imageBase).href)
     ]);
@@ -161,8 +161,22 @@ export async function mountRoyalAvatar(holder, options={}){
     flare.scale.setScalar(Math.max(g[2],g[3])*2.5);
     return {flare,i};
   });
+  // Preserve the shaders and original textures. Compile asynchronously where
+  // supported, then give the browser a task boundary between texture uploads.
+  const yieldToBrowser=()=>new Promise(resolve=>setTimeout(resolve,0));
+  try{
+    await renderer.compileAsync(scene,camera);
+    await yieldToBrowser();
+    renderer.initTexture(open);
+    await yieldToBrowser();
+    renderer.initTexture(closed);
+    await yieldToBrowser();
+  }catch(error){
+    open.dispose();closed.dispose();geometry.dispose();material.dispose();
+    jewels.forEach(j=>j.flare.material.dispose());renderer.dispose();canvas.remove();throw error;
+  }
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=preference.matches,manualPaused=false,visible=true,disposed=false,time=0,previous=performance.now(),blinkAt=-100,nextBlink=3.8,burstAt=options.autoBurst===true?2.5:-100,forcedBlink=null,forcedBurst=null;
+  let paused=options.paused===true||preference.matches,manualPaused=options.paused===true,visible=true,disposed=false,time=0,previous=performance.now(),blinkAt=-100,nextBlink=3.8,burstAt=options.autoBurst===true?2.5:-100,forcedBlink=null,forcedBurst=null;
   const target=new THREE.Vector2(),pose=new THREE.Vector2();
   const settings={breeze:options.breeze??.55,shine:options.shine??1,hairWave:options.hairWave??.85,look:options.look==='dramatic'?'dramatic':'natural'};
   const windTarget=new THREE.Vector2(),wind=new THREE.Vector2(),windVelocity=new THREE.Vector2();

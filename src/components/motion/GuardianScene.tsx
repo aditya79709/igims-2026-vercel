@@ -15,6 +15,9 @@ export function GuardianScene({
   paused?: boolean;
 }) {
   const sceneRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(paused);
+  const syncRef = useRef<() => void>(() => {});
+  pausedRef.current = paused;
   const [running, setRunning] = useState(false);
   const [geometry, setGeometry] = useState<GuardianGeometry | null>(null);
 
@@ -30,7 +33,7 @@ export function GuardianScene({
     const sync = () => {
       const active =
         allowed &&
-        !paused &&
+        !pausedRef.current &&
         visible &&
         !document.hidden &&
         !reduced.matches &&
@@ -41,6 +44,7 @@ export function GuardianScene({
       hero.dataset.guardianMotion = active ? "active" : "paused";
       setRunning(active);
     };
+    syncRef.current = sync;
     const queueSync = () => {
       if (!scheduled)
         scheduled = requestAnimationFrame(() => {
@@ -107,8 +111,11 @@ export function GuardianScene({
       reduced.removeEventListener("change", sync);
       delete hero.dataset.guardianMotion;
       hero.style.removeProperty("--guardian-floor");
+      syncRef.current = () => {};
     };
-  }, [heroRef, stageRef, paused]);
+  }, [heroRef, stageRef]);
+
+  useEffect(() => { syncRef.current(); }, [paused]);
 
   useEffect(() => {
     if (!running || !geometry || !sceneRef.current) return;
