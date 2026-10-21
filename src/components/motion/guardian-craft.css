@@ -31,6 +31,44 @@
 .guardian-scene:not([data-running="true"]) .guardian-craft-wing {
   animation-play-state: paused;
 }
+
+main.royal-home.home-premium #hero[data-scene-depth] .edition-stage-backdrop :is(img, video) {
+  top: -72px;
+  height: min(calc(100% + 144px), 1064px);
+  translate: 0 var(--scene-cloud-y, 0px);
+}
+main.royal-home.home-premium #hero[data-scene-depth] .hero-guardian-art {
+  translate: 0 var(--scene-portrait-y, 0px);
+}
+#hero[data-scene-depth] .guardian-flock-rear {
+  translate: 0 var(--scene-rear-y, 0px);
+}
+#hero[data-scene-depth] .guardian-flock-front {
+  translate: 0 var(--scene-near-y, 0px);
+}
+.hero-gothic.hero-guardian .guardian-flock-front {
+  z-index: 9;
+}
+.guardian-craft-mist {
+  position: absolute;
+  z-index: 6;
+  top: calc(var(--guardian-floor) - 180px);
+  left: -8%;
+  width: 116%;
+  height: 230px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 65%, #8d858128, transparent 47%),
+    radial-gradient(ellipse at 87% 62%, #9a919126, transparent 45%);
+  translate: 0 var(--scene-mist-y, 0px);
+}
+@media (max-width: 767px) {
+  .guardian-craft-mist {
+    top: calc(var(--guardian-floor) - 100px);
+    height: 140px;
+    opacity: 0.55;
+  }
+}
 @keyframes guardian-craft-stroke-left {
   0%,
   48%,
@@ -78,5 +116,9 @@
 @media (prefers-reduced-motion: reduce) {
   .guardian-craft-wing {
     animation: none;
+  }
+  #hero[data-scene-depth] :is(.hero-guardian-art, .guardian-flock, .guardian-craft-mist),
+  main.royal-home.home-premium #hero[data-scene-depth] .edition-stage-backdrop :is(img, video) {
+    translate: none;
   }
 }

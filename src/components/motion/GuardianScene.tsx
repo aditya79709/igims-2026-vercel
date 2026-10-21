@@ -4,6 +4,7 @@ import stormSmall from "@/assets/festival-imagery/royal-veil-960.webp";
 import { GUARDIAN_CYCLE_MS, guardianFlightFrames, type GuardianGeometry } from "./guardian-flight";
 import "./guardian-scene.css";
 import "./guardian-craft.css";
+import { useGuardianDepth } from "./use-guardian-depth";
 
 export function GuardianScene({
   heroRef,
@@ -25,6 +26,7 @@ export function GuardianScene({
   const [running, setRunning] = useState(false);
   const [geometry, setGeometry] = useState<GuardianGeometry | null>(null);
   runningRef.current = running;
+  useGuardianDepth(heroRef, running);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -206,6 +208,7 @@ export function GuardianScene({
       <div className="guardian-red-light" />
       <div className="guardian-mist guardian-mist-left" />
       <div className="guardian-mist guardian-mist-right" />
+      <div className="guardian-craft-mist" />
       {["rear", "front"].map((layer) => (
         <div key={layer} className={`guardian-flock guardian-flock-${layer}`}>
           {Array.from({ length: count }, (_, index) => index)
