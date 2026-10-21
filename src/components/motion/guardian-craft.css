@@ -1,0 +1,82 @@
+/* The existing storm and portrait retain their own renderers and lifecycle. */
+.guardian-bat-definitions {
+  position: absolute;
+  overflow: hidden;
+}
+.guardian-scene[data-scene-craft] .guardian-bat-figure {
+  aspect-ratio: 12 / 7;
+  perspective: 220px;
+  filter: none;
+}
+.guardian-bat-anatomy {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.guardian-craft-wing {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation-duration: var(--wing-period);
+  animation-delay: var(--wing-delay);
+  animation-timing-function: cubic-bezier(0.4, 0, 0.45, 1);
+  animation-iteration-count: infinite;
+}
+.guardian-craft-wing-left {
+  animation-name: guardian-craft-stroke-left;
+}
+.guardian-craft-wing-right {
+  animation-name: guardian-craft-stroke-right;
+}
+.guardian-scene:not([data-running="true"]) .guardian-craft-wing {
+  animation-play-state: paused;
+}
+@keyframes guardian-craft-stroke-left {
+  0%,
+  48%,
+  100% {
+    transform: rotateY(14deg) rotateZ(-3deg);
+  }
+  8%,
+  25% {
+    transform: rotateY(64deg) rotateZ(13deg);
+  }
+  16%,
+  34% {
+    transform: rotateY(-22deg) rotateZ(-8deg);
+  }
+  41% {
+    transform: rotateY(56deg) rotateZ(10deg);
+  }
+  61%,
+  89% {
+    transform: rotateY(9deg) rotateZ(-2deg);
+  }
+}
+@keyframes guardian-craft-stroke-right {
+  0%,
+  48%,
+  100% {
+    transform: rotateY(-14deg) rotateZ(3deg);
+  }
+  8%,
+  25% {
+    transform: rotateY(-64deg) rotateZ(-13deg);
+  }
+  16%,
+  34% {
+    transform: rotateY(22deg) rotateZ(8deg);
+  }
+  41% {
+    transform: rotateY(-56deg) rotateZ(-10deg);
+  }
+  61%,
+  89% {
+    transform: rotateY(-9deg) rotateZ(2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guardian-craft-wing {
+    animation: none;
+  }
+}
