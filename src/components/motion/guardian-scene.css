@@ -11,8 +11,7 @@
 .guardian-environment,
 .guardian-blue-light,
 .guardian-red-light,
-.guardian-mist,
-.guardian-flock {
+.guardian-mist {
   position: absolute;
   pointer-events: none;
 }
@@ -82,57 +81,6 @@
   animation-delay: -7s;
   animation-direction: alternate-reverse;
 }
-.guardian-flock {
-  inset: 0 0 auto;
-  height: var(--guardian-floor);
-  overflow: hidden;
-  contain: layout paint style;
-}
-.guardian-flock-rear {
-  z-index: 3;
-}
-.guardian-flock-front {
-  z-index: 12;
-}
-.guardian-bat {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-}
-.guardian-bat-figure {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  perspective: 180px;
-  filter: drop-shadow(0 0.65px 0.35px #7a223b8a);
-}
-.guardian-bat-figure img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: auto;
-  animation-duration: var(--wing-period);
-  animation-delay: var(--wing-delay);
-  animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
-  animation-iteration-count: infinite;
-}
-.guardian-bat-left {
-  clip-path: inset(0 54% 0 0);
-  transform-origin: 46% 46%;
-  animation-name: guardian-left-wing;
-}
-.guardian-bat-right {
-  clip-path: inset(0 0 0 54%);
-  transform-origin: 54% 46%;
-  animation-name: guardian-right-wing;
-}
-.guardian-bat-body {
-  clip-path: inset(0 44% 0 44%);
-  animation: none !important;
-}
 .hero-guardian .hero-guardian-art {
   position: relative;
   width: 100%;
@@ -196,7 +144,7 @@
 .hero-guardian:not([data-guardian-motion="active"]) .hero-guardian-art,
 .hero-guardian:not([data-guardian-motion="active"]) .guardian-crown-light,
 .guardian-scene:not([data-running="true"])
-  :is(.guardian-blue-light, .guardian-red-light, .guardian-mist, .guardian-bat img) {
+  :is(.guardian-blue-light, .guardian-red-light, .guardian-mist) {
   animation-play-state: paused;
 }
 @keyframes guardian-awaken {
@@ -266,32 +214,6 @@
     transform: translate3d(20px, -9px, 0) scale(1.025);
   }
 }
-@keyframes guardian-left-wing {
-  0%,
-  18%,
-  100% {
-    transform: rotateY(0) rotateZ(0);
-  }
-  46% {
-    transform: rotateY(58deg) rotateZ(16deg);
-  }
-  72% {
-    transform: rotateY(-18deg) rotateZ(-7deg);
-  }
-}
-@keyframes guardian-right-wing {
-  0%,
-  18%,
-  100% {
-    transform: rotateY(0) rotateZ(0);
-  }
-  46% {
-    transform: rotateY(-58deg) rotateZ(-16deg);
-  }
-  72% {
-    transform: rotateY(18deg) rotateZ(7deg);
-  }
-}
 @media (max-width: 767px) {
   .hero-gothic.hero-guardian {
     padding-top: 100px;
@@ -344,13 +266,9 @@
       .guardian-crown-light,
       .guardian-blue-light,
       .guardian-red-light,
-      .guardian-mist,
-      .guardian-bat img
+      .guardian-mist
     ) {
     animation: none !important;
-  }
-  .guardian-flock {
-    display: none;
   }
   .hero-guardian .guardian-crown-light {
     opacity: 0.15;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 
-/** Small, natural-flow depth. The existing flock owns visibility and pausing. */
+/** Small, natural-flow depth. GuardianScene owns visibility and pausing. */
 export function useGuardianDepth(heroRef: RefObject<HTMLElement | null>, active: boolean) {
   const activeRef = useRef(active);
   const syncRef = useRef(() => {});
@@ -12,13 +12,7 @@ export function useGuardianDepth(heroRef: RefObject<HTMLElement | null>, active:
     let frame = 0;
     let last = "";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const properties = [
-      "--scene-cloud-y",
-      "--scene-portrait-y",
-      "--scene-rear-y",
-      "--scene-near-y",
-      "--scene-mist-y",
-    ];
+    const properties = ["--scene-cloud-y", "--scene-portrait-y", "--scene-mist-y"];
     hero.dataset.sceneDepth = "layered";
     const update = () => {
       frame = 0;
@@ -29,13 +23,9 @@ export function useGuardianDepth(heroRef: RefObject<HTMLElement | null>, active:
         Math.max(0, -bounds.top) / Math.max(1, Math.min(bounds.height, innerHeight)),
       );
       const phone = innerWidth < 768;
-      const values = [
-        phone ? 20 : 42,
-        phone ? 8 : 16,
-        phone ? -24 : -44,
-        phone ? -44 : -90,
-        phone ? -64 : -125,
-      ].map((distance) => `${(progress * distance).toFixed(2)}px`);
+      const values = [phone ? 20 : 42, phone ? 8 : 16, phone ? -64 : -125].map(
+        (distance) => `${(progress * distance).toFixed(2)}px`,
+      );
       const state = values.join("|");
       if (state === last) return;
       last = state;

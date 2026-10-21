@@ -264,10 +264,6 @@
   }
 }
 
-.royal-hero .guardian-flock-front {
-  z-index: 11;
-}
-
 @media (min-width: 1440px) {
   .hero-gothic.hero-cinematic.hero-guardian.royal-hero {
     padding-top: clamp(7.25rem, 8vw, 8.5rem);

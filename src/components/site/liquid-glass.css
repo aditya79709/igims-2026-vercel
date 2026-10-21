@@ -32,11 +32,17 @@ html body .liquid-navigation .liquid-nav-reflection {
   animation: none !important;
   pointer-events: none;
 }
-/* Local contrast backing leaves the empty glass transparent, even over bright photos. */
+/* One continuous glass surface, not an opaque slab behind the labels. */
 html body .liquid-navigation :is(.site-navbar-brand-copy,.site-desktop-command) {
-  border-radius: 7px;
-  background: rgb(9 9 9 / 64%);
-  box-shadow: 0 0 10px 5px rgb(9 9 9 / 24%);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 1px 2px #0009;
+}
+html body .liquid-navigation :is(.site-desktop-nav-link,.site-navbar-utility),
+html body .liquid-navigation :is(.site-desktop-nav-link,.site-navbar-utility):is(:hover,.is-active,[data-status="active"]) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 /* The shared wordmark utility has a red bloom; keep that outside the clear navbar. */
 html body .liquid-navigation .site-navbar-brand .wordmark {
@@ -45,11 +51,11 @@ html body .liquid-navigation .site-navbar-brand .wordmark {
   filter: none;
 }
 html body .liquid-navigation .site-menu-trigger {
-  background: rgb(9 9 9 / 64%) !important;
+  background: rgb(255 255 255 / 4%) !important;
   box-shadow: inset 0 1px 0 #ffffff1a !important;
 }
 @media (hover: hover) and (pointer: fine) {
-  html body .liquid-navigation .site-menu-trigger:hover { background: rgb(9 9 9 / 72%) !important; }
+  html body .liquid-navigation .site-menu-trigger:hover { background: rgb(255 255 255 / 8%) !important; }
 }
 html body .liquid-navigation :is(.site-mobile-menu,.site-pronites-panel) {
   border-color: rgb(255 255 255 / 28%);

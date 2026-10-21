@@ -18,7 +18,6 @@ html body .site-header.liquid-navigation {
   translate: none;
   transition: translate 240ms cubic-bezier(.22,1,.36,1);
 }
-html body .site-header.liquid-navigation[data-scroll-hidden="true"]:not([data-menu-open="true"]) { translate: 0 calc(-100% - 32px - env(safe-area-inset-top, 0px)); pointer-events: none; }
 html body .site-header.liquid-navigation:has(:focus-visible) { translate: none !important; pointer-events: auto; }
 html body .site-header.liquid-navigation .site-navbar-dock {
   display: grid !important;

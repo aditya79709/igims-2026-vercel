@@ -74,7 +74,6 @@ const utilityNavLinks = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
   const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
@@ -136,11 +135,11 @@ export function Navbar() {
   }, [desktopPronitesOpen]);
 
   useEffect(() => {
-    document.documentElement.dataset.navigationHidden = String(hidden && !open && !pronitesOpen && !desktopPronitesOpen);
+    document.documentElement.dataset.navigationHidden = "false";
     return () => {
       delete document.documentElement.dataset.navigationHidden;
     };
-  }, [hidden, open, pronitesOpen, desktopPronitesOpen]);
+  }, []);
 
   useEffect(() => {
     document.addEventListener("click", captureRegistrationLaunch, true);
@@ -149,33 +148,22 @@ export function Navbar() {
 
   useEffect(() => {
     let frame = 0;
-    // Restored positions and route changes start visible. Only subsequent movement hides it.
+    // Scroll changes the glass material and compact size, never its visibility.
     let state: NavigationScrollState = {
       anchor: Math.max(0, window.scrollY),
       hidden: false,
       scrolled: window.scrollY > 64,
     };
-    setHidden(false);
     setScrolled(state.scrolled);
     setCompact(state.scrolled);
     const update = () => {
       frame = 0;
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const next = nextNavigationScroll(state, window.scrollY, maxY);
-      const focused = document.activeElement;
-      const keyboardInNav =
-        !!focused && !!headerRef.current?.contains(focused) && focused.matches(":focus-visible");
-      if (open || pronitesOpen || desktopPronitesOpen || keyboardInNav) {
-        next.hidden = false;
-        next.anchor = Math.max(0, Math.min(window.scrollY, maxY));
-      }
-      // React updates only when visibility/material states change, never every frame.
+      // React updates only when material states change, never every frame.
       if (next.scrolled !== state.scrolled) {
         setScrolled(next.scrolled);
         setCompact(next.scrolled);
-      }
-      if (next.hidden !== state.hidden) {
-        setHidden(next.hidden);
       }
       state = next;
     };
@@ -193,7 +181,6 @@ export function Navbar() {
       viewportHeight = window.innerHeight;
       if (!meaningful) return; // Mobile browser address-bar motion is not an orientation change.
       state = { anchor: Math.max(0, window.scrollY), hidden: false, scrolled: window.scrollY > 64 };
-      setHidden(false);
       setCompact(state.scrolled);
       setScrolled(state.scrolled);
     };
@@ -203,7 +190,7 @@ export function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, [open, pronitesOpen, desktopPronitesOpen, pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -300,7 +287,7 @@ export function Navbar() {
       role={open ? "dialog" : undefined}
       aria-modal={open ? true : undefined}
       aria-label={open ? "Site navigation" : undefined}
-      data-scroll-hidden={hidden && !open && !pronitesOpen && !desktopPronitesOpen}
+      data-scroll-hidden="false"
       data-glass-compact={compact}
       data-menu-open={open}
       data-menu-instant={menuInstant}
