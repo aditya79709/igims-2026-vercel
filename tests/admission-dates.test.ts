@@ -15,7 +15,7 @@ test("daily QR admission: IST boundaries, all redemption paths, attribution and 
   const folder = new URL("../supabase/migrations/", import.meta.url);
   let historical: {id: string; pass_token: string} | undefined;
   for (const file of (await readdir(folder)).filter((f) => f.endsWith(".sql")).sort()) {
-    if (file === "20261022191755_daily_admission_qr.sql") {
+    if (file === "20261023015232_daily_admission_qr.sql") {
       historical = (await db.query<{id: string; pass_token: string}>(`insert into registrations
         (full_name,email,phone,college,payment_status,delegate_pass_included,fest_edition,selected_events)
         values('Historical fixture','history@example.invalid','9876543210','College','paid',true,'2026','[]') returning id,pass_token`)).rows[0];

@@ -95,7 +95,7 @@ if (mode === "database") {
     "tests/staff-access.test.ts",
     "tests/staff-endpoint.test.ts",
     "tests/pass-qr-design.test.ts",
-    "supabase/migrations/20261022191755_daily_admission_qr.sql",
+    "supabase/migrations/20261023015232_daily_admission_qr.sql",
   ]);
   const changed = [
     ...git(["diff", "--name-only", baseline]).split("\n"),
