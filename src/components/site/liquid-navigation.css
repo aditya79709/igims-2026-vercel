@@ -18,6 +18,10 @@ html body .site-header.liquid-navigation {
   translate: none;
   transition: translate 240ms cubic-bezier(.22,1,.36,1);
 }
+html body .site-header.liquid-navigation[data-scroll-hidden="true"] {
+  translate: 0 calc(-100% - 16px - env(safe-area-inset-top, 0px));
+  pointer-events: none;
+}
 html body .site-header.liquid-navigation:has(:focus-visible) { translate: none !important; pointer-events: auto; }
 html body .site-header.liquid-navigation .site-navbar-dock {
   display: grid !important;
@@ -27,7 +31,7 @@ html body .site-header.liquid-navigation .site-navbar-dock {
   z-index: 22;
   width: 100% !important;
   max-width: var(--liquid-nav-max) !important;
-  min-height: 72px !important;
+  min-height: 64px !important;
   padding: 8px 12px !important;
   border-radius: 18px !important;
   transform: none !important;
@@ -79,10 +83,10 @@ html body .liquid-navigation .site-menu-backdrop { position: fixed; inset: 0; z-
 html body .liquid-navigation[data-menu-open="true"] .site-menu-backdrop { opacity: 1; pointer-events: auto; }
 html body .liquid-navigation .site-mobile-menu {
   display: block; position: fixed; z-index: 30 !important;
-  inset: calc(94px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) auto auto !important;
+  inset: calc(86px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) auto auto !important;
   width: min(880px, calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))) !important;
   height: auto !important; min-height: 0 !important;
-  max-height: calc(100dvh - 108px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 100px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   padding: 24px !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   scrollbar-color: #9d866b #181315; scroll-padding-block: 16px;
   border: 1px solid #f1e9dc30; border-radius: 18px !important; clip-path: none !important;

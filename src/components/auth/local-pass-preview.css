@@ -147,31 +147,6 @@
 .pass-wallet-page.local-pass-preview .festival-pass-access :is(summary, li, li small) {
   font-size: 14px;
 }
-.pass-wallet-page.local-pass-preview .festival-pass-access .local-pass-days {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 14px 0 0;
-}
-.pass-wallet-page.local-pass-preview .local-pass-days li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 10px;
-  border: 1px solid #dfc7a22e;
-  border-radius: 10px;
-  background: #dfc7a206;
-}
-.pass-wallet-page.local-pass-preview .local-pass-days li span {
-  font-size: 12px;
-  color: #aeb3bd;
-}
-.pass-wallet-page.local-pass-preview .local-pass-days li strong {
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
 .pass-wallet-page.local-pass-preview .festival-pass-scan {
   padding: 24px 22px;
   border-left: 1px dashed #11121640;

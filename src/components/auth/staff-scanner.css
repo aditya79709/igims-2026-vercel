@@ -282,3 +282,9 @@
     padding-inline: 10px;
   }
 }
+.scanner-admission-policy { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 24px; padding: 16px 18px; border: 1px solid #d6b77d44; border-left: 3px solid #b1262d; border-radius: 8px; background: #c49d5c08; }
+.scanner-admission-policy > span { font-size: 12px; font-weight: 700; letter-spacing: .09em; color: #e7cfa5; }
+.scanner-admission-policy p { margin: 0; font-size: 13px; color: #ddd3c7; line-height: 1.6; }
+.scanner-admission-policy strong { display: block; font-size: 11px; font-weight: 400; color: #b7aea4; }
+.scanner-result[data-result="not_valid_today"] { border-color: #d8ad63; }
+.scanner-recorded-by { color: #d8c49e; }

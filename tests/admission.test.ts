@@ -39,6 +39,8 @@ test("admission SQL: real migrations, identity, approval, event scope, consumpti
         "",
       ),
     );
+  // Freeze only the isolated admission clock; authentication still uses the real clock.
+  await db.exec("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select '2026-12-18 12:00:00+05:30'::timestamptz$$");
   const owner = randomUUID(),
     staff = randomUUID(),
     other = randomUUID();
@@ -102,7 +104,10 @@ test("admission SQL: real migrations, identity, approval, event scope, consumpti
       assert.equal(duplicate.result, "already_used");
       assert.equal(duplicate.details?.checkedInAt, result.details?.checkedInAt);
       assert.equal((await scan(r.pass_token, "day:2026-12-18")).result, "accepted");
+      assert.equal((await scan(r.pass_token, "day:2026-12-19")).result, "not_valid_today");
+      await db.exec("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select '2026-12-19 12:00:00+05:30'::timestamptz$$");
       assert.equal((await scan(r.pass_token, "day:2026-12-19")).result, "accepted");
+      await db.exec("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select '2026-12-18 12:00:00+05:30'::timestamptz$$");
     },
   );
   await t.test("invalid, missing, wrong-event and wrong-gate codes cannot admit", async () => {

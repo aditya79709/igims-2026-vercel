@@ -36,6 +36,10 @@ export const scanLogPageSchema = z.object({
       scanned_at: z.string(),
       staffName: z.string().nullable(),
       delegateId: z.string().nullable(),
+      participantName: z.string().nullable().optional(),
+      originalGate: z.string().nullable().optional(),
+      originalStaffName: z.string().nullable().optional(),
+      originalCheckedInAt: z.string().nullable().optional(),
     }),
   ),
 });
@@ -48,6 +52,7 @@ export const staffScanResultSchema = z.object({
     "expired",
     "revoked",
     "wrong_event",
+    "not_valid_today",
     "ticket_not_found",
     "unauthorized",
     "unapproved",
@@ -63,6 +68,7 @@ export const staffScanResultSchema = z.object({
       college: z.string(),
       eventName: z.string(),
       checkedInAt: z.string(),
+      checkedInBy: z.string().nullable().optional(),
       gate: z.string(),
       selectedEvents: z
         .array(z.union([z.string(), z.object({ name: z.string() })]))

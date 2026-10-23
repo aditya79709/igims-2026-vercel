@@ -217,8 +217,8 @@ const profilePreviewRegistrations: ProfileRegistration[] = [
   {
     bookingIntentId: "preview-confirmed-pass",
     delegateId: "CRB26-DEMO01",
-    passToken: "preview-secure-pass-token",
-    festEdition: "CEREBREXIA 2026",
+    passToken: "f6ff99e0-e610-4466-961d-91bc9d49da60",
+    festEdition: "2026",
     fullName: "Aarav Sharma",
     phone: "+91 00000 00000",
     college: "Indira Gandhi Institute of Medical Sciences, Patna",

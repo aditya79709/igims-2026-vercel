@@ -77,6 +77,22 @@ const previewRows: StaffRow[] = [
 
 export function StaffManager({ previewMode }: { previewMode: boolean }) {
   const [tab, setTab] = useState<"staff" | "attendance" | "groups">("staff");
+  const [historyFilter, setHistoryFilter] = useState({ date: "", gate: "", staff: "", query: "" });
+  const [staffLookup, setStaffLookup] = useState("");
+  const [staffOptions, setStaffOptions] = useState<StaffRow[]>([]);
+  const [staffLookupError, setStaffLookupError] = useState(false);
+  useEffect(() => {
+    if (tab !== "attendance") return;
+    let active = true;
+    setStaffLookupError(false);
+    if (previewMode) { setStaffOptions(previewRows); return; }
+    const timer = setTimeout(() => {
+      void getStaffAdminPage({ data: { page: 1, query: staffLookup } })
+        .then(value => { if (active) setStaffOptions(value.records); })
+        .catch(() => { if (active) { setStaffOptions([]); setStaffLookupError(true); } });
+    }, 250);
+    return () => { active = false; clearTimeout(timer); };
+  }, [tab, previewMode, staffLookup]);
   const [createOpen, setCreateOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [page, setPage] = useState(1),
@@ -126,7 +142,7 @@ export function StaffManager({ previewMode }: { previewMode: boolean }) {
                   setTotal(value.total);
                 }
               })
-            : getStaffScanLogs({ data: { page, event } }).then((value) => {
+            : getStaffScanLogs({ data: { page, event, ...historyFilter } }).then((value) => {
                 if (current) setLogs(value);
               })
         )
@@ -143,7 +159,7 @@ export function StaffManager({ previewMode }: { previewMode: boolean }) {
       current = false;
       clearTimeout(timer);
     };
-  }, [previewMode, tab, page, query, event, revision]);
+  }, [previewMode, tab, page, query, event, revision, historyFilter]);
   const mutate = async (data: Change) => {
     if (lock.current || previewMode) return;
     lock.current = true;
@@ -555,7 +571,7 @@ export function StaffManager({ previewMode }: { previewMode: boolean }) {
           <div className="staff-attendance-summary">
             <strong>{logs.accepted}</strong>
             <span>
-              Successful entries{event ? " for this checkpoint" : " across all checkpoints"}
+              Successful entries matching your filters
               <small>Counts event entries, not unique attendees.</small>
             </span>
           </div>
@@ -576,6 +592,19 @@ export function StaffManager({ previewMode }: { previewMode: boolean }) {
               ))}
             </select>
           </label>
+          <div className="staff-history-filters">
+            <label>Scan date · IST<input type="date" value={historyFilter.date} onChange={e => { setHistoryFilter(v => ({ ...v, date: e.target.value })); setPage(1); }} /></label>
+            <label>Gate<input maxLength={60} placeholder="Exact gate name" value={historyFilter.gate} onChange={e => { setHistoryFilter(v => ({ ...v, gate: e.target.value })); setPage(1); }} /></label>
+            <label>Participant<input type="search" maxLength={80} placeholder="Name or Delegate ID" value={historyFilter.query} onChange={e => { setHistoryFilter(v => ({ ...v, query: e.target.value })); setPage(1); }} /></label>
+            <label>Scanned by<select value={historyFilter.staff} onChange={e => { setHistoryFilter(v => ({ ...v, staff: e.target.value })); setPage(1); }}>
+              <option value="">All staff</option>
+              {historyFilter.staff && !staffOptions.some(row => row.id === historyFilter.staff) ? <option value={historyFilter.staff}>Selected staff member</option> : null}
+              {staffOptions.map(row => <option key={row.id} value={row.id}>{row.display_name} · @{row.username}</option>)}
+            </select></label>
+            <label>Find staff by name or username<input type="search" maxLength={80} placeholder="Search staff (up to 25 matches)" value={staffLookup} onChange={e => setStaffLookup(e.target.value)} /></label>
+            {staffLookupError ? <p role="alert">Staff list unavailable. Search again to retry.</p> : null}
+            <button type="button" onClick={() => { setHistoryFilter({ date: "", gate: "", staff: "", query: "" }); setEvent(""); setPage(1); }}>Clear filters</button>
+          </div>
           {!loading && !error ? (
             <div className="staff-log-list">
               {logs.records.map((row) => (
@@ -593,11 +622,15 @@ export function StaffManager({ previewMode }: { previewMode: boolean }) {
                   <p>
                     {row.staffName ?? "Previously authorised team member"} · {row.gate}
                   </p>
+                  <p>{row.participantName}</p>
                   <p>{choices.find((c) => c.key === row.event_key)?.name ?? row.event_key}</p>
                   <time>
                     {new Date(row.scanned_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}{" "}
                     IST
                   </time>
+                  {row.result === "already_used" && row.originalCheckedInAt ? (
+                    <p className="staff-original-entry">Original admission: {row.originalGate} · {row.originalStaffName ?? "Previously authorised staff"} · {new Date(row.originalCheckedInAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
+                  ) : null}
                 </article>
               ))}
               {!logs.records.length ? <p>No scans recorded for this filter.</p> : null}

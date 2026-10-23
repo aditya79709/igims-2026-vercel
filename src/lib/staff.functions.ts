@@ -26,6 +26,7 @@ export const getStaffAccess = createServerFn({ method: "GET" }).handler(async ()
   const staff = await staffIdentity();
   return {
     staff,
+    serverNow: new Date().toISOString(),
     enabled: process.env.STAFF_CHECKIN_ENABLED === "true" && testTeamAllowed(staff?.username),
   };
 });
@@ -114,13 +115,24 @@ export const getStaffAdminPage = createServerFn({ method: "GET" })
     return staffPageSchema.parse(rows);
   });
 export const getStaffScanLogs = createServerFn({ method: "GET" })
-  .validator(z.object({ page: z.number().int().min(1).max(40000), event: z.string().max(160) }))
+  .validator(z.object({
+    page: z.number().int().min(1).max(40000),
+    event: z.string().max(160),
+    date: z.union([z.literal(""), z.string().date()]).optional(),
+    gate: z.string().trim().max(60).optional(),
+    staff: z.union([z.literal(""), z.string().uuid()]).optional(),
+    query: z.string().trim().max(80).optional(),
+  }).strict())
   .handler(async ({ data }) => {
     await adminGuard();
     const { staffDb } = await import("@/lib/staff-db.server");
-    const { data: rows, error } = await staffDb.rpc("admin_scan_page", {
+    const { data: rows, error } = await staffDb.rpc("admin_scan_page_filtered", {
       p_page: data.page,
       p_event: data.event,
+      p_date: data.date || null,
+      p_gate: data.gate || "",
+      p_staff: data.staff || null,
+      p_query: data.query || "",
     });
     if (error) throw new Error("Scan history is unavailable. Please retry.");
     return scanLogPageSchema.parse(rows);

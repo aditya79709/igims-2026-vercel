@@ -516,3 +516,38 @@
     letter-spacing: 0.06em;
   }
 }
+/* Personal access: decoration stays outside the untouched high-contrast QR. */
+.festival-pass { font-family: var(--font-body, Arial, sans-serif); border-color: #c7ac7950; }
+.festival-pass-brand p { font-family: "Chakra Petch", var(--font-body, sans-serif); font-weight: 600; }
+.festival-pass-art { min-height: 160px; grid-template-columns: minmax(0,1fr) 110px; padding-bottom: 22px; }
+.festival-pass-crest { width: 110px; }
+.festival-pass-owner h4 { font: 600 clamp(22px,2vw,28px)/1.25 var(--font-body, sans-serif); }
+.festival-pass-scan { background: #f6f1e8; color: #171416; border: 1px solid #d1c3ad; border-radius: 16px; padding: 20px 16px; align-self: start; }
+.festival-pass-scan .festival-pass-kicker { color: #57504b; }
+.festival-pass-scan .festival-pass-entry-note { color: #59524c; }
+.festival-pass-scan .festival-pass-entry-note strong { color: #201a18; }
+.festival-pass-scan .festival-pass-enlarge { color: #5d2827; min-height: 44px; }
+.festival-pass-scan .festival-pass-qr-button { background: #fff; border: 8px solid white; border-radius: 8px; box-shadow: 0 8px 22px #24150b12; }
+.festival-pass-scan .festival-pass-qr-button img { border-radius: 0; }
+.pass-admission-days { margin-top: 22px; }
+.pass-days-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pass-days-heading p { font-size: 12px; color: #ccc1b1; }
+.pass-days-heading button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid #ffffff28; border-radius: 50%; }
+.pass-days-heading button:disabled { opacity: .5; cursor: wait; }
+.festival-pass-access .pass-day-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 12px 0; }
+.festival-pass-access .pass-day-grid li { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 7px; padding: 12px 9px; border: 1px solid #cfb58536; border-radius: 8px; background: #cfb58506; }
+.pass-day-grid li > span { font-size: 9px; letter-spacing: .1em; color: #b8aa94; }
+.pass-day-grid strong { font: 500 27px/1 var(--font-body, sans-serif); letter-spacing: -.04em; }
+.festival-pass-access .pass-day-grid strong small { font: 500 10px/1 var(--font-body, sans-serif); letter-spacing: .01em; color: #b8aa94; }
+.pass-day-grid p { display: flex; align-items: center; gap: 3px; font-size: 11px; line-height: 1.4; color: #d1c7b6; }
+.festival-pass-access .pass-day-grid li > small { font-size: 10px; line-height: 1.4; color: #b8b3ae; }
+.pass-day-grid li[data-entry-status="checked_in"] { border-color: #82c69e66; background: #82c69e08; }
+.pass-day-grid li[data-entry-status="checked_in"] p { color: #a7d9b9; }
+.pass-day-grid li[data-entry-status="available"] { border-color: #d9bc8380; }
+.pass-days-policy { font-size: 12px; line-height: 1.65; color: #c7c0b7; }
+.pass-days-feedback { margin-top: 8px !important; font-size: 10px; line-height: 1.6; color: #aaa29b; }
+@media (max-width: 540px) {
+  .festival-pass-art { min-height: 130px; grid-template-columns: minmax(0,1fr) 80px; padding: 20px; }
+  .festival-pass-crest { width: 80px; }
+  .festival-pass-scan { padding: 18px 14px; }
+}

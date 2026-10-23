@@ -3,6 +3,11 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 type StaffFunctions = {
+  pass_admission_days: { Args: { p_owner: string; p_delegate: string }; Returns: Json };
+  admin_scan_page_filtered: {
+    Args: { p_page: number; p_event: string; p_date: string | null; p_gate: string; p_staff: string | null; p_query: string };
+    Returns: Json;
+  };
   group_roster_view: { Args: { p_delegate: string; p_owner: string | null }; Returns: Json };
   save_group_roster: {
     Args: { p_delegate: string; p_owner: string; p_version: number; p_members: Json };

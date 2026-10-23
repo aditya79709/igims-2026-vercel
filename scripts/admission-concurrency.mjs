@@ -71,6 +71,7 @@ try {
         "",
       ),
     );
+  await db.query("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select '2026-12-18 12:00:00+05:30'::timestamptz$$");
   const owner = randomUUID();
   const staff = Array.from({ length: 10 }, () => randomUUID());
   for (const id of [owner, ...staff]) {
@@ -82,8 +83,8 @@ try {
   }
   for (const id of staff)
     await db.query(
-      "insert into event_staff(user_id,event_key,event_name,gate) values($1,'day:2026-12-18','Festival day','Gate A')",
-      [id],
+      "insert into event_staff(user_id,event_key,event_name,gate) values($1,'day:2026-12-18','Festival day',$2)",
+      [id, staff.indexOf(id)%2 ? "Gate B" : "Gate A"],
     );
   const registration = async () =>
     (
@@ -96,10 +97,11 @@ try {
   const phones = await Promise.all(staff.map(() => connect()));
   for (const phone of phones) await phone.query("set role service_role");
   const scan = (client, token, id) =>
-    client.query("select redeem_admission($1,'day:2026-12-18','Gate A',$2,$3) as result", [
+    client.query("select redeem_admission($1,'day:2026-12-18',$4,$2,$3) as result", [
       id,
       token,
       hash(token),
+      staff.indexOf(id)%2 ? "Gate B" : "Gate A",
     ]);
   const r = await registration();
   const results = await Promise.all(phones.map((phone, i) => scan(phone, r.pass_token, staff[i])));
@@ -161,17 +163,18 @@ try {
     ).rows[0].id;
     await db.query("select admin_manage_staff('test','assign',$1,$2)", [
       id,
-      JSON.stringify({ eventKey: "day:2026-12-18", eventName: "Day 1", gate: "Gate A" }),
+      JSON.stringify({ eventKey: "day:2026-12-18", eventName: "Day 1", gate: i%2 ? "Gate B" : "Gate A" }),
     ]);
     const session = hash(randomUUID());
     await db.query("select start_staff_session($1,$2,$3)", [id, passwordHash, session]);
     accounts.push({ id, session });
   }
   const passwordScan = (client, token, i) =>
-    client.query("select redeem_staff_admission($1,'day:2026-12-18','Gate A',$2,$3) result", [
+    client.query("select redeem_staff_admission($1,'day:2026-12-18',$4,$2,$3) result", [
       accounts[i].session,
       token,
       hash(token),
+      i%2 ? "Gate B" : "Gate A",
     ]);
   const fresh = await registration();
   const passwordResults = await Promise.all(
@@ -180,6 +183,10 @@ try {
   assert.equal(passwordResults.filter((r) => r.rows[0].result.result === "accepted").length, 1);
   assert.equal(passwordResults.filter((r) => r.rows[0].result.result === "already_used").length, 9);
   console.log("PASS: 10 independent password sessions: exactly one admission, nine duplicates.");
+  const winning = passwordResults.find(r => r.rows[0].result.result === "accepted").rows[0].result;
+  assert.ok(passwordResults.every(r => r.rows[0].result.details.gate === winning.details.gate));
+  assert.ok(passwordResults.every(r => r.rows[0].result.details.checkedInBy === winning.details.checkedInBy));
+  console.log("PASS: simultaneous requests at two gates retain the same original gate and staff.");
   const waitForStaffLock = async () => {
     for (let i = 0; i < 40; i++) {
       const rows = (
@@ -207,6 +214,20 @@ try {
     assert.equal((await waitingScan).rows[0].result.result, "unauthorized");
     console.log(`PASS: concurrent ${action} revokes the waiting staff scan.`);
   }
+  // Prove the time is read after a real row-lock wait, not when the request starts.
+  const midnight = await registration();
+  await db.query("create table qr_test_clock(value timestamptz); insert into qr_test_clock values('2026-12-18 23:59:59+05:30'); grant select on qr_test_clock to service_role");
+  await db.query("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select value from public.qr_test_clock$$");
+  await db.query("begin");
+  await db.query("select id from registrations where id=$1 for update", [midnight.id]);
+  const crossing = passwordScan(phones[2], midnight.pass_token, 2);
+  await waitForStaffLock();
+  await db.query("update qr_test_clock set value='2026-12-19 00:00:00+05:30'");
+  await db.query("commit");
+  assert.equal((await crossing).rows[0].result.result, "not_valid_today");
+  assert.equal((await db.query("select status from admission_entitlements where registration_id=$1 and event_key='day:2026-12-18'", [midnight.id])).rows[0].status, "issued");
+  await db.query("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select '2026-12-18 12:00:00+05:30'::timestamptz$$");
+  console.log("PASS: a request waiting across IST midnight is rejected without consuming yesterday's pass.");
   const grouped = await registration();
   await db.query("update registrations set group_size=2 where id=$1", [grouped.id]);
   const groupCode = (

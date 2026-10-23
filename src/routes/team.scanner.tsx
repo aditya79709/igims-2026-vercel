@@ -5,6 +5,7 @@ import { Camera, CameraOff, QrCode, ShieldCheck, MapPin } from "lucide-react";
 import { getStaffAccess, loginStaff, logoutStaff, scanStaffPass } from "@/lib/staff.functions";
 import type { StaffScanResult as AdmissionResult, StaffIdentity } from "@/lib/staff-types";
 import { checkpointLabel } from "@/lib/checkpoint-label";
+import { admissionDateInIndia } from "@/lib/admission-days";
 import { EntryGuide } from "@/components/team/EntryGuide";
 import "@/components/auth/staff-scanner.css";
 
@@ -24,6 +25,7 @@ const resultCopy: Record<AdmissionResult["result"], [string, string]> = {
   expired: ["Pass expired", "Do not admit. Ask the organiser for assistance."],
   revoked: ["Pass revoked", "Do not admit. This entry is no longer valid."],
   wrong_event: ["Not valid for this entry", "Check that you selected the correct event and gate."],
+  not_valid_today: ["Not valid today", "Do not admit. Daily passes work only on their matching date: 18, 19 or 20 December 2026, Indian Standard Time. Check your selected day."],
   ticket_not_found: ["QR not recognised", "No registration matches this reference. Do not admit."],
   unauthorized: ["Access denied", "Your team assignment is not active for this event and gate."],
   unapproved: [
@@ -42,7 +44,7 @@ const resultCopy: Record<AdmissionResult["result"], [string, string]> = {
   ],
 };
 function TeamScanner() {
-  const [access, setAccess] = useState<{ staff: StaffIdentity | null; enabled: boolean } | null>(
+  const [access, setAccess] = useState<{ staff: StaffIdentity | null; enabled: boolean; serverNow?: string } | null>(
     null,
   );
   const [error, setError] = useState("");
@@ -96,7 +98,9 @@ function TeamScanner() {
         if (active) {
           setAccess(value);
           setError("");
-          setSelected(0);
+          const today = "day:" + admissionDateInIndia(value.serverNow);
+          const preferred = value.staff?.assignments.findIndex(item => item.eventKey === today) ?? -1;
+          setSelected(Math.max(0, preferred));
           setCheckpointConfirmed(value.staff?.assignments.length === 1);
           setCheckpointQuery("");
         }
@@ -251,6 +255,10 @@ function TeamScanner() {
       <p className="scanner-muted">
         Only a successful check by your check-in team records entry. Opening a pass link does not.
       </p>
+      <div className="scanner-admission-policy">
+        <span>18—20 DEC 2026</span>
+        <p>One person. One entry per day. <strong>Across all gates · IST</strong></p>
+      </div>
       {error ? (
         <p className="scanner-warning" role="alert">
           {error}
@@ -443,6 +451,8 @@ function TeamScanner() {
                             })}{" "}
                             IST / {result.details.gate}
                           </dd>
+                          <dt>Checked by</dt>
+                          <dd className="scanner-recorded-by">{result.details.checkedInBy ?? "Previously authorised staff"}</dd>
                           <dt>Purchased access</dt>
                           <dd>
                             {result.details.delegatePassIncluded
@@ -501,6 +511,7 @@ function TeamScanner() {
                           <input
                             autoComplete="off"
                             spellCheck={false}
+                            placeholder="USB reader or secure QR link"
                             value={manual}
                             maxLength={256}
                             onChange={(e) => setManual(e.target.value)}

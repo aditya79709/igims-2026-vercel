@@ -6,6 +6,7 @@ import { transpileModule, ModuleKind, ScriptTarget } from "typescript";
 import { z } from "zod";
 import { parsePassQr } from "../src/lib/pass-url.ts";
 import * as staffTypes from "../src/lib/staff-types.ts";
+import * as admissionDays from "../src/lib/admission-days.ts";
 import * as groupTypes from "../src/lib/group-roster-types.ts";
 import { testTeamAllowed, testGroupAllowed } from "../src/lib/staff-rollout.server.ts";
 
@@ -64,6 +65,7 @@ test("actual staff endpoints: admin isolation, origin, bounded payloads, safe QR
     zod: { z },
     "@/lib/pass-url": { parsePassQr },
     "@/lib/staff-types": staffTypes,
+    "@/lib/admission-days": admissionDays,
     "./group-roster-types": groupTypes,
     "@/data/eventCatalogue": { eventCatalogue: [{ id: "synthetic", name: "Synthetic Event" }] },
     "@/integrations/supabase/auth-middleware": { requireSupabaseAuth: {} },
@@ -123,6 +125,9 @@ test("actual staff endpoints: admin isolation, origin, bounded payloads, safe QR
   };
   const staff = await load("staff.functions.ts"),
     group = await load("group-roster.functions.ts");
+  const passDays = await load("pass-admission.functions.ts");
+  const dayRequest = { data: { delegateId: "CRB26-ABC123" } };
+  await assert.rejects(passDays.getPassAdmissionDays(dayRequest), /Unauthenticated/);
   const create = { action: "create", username: "volunteer", displayName: "Test Volunteer" };
   await assert.rejects(staff.manageStaff({ data: create }), /Admin sign-in/);
   cookie = digest("staff-cookie"); // Staff cookie must not unlock administration.
@@ -199,6 +204,27 @@ test("actual staff endpoints: admin isolation, origin, bounded payloads, safe QR
   await assert.rejects(group.getAdminGroupRoster({ data: key }), /Admin sign-in/);
   await assert.rejects(group.getMyGroupRoster({ data: key }), /Unauthenticated/);
   customer = true;
+  result = null;
+  await passDays.getPassAdmissionDays(dayRequest);
+  assert.equal(args.p_owner, owner);
+  assert.equal(args.p_delegate, dayRequest.data.delegateId);
+  await assert.rejects(passDays.getPassAdmissionDays({ data: { ...dayRequest.data, owner: randomUUID() } }));
+  const readsBeforeExpired = calls;
+  freshCustomer = false;
+  await assert.rejects(passDays.getPassAdmissionDays(dayRequest), /sign in again/);
+  assert.equal(calls, readsBeforeExpired);
+  freshCustomer = true;
+  result = { serverNow: "2026-12-18T06:30:00Z", days: [{ date: "2026-12-18", status: "checked_in", checkedInAt: "2026-12-18T06:00:00Z", gate: "Gate 1" }] };
+  assert.deepEqual(await passDays.getPassAdmissionDays(dayRequest), result);
+  result = { ...result as object, days: [{ date: "2026-12-23", status: "available" }] };
+  await assert.rejects(passDays.getPassAdmissionDays(dayRequest));
+  admin = true;
+  result = { total: 0, accepted: 0, records: [] };
+  const filterStaff = randomUUID();
+  await staff.getStaffScanLogs({ data: { page: 1, event: "", date: "2026-12-18", gate: "Gate 2", staff: filterStaff, query: "Test" } });
+  assert.deepEqual(args, { p_page: 1, p_event: "", p_date: "2026-12-18", p_gate: "Gate 2", p_staff: filterStaff, p_query: "Test" });
+  await assert.rejects(staff.getStaffScanLogs({ data: { page: 1, event: "", date: "2026-02-31" } }));
+  admin = false;
   result = null;
   await group.getMyGroupRoster({ data: key });
   assert.equal(args.p_owner, owner);

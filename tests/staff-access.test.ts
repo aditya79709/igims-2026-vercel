@@ -40,6 +40,7 @@ test("staff and group SQL: migrated database, sessions, authorization, roster an
       ),
     );
   const hash = (s: string) => createHash("sha256").update(s).digest("hex");
+  await db.exec("create or replace function public.admission_clock() returns timestamptz language sql volatile as $$select '2026-12-18 12:00:00+05:30'::timestamptz$$");
   const value = async <T = unknown>(sql: string, args: unknown[] = []) =>
     (await db.query<{ v: T }>(sql, args)).rows[0]?.v;
   const owner = randomUUID(),

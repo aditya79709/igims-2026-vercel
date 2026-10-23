@@ -19,6 +19,7 @@ export const scanResultSchema = z.object({
     "expired",
     "revoked",
     "wrong_event",
+    "not_valid_today",
     "ticket_not_found",
     "unauthorized",
     "unapproved",
@@ -34,6 +35,7 @@ export const scanResultSchema = z.object({
       college: z.string(),
       eventName: z.string(),
       checkedInAt: z.string(),
+      checkedInBy: z.string().nullable().optional(),
       gate: z.string(),
       selectedEvents: z
         .array(z.union([z.string(), z.object({ name: z.string() })]))

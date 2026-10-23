@@ -21,7 +21,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { fest } from "@/data/festData";
-import { DELEGATE_PASS_DAYS } from "@/config/delegate-registration";
+import { PassAdmissionDays } from "./PassAdmissionDays";
 import { passCanDisplayQr, PASS_QR_OPTIONS } from "@/lib/pass-presentation";
 import type { ProfileRegistration } from "@/lib/profile.functions";
 import "./festival-pass.css";
@@ -139,7 +139,7 @@ export function DelegatePassCard({
         </section>
         <section className="festival-pass-scan" aria-label="Entry QR code">
           <span className="festival-pass-kicker">
-            {demo ? "Demo QR · not valid for entry" : "Your entry QR"}
+            {demo ? "Demo QR · not valid for entry" : "Your personal entry QR"}
           </span>
           {qrImage ? (
             <button
@@ -188,7 +188,7 @@ export function DelegatePassCard({
             </button>
           ) : null}
           <p className="festival-pass-entry-note">
-            <strong>One QR. Your selected access.</strong>
+            <strong>One person. One personal QR.</strong>
             <br />
             Carry a valid college or government ID.
             <br />
@@ -213,15 +213,8 @@ export function DelegatePassCard({
           ) : (
             <span>Delegate Pass and Pronites are not included.</span>
           )}
-          {import.meta.env.DEV && previewIncludedDays && registration.delegatePassIncluded ? (
-            <ul className="local-pass-days" aria-label="Included festival days">
-              {DELEGATE_PASS_DAYS.map(({ day, date }) => (
-                <li key={day}>
-                  <span>{day}</span>
-                  <strong>{date}</strong>
-                </li>
-              ))}
-            </ul>
+          {registration.delegatePassIncluded && registration.festEdition === "2026" && registration.delegateId && (registration.groupSize ?? 1) === 1 && passReady ? (
+            <PassAdmissionDays key={registration.delegateId} delegateId={registration.delegateId} demo={demo} />
           ) : null}
           <details open={registration.selectedEvents.length <= 3}>
             <summary>

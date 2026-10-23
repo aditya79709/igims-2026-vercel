@@ -12,7 +12,7 @@ for path in CommandLine.arguments.dropFirst() {
         if payloads.isEmpty { print("FAIL no readable QR: \(path)"); failed = true }
         else {
             for payload in payloads {
-                if payload != "https://www.cognitoresources.in.net/pass/preview-secure-pass-token" {
+                if payload != "https://www.cognitoresources.in.net/pass/f6ff99e0-e610-4466-961d-91bc9d49da60" {
                     print("FAIL mismatched QR"); failed = true
                 }
             }

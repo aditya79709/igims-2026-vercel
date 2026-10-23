@@ -50,6 +50,7 @@ export function EntryGuide() {
           </a>
         </div>
         <div className="entry-guide-reader" tabIndex={0} aria-label="Team entry manual">
+          <p><strong>Daily admission · 18–20 December 2026.</strong> Each personal QR admits once on each included date, across all gates. Yesterday’s entry does not reset or disappear. Dates are checked by the server in IST; selecting another day cannot override this rule. A duplicate shows the original gate, staff member and time. No connection or an unconfirmed result means do not admit until verification succeeds.</p>
           {guide.pages.map((page, index) => (
             <details key={page.title} open={index === 0}>
               <summary>

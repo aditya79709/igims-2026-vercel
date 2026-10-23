@@ -59,7 +59,7 @@ try {
       await page.getByText("Secure pass link copied.", { exact: true }).waitFor();
       assert.equal(
         await page.evaluate(() => navigator.clipboard.readText()),
-        base + "/pass/preview-secure-pass-token",
+        base + "/pass/f6ff99e0-e610-4466-961d-91bc9d49da60",
       );
     }
     await page.getByRole("button", { name: /PASS 1 Individual Events/i }).click();
